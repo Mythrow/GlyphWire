@@ -1,3 +1,4 @@
+import { validateNativeStory } from "../src/news/model.ts";
 import { readFileSync, existsSync } from "node:fs";
 import { resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -43,12 +44,13 @@ export function validateRegistry(reg, load = read) {
     let story;
     if (item.storyPath !== null) {
       assert(typeof item.storyPath === "string" && /^stories\/[a-z0-9-]+\.json$/.test(item.storyPath), "invalid story path");
-      story = load(item.storyPath); validateStory(story);
+      story = load(item.storyPath); if (story.storyId) validateNativeStory(story); else validateStory(story);
     }
     if (["approved","uploaded","scheduled","published"].includes(item.status)) {
       assert(item.publication?.ownerApproved === true && item.provenance !== "unverified", "release requires owner approval and provenance");
       assert(story && story.timingStatus === "aligned" && story.audioPath, "release requires aligned story and audio path");
-      assert(!story.topics.some(t => t.hero.kind === "partner-hub" && t.hero.partners.includes(null)), "release has placeholder flags");
+      if(story.topics) assert(!story.topics.some(t => t.hero.kind === "partner-hub" && t.hero.partners.includes(null)), "release has placeholder flags");
+      if(story.storyId) assert(story.timingStatus === "aligned" && /^[a-f0-9]{64}$/i.test(story.alignmentSha256 ?? ""), "native release needs verified alignment");
     }
     if (item.status === "uploaded") assert(nonempty(item.publication.uploadedAt), "upload date required");
     if (item.status === "scheduled") assert(nonempty(item.publication.scheduledAt), "schedule date required");
