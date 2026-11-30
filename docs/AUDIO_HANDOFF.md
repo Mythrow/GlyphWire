@@ -1,6 +1,6 @@
 # GlyphWire — narration and acoustic alignment
 
-Authority: DECISIONS.md for owner-approved decisions; config/audio.json for synthesis parameters. This is the operational audio handoff contract. Bharat Mode is a read-only reference for production QA, not a dependency or narrator/brand source.
+Authority: DECISIONS.md for owner-approved decisions; config/audio.json for synthesis parameters. This is the operational audio handoff contract. GlyphWire is self-contained; use this contract and config/audio.json, not another project's instructions or assets.
 
 ## Responsibilities and input
 Regular chat prepares story research, canonical script and visual beat plan, and supplies a copyable story-specific prompt to the dedicated GlyphWire Audio Production Work chat. Work generates narration only; no news research, script rewriting, video, music mixing, publication or repository writes. Return one ZIP to regular chat for timing, mix and rendering.

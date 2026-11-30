@@ -23,7 +23,7 @@ Last consolidated: 2026-11-30. Historical decisions and original wording are ret
 - Owner supplied 128 BPM bed, last complete bar (1.875s) before one-hit ending for loop, verified endpoint required. Approved gains are in config/audio.json: voice +3 dB, music -11 dB, ducked -14 dB (3 dB depth). Rights and loop endpoint unresolved.
 
 ## Production
-- Remotion chosen; no Adobe. Bharat Mode is read-only reference for craft and QA only.
+- Remotion is mandatory for every video preview, revision and final; no alternative renderer or Adobe workflow. GlyphWire is self-contained.
 - Every preview/revision/final must be built from retained editable source and original authorized assets, never a previous GlyphWire MP4 or extracted frames. If source missing recover/rebuild or stop with a blocker. Full-frame independent layers, no clipping, immutable semantic glyph colours, single persistent hero; no regression in unrelated approved elements. Lossless frame capture, single high-quality H.264 export, full technical and visual QA; see PRODUCTION.md. Historical raster proofs are reference only.
 - Original brand and story content stay separate from technical QA. No claim of native implementation, final approval or publication merely from a preview.
 

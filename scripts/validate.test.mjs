@@ -17,7 +17,7 @@ test("reject fabricated aligned status", () => {
   const s=story(); s.timingStatus="aligned"; assert.throws(()=>validateStory(s), /SHA-256/);
 });
 test("reject duplicate events", () => {
-  const r=registry(); r.items.push({...r.items[0], id:"GW-002"}); assert.throws(()=>validateRegistry(r,story), /event key/);
+  const r=registry(); r.items.push({...r.items[0], id:"GW-999"}); assert.throws(()=>validateRegistry(r,story), /event key/);
 });
 test("reject unapproved release", () => {
   const r=registry(); r.items[0].status="published"; assert.throws(()=>validateRegistry(r,story), /approval/);
