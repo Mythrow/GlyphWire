@@ -32,7 +32,7 @@
       ],
       "eventDate": "2026-11-28",
       "storyPath": "stories/gw-002-belgium-data-centre.json",
-      "notes": "Native source reconstruction. Provisional visual cues, music-only review; no native MP4, verified narration or release approval yet.",
+      "notes": "Editable Remotion source reconstruction retained for port to owner-approved browser-independent Python engine. Provisional visual cues, music-only review; migration and renderer qualification pending. No verified MP4, narration or release approval.",
       "publication": {
         "ownerApproved": false,
         "uploadedAt": null,

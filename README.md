@@ -1,6 +1,6 @@
 # GlyphWire
 
-Short, informative modern-futuristic news videos for YouTube Shorts, generated in Remotion.
+Short, informative modern-futuristic news videos for YouTube Shorts, generated programmatically from editable source using a browser-independent Python rendering pipeline (approved 2026-11-30; implementation and qualification pending).
 
 Official repository: https://github.com/Mythrow/GlyphWire.
 
@@ -18,6 +18,6 @@ Official repository: https://github.com/Mythrow/GlyphWire.
 Active review branch: glyphwire/production-foundation (PR #9); check current head. Keep GlyphWire self-contained. No publication or merge without owner approval.
 
 ## Local setup
-Node 22, Python 3.11+ and FFmpeg/ffprobe. Install dependencies with npm install; capture exact resolved versions (see production gate). npm run validate, npm run typecheck, python -m unittest discover -s scripts -p 'test_mix_audio.py'. npm start opens Studio. NativeShort is the new adaptive composition. Use npm run render:native -- stories/design-proof.json out/design-proof.mp4 for a non-news technical demonstration. Older tariff/legacy compositions remain historical references. The new pipeline and GW-002 Belgium source are not yet native-render verified; see current status. Commit the dependency lockfile after successful installation and before the first native render.
+Python 3.11+ with Pillow (FreeType), CairoSVG and FFmpeg/ffprobe; NumPy where needed. Test the actual runtime and pin verified Python/native library and encoder versions before rendering. The independent GlyphWire renderer is not yet implemented; see PRODUCTION.md and PROJECT_STATUS.md for migration and qualification gates. Node 22 and the existing Remotion package/scripts remain for retained source/model checks and historical engineering reference only. They are not prerequisites for the new renderer. No new preview should depend on Chromium or npm installation.
 
 Every revision is a new render from committed editable source. Do not edit a prior MP4. Private/generated media remain outside Git; retained source and provenance are mandatory.
