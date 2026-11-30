@@ -1,1 +1,47 @@
-{"id":"python-technical-demo","durationFrames":1080,"category":"DESIGN · DEMO","headline":[[["GlyphWire","normal"]],[["motion system","primary"]]],"shrinkAt":189,"motion":{"glyphStagger":3,"glyphDuration":24,"logoDuration":66,"heroDuration":54,"shrinkDuration":90,"firstTopicStart":234,"heroExitStart":660,"themeStart":720},"beats":[{"start":0,"theme":"dark","hero":"circuit","topic":"VECTOR","bottom":"Independent vector layers"},{"start":360,"theme":"dark","hero":"circuit","topic":"CONTINUITY","quote":"“Every layer stays editable”","attribution":"Typography sample · not a news quote"},{"start":780,"theme":"light","hero":"calendar","topic":"CALENDAR","bottom":"January 2027"}]}
+{
+  "id": "python-technical-demo",
+  "durationFrames": 900,
+  "category": "DESIGN · DEMO",
+  "headline": [
+    [["GlyphWire", "normal"]],
+    [["motion system", "primary"]]
+  ],
+  "shrinkAt": 156,
+  "motion": {
+    "glyphStagger": 3,
+    "glyphInDuration": 18,
+    "glyphOutDuration": 10,
+    "logoDuration": 54,
+    "heroInDuration": 42,
+    "heroOutDuration": 18,
+    "shrinkDuration": 78,
+    "firstTopicStart": 222,
+    "circuitEnterEnd": 54,
+    "circuitExitStart": 636,
+    "themeStart": 654
+  },
+  "beats": [
+    {
+      "start": 0,
+      "theme": "dark",
+      "hero": "circuit",
+      "topic": "VECTOR",
+      "bottom": "Independent vector layers"
+    },
+    {
+      "start": 300,
+      "theme": "dark",
+      "hero": "circuit",
+      "topic": "CONTINUITY",
+      "quote": "“Every layer stays editable”",
+      "attribution": "Typography sample"
+    },
+    {
+      "start": 678,
+      "theme": "light",
+      "hero": "calendar",
+      "topic": "CALENDAR",
+      "bottom": "January 2027"
+    }
+  ]
+}
