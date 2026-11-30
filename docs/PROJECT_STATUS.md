@@ -22,10 +22,10 @@
 
 - Owner requested slower motion and actual scene transitions. Technical proof R3 rendered from committed source 62e8f17: 18 s, 1080×1920/60fps, 1080 decoded frames, min PSNR 53.17 dB, matched design samples unchanged, shared circuit continuous, constructive reversal and directional theme transition. [R3 source/QA](verification/python-technical-demo.md). Review candidate only; global motion rules unchanged.
 
-- R5 source recovered and synchronized: subtle glyph backgrounds, fixed hero position with internal motion, faster entrance/exit and wipe, progress continuity correction. Native re-render and QA pending; no approval.
+- R5 source recovered and synchronized: subtle glyph backgrounds, fixed hero position with internal motion, faster entrance/exit and wipe, progress continuity correction. Corrected native R5 re-render complete: 900 frames, 15 s, min PSNR 52.65 dB, progress continuity verified, source/decoded visual samples inspected. Remaining fine-edge and light-theme contrast concerns documented; owner review pending.
 
 ## Next actions
-1. Complete R5 render and QA, obtain owner review of technical proof R5; recheck dependencies if runtime changes. Implement reusable renderer and port GW-002 from retained editable source; preserve approved designs and check all scenes and affected intervals. Follow PRODUCTION.md; no raster patches.
+1. Obtain owner review of technical proof R5; recheck dependencies if runtime changes. Implement reusable renderer and port GW-002 from retained editable source; preserve approved designs and check all scenes and affected intervals. Follow PRODUCTION.md; no raster patches.
 2. Deliver native MP4 and independently rendered thumbnail after mandatory QA. Verify legal milestone wording for final publication and obtain owner review of light/quote/thumbnail treatment.
 3. After approval, continue narration handoff, verified final mix, publication decisions and real story registry.
 
