@@ -20,8 +20,10 @@
 
 - Browser-independent technical proof R2 rendered from committed source 24bba8e: [source, commands and actual QA evidence](verification/python-technical-demo.md). 12 s, 1080×1920/60fps, 720 frames, min PSNR 53.35 dB, all three BT.709 tags verified, 36 decoded visual samples and three native comparison crops inspected. Low lime-on-Ivory contrast disclosed. Silent non-news proof only; no GW-002 render, reusable production engine or publication approval.
 
+- Owner requested slower motion and actual scene transitions. Technical proof R3 rendered from committed source 62e8f17: 18 s, 1080×1920/60fps, 1080 decoded frames, min PSNR 53.17 dB, matched design samples unchanged, shared circuit continuous, constructive reversal and directional theme transition. [R3 source/QA](verification/python-technical-demo.md). Review candidate only; global motion rules unchanged.
+
 ## Next actions
-1. Obtain owner review of technical proof R2; recheck dependencies if runtime changes. Implement reusable renderer and port GW-002 from retained editable source; preserve approved designs and check all scenes and affected intervals. Follow PRODUCTION.md; no raster patches.
+1. Obtain owner review of technical proof R3; recheck dependencies if runtime changes. Implement reusable renderer and port GW-002 from retained editable source; preserve approved designs and check all scenes and affected intervals. Follow PRODUCTION.md; no raster patches.
 2. Deliver native MP4 and independently rendered thumbnail after mandatory QA. Verify legal milestone wording for final publication and obtain owner review of light/quote/thumbnail treatment.
 3. After approval, continue narration handoff, verified final mix, publication decisions and real story registry.
 
