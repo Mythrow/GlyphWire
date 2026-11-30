@@ -1,31 +1,21 @@
 # GlyphWire
 
-A YouTube Shorts channel: quick, informative, modern-futuristic motion graphics about news, built in Remotion.
+Short, informative modern-futuristic news videos for YouTube Shorts, generated in Remotion.
 
-Start here: [current handoff](docs/PROJECT_STATUS.md) → [approved decisions](docs/DECISIONS.md) → [mandatory production gates](docs/PRODUCTION.md) → [news visual system](docs/NEWS_VISUAL_SYSTEM.md). Audio production: [narration and alignment handoff](docs/AUDIO_HANDOFF.md). Agents also read [AGENTS.md](AGENTS.md).
+## Start here
+- [Current handoff](docs/PROJECT_STATUS.md) — actual state and next work.
+- [Agent instructions](AGENTS.md) — operating constraints.
+- [Approved decisions](docs/DECISIONS.md) — owner-approved policy.
+- [Production](docs/PRODUCTION.md) — mandatory source-first and QA gates.
+- [Visual system](docs/NEWS_VISUAL_SYSTEM.md) — design implementation.
+- [Audio handoff](docs/AUDIO_HANDOFF.md) — Work-only narration contract.
+- [Roadmap](docs/ROADMAP.md) — future milestones.
+- Exact settings: brand/tokens.json, brand/fonts.json, config/audio.json.
+- [Archive](docs/archive/README.md) — historical context, not instructions.
 
-## Quick start
-```sh
-npm install
-npm run validate
-npm run typecheck
-npm start
-npm run render:preview
-npm run render:tariff
-```
-The tariff render is a visual proof, not a final video. Short is the existing topic-based preview engine; future adaptive modules are described in the news visual system and await implementation/approval; LegacyShort preserves the older lower-third layout.
+Active review branch: glyphwire/production-foundation (PR #9); check current head. Keep Bharat Mode read-only. No publication or merge without owner approval.
 
-## Layout
+## Local setup
+Node 22, Python 3.11+ and FFmpeg/ffprobe. Install dependencies with npm install; capture exact resolved versions (see production gate). npm run validate, npm run typecheck, python -m unittest discover -s scripts -p 'test_mix_audio.py'. npm start opens Studio. NativeShort is the new adaptive composition. Use npm run render:native -- stories/design-proof.json out/design-proof.mp4 for a non-news technical demonstration. Older tariff/legacy compositions remain historical references. The new pipeline is not yet native-render verified; see current status.
 
-- brand/: approved design tokens, logos and owner-supplied music (rights confirmation open).
-- src/brand/: typed brand layer, fonts, motion helpers and logo.
-- src/shorts/: reusable topic renderer, hero components and legacy template.
-- stories/: structured preview/story props.
-- content/: canonical registry and provenance.
-- config/: narrator and music configuration.
-- scripts/: validation and local audio tools.
-- publishing/ and analytics/: release and performance records (no invented data).
-
-Generated media and private inputs stay outside public Git. Manual owner approval and upload only.
-
-**Source-first rule:** retain editable story code and reproducibility records before rendering; never revise an exported GlyphWire MP4. See PRODUCTION.md. Historical raster proofs are reference only. Work on the active review branch until validated and merged; do not assume the default branch contains the latest decisions.
+Every revision is a new render from committed editable source. Do not edit a prior MP4. Private/generated media remain outside Git; retained source and provenance are mandatory.
