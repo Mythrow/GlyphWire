@@ -23,3 +23,14 @@ Additional source QA: 720 unique lossless PNG frame hashes; all 720 frame indice
 Visual inspection: source opening/transition/settled contact sheets and 36 decoded frame samples at indices 0,5,12,24,32,44,60,90,125,126,140,150,165,185,210,235,239,240,252,270,300,360,400,440,459,460,470,479,480,487,495,510,540,570,650,719. Native-size side-by-side source/encoded crops of headline, hero and supporting typography at 60,360,719. Reviewed original logo construction, letter rise/reverse exit, headline shrink, circuit line construction and continuity, quotation italic/upright attribution, calendar and theme cut, gradient, edges and progress. No visible severe grain, obvious clipping, duplicate heroes or large compression artifacts in inspected frames; 8-bit gradients and chroma edges have finite quantization. Lime-on-Ivory contrast approximately 1.41:1 is a known readability concern; original exact brand token retained by owner direction, not silently substituted. Intentional dark-to-light cut at frame 480 after outgoing hero exits, non-news sample quote and calendar date, and silent output are demonstration choices, not new permanent design rules. No full continuous human playback or phone/platform QA; visual inspection is sampled, not an every-frame human visual review. No production story migration, audio mixing, full reusable engine qualification or legacy repository-wide validation claimed.
 
 Result: browser-independent source-to-MP4 technical demonstration succeeded in this runtime; owner visual review and reusable renderer engineering/qualification remain pending. GW-002 remains a draft.
+
+## R3 owner feedback and source revision (review candidate)
+Owner requested slower animations and visible scene transitions. This demo revision alone tests 24-frame letter reveals/3-frame stagger, 66-frame logo draw, 90-frame headline shrink, 54-frame hero entry, slower circuit paths and calendar cells; existing approved global motion tokens are unchanged pending review. Total duration 18s (1080 frames), beat starts 0/360/780. Shared circuit remains in place across first transition as outgoing text reverse-staggers and new text rises. Circuit reverses construction at frames 660–719, followed by a feathered left-to-right theme transition at 720–779; calendar constructs from 780. Existing settled geometry, font roles, exact palette, wording and silent status retained. New timing and wipe are demo-specific choices. R2 historical results above apply only to its pinned source commit, not R3.
+
+Render from the R3 source commit with:
+
+```sh
+python scripts/python_motion_demo.py --source-commit "$(git rev-parse HEAD)" --out out/python-technical-demo-r3.mp4
+```
+
+Use a fresh output directory; actual R3 QA and owner review pending.

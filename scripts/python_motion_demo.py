@@ -6,7 +6,7 @@ import cairosvg, numpy as np
 from fontTools.ttLib import TTFont
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 T = json.loads((ROOT/'brand/tokens.json').read_text()); C = T['palette']; R = T['typography']['roles']
-S = json.loads((ROOT/'stories/python-technical-demo.json').read_text()); W,H,FPS = (T['frame'][k] for k in ('width','height','fps')); N=S['durationFrames']
+S = json.loads((ROOT/'stories/python-technical-demo.json').read_text()); W,H,FPS = (T['frame'][k] for k in ('width','height','fps')); N=S['durationFrames']; M=S['motion']
 assert (W,H,FPS)==(1080,1920,60)
 def sha(b): return hashlib.sha256(b).hexdigest()
 def blob(b): return hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()
@@ -44,7 +44,7 @@ def layout(role,spans):
 def text(layer,role,spans,f,start,base,theme,end=None,left=False,idx=0):
     width,gs=layout(role,tuple(tuple(s) for s in spans)); origin=96 if left else W/2-width/2
     for j,(x,l,t,mask,accent) in enumerate(gs):
-        i=idx+j; a=ease((f-start-i*2)/16); z=1 if end is None else 1-ease((f-(end-16-i*2))/16); opacity=a*z
+        i=idx+j; stagger=M['glyphStagger']; duration=M['glyphDuration']; a=ease((f-start-i*stagger)/duration); z=1 if end is None else 1-ease((f-(end-duration-i*stagger))/duration); opacity=a*z
         if opacity<=0 or not mask.getbbox():continue
         pos=(round(origin+x+l),round(base+t+18*(1-a)-18*(1-z))); box=(pos[0],pos[1],pos[0]+mask.width,pos[1]+mask.height)
         assert 95<=box[0] and box[2]<=985 and 0<=box[1] and box[3]<=1720,(f,role,box)
@@ -58,40 +58,59 @@ def svg(body,w,h):return Image.open(io.BytesIO(cairosvg.svg2png(bytestring=f'<sv
 LOGO=(ROOT/'brand/logo/glyphwire-mark-transparent.svg').read_bytes(); assert blob(LOGO)=='c14e8c210f832051a852ec24f565d67735c662b1'
 @lru_cache(None)
 def logo(f):
-    p=ease((f+1)/44); el=ET.fromstring(LOGO); paths=list(el.find('{*}g')); paths[0].set('stroke-dasharray','169 169');paths[0].set('stroke-dashoffset',str(169*(1-p)))
+    p=ease((f+1)/M['logoDuration']); el=ET.fromstring(LOGO); paths=list(el.find('{*}g')); paths[0].set('stroke-dasharray','169 169');paths[0].set('stroke-dashoffset',str(169*(1-p)))
     if p==1:paths[0].attrib.pop('stroke-dasharray');paths[0].attrib.pop('stroke-dashoffset')
     for v in paths[1:]+[el.find('{*}circle')]:v.set('opacity',str(float(v.get('opacity','1'))*p))
     return Image.open(io.BytesIO(cairosvg.svg2png(bytestring=ET.tostring(el),output_width=120,output_height=120))).convert('RGBA')
 
 @lru_cache(maxsize=4)
 def hero(frame,theme,kind):
-    n=ink(theme); bg=C['background'] if theme=='dark' else C['text']; lime=C['primary']; cyan=C['secondary']; coral=C['alert']; muted=C['muted']; elapsed=frame if kind=='circuit' else frame-480
-    a=ease((elapsed+1)/36);out=1-ease((frame-460)/20) if kind=='circuit' else 1
+    n=ink(theme); bg=C['background'] if theme=='dark' else C['text']; lime=C['primary']; cyan=C['secondary']; coral=C['alert']; muted=C['muted']; elapsed=frame
+    a=ease((elapsed+1)/M['heroDuration']);out=1
     if kind=='circuit':
         b=f'<defs><radialGradient id="g"><stop stop-color="{cyan}" stop-opacity=".34"/><stop offset="1" stop-color="{cyan}" stop-opacity="0"/></radialGradient></defs><g opacity="{a*out}"><circle cx="390" cy="340" r="305" fill="url(#g)"/><circle cx="390" cy="340" r="222" fill="none" stroke="{muted}" stroke-opacity=".40" stroke-width="2"/><circle cx="390" cy="340" r="175" fill="none" stroke="{cyan}" stroke-opacity=".45" stroke-width="3"/>'
         for i,(x,y) in enumerate([(112,133),(668,133),(112,547),(668,547)]):
-            p=ease((elapsed-i*7+1)/32);color=[lime,cyan,cyan,coral][i]; mid=265 if x<390 else 515
+            p=ease((elapsed-i*10+1)/48);color=[lime,cyan,cyan,coral][i]; mid=265 if x<390 else 515
             b+=f'<path d="M390 340 L{mid} 340 L{mid} {y} L{x} {y}" fill="none" stroke="{color}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="620 620" stroke-dashoffset="{620*(1-p)}"/><g opacity="{p}"><circle cx="{x}" cy="{y}" r="43" fill="{bg}" stroke="{color}" stroke-width="5"/><circle cx="{x}" cy="{y}" r="12" fill="{color}"/></g>'
         b+=f'<path d="M390 231 L484 285 L484 395 L390 449 L296 395 L296 285 Z" fill="{bg}" stroke="{lime}" stroke-width="6" stroke-linejoin="round"/><path d="M342 340 L376 374 L440 302" fill="none" stroke="{lime}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>'
     else:
         b=f'<g opacity="{a}"><rect x="70" y="54" width="640" height="568" rx="27" fill="{bg}" stroke="{n}" stroke-width="5"/><path d="M97 54H683Q710 54 710 81V159H70V81Q70 54 97 54Z" fill="{cyan}"/><rect x="190" y="30" width="24" height="70" rx="12" fill="{n}"/><rect x="566" y="30" width="24" height="70" rx="12" fill="{n}"/>'
         for i in range(35):
-            p=ease((elapsed-i*2)/16);b+=f'<rect x="{105+i%7*83}" y="{194+i//7*79}" width="63" height="54" rx="7" fill="{muted}" opacity="{p*.7}"/>'
+            p=ease((elapsed-i*3)/24);b+=f'<rect x="{105+i%7*83}" y="{194+i//7*79}" width="63" height="54" rx="7" fill="{muted}" opacity="{p*.7}"/>'
         b+='</g>'
     return svg(b,780,680)
 
-def frame(f):
-    beat=max((b for b in S['beats'] if b['start']<=f),key=lambda b:b['start']); i=S['beats'].index(beat); end=S['beats'][i+1]['start'] if i+1<len(S['beats']) else None; theme=beat['theme'];bg=C['background'] if theme=='dark' else C['text']; im=Image.new('RGB',(W,H),bg)
-    hf=90 if beat['hero']=='circuit' and 90<=f<=460 else min(f,570) if beat['hero']=='calendar' else f;h=hero(hf,theme,beat['hero']);im.paste(h,(150,650),h);im.paste(logo(min(f,44)),(864,96),logo(min(f,44)))
+def chrome(f,theme):
+    bg=C['background'] if theme=='dark' else C['text']; im=Image.new('RGB',(W,H),bg)
+    mark=logo(min(f,M['logoDuration']));im.paste(mark,(864,96),mark)
     _,g=layout('header',((S['category'],'normal'),)); top=min(v[2] for v in g);bottom=max(v[2]+v[3].height for v in g);text(im,'header',[(S['category'],'normal')],f,0,156-(top+bottom)/2,theme,left=True)
-    # Single headline layer, stable glyph positions, shrink about its top centre.
     lay=Image.new('RGBA',(W,230)); j=0
     for li,line in enumerate(S['headline']):j+=text(lay,'openingHeadline',line,f,0,80+li*98,theme,idx=j)
-    scale=1-.5*ease((f-S['shrinkAt'])/60); size=(round(W*scale),round(230*scale));lay=lay.resize(size,Image.Resampling.LANCZOS);im.paste(lay,((W-size[0])//2,240),lay)
-    st=156 if i==0 else beat['start'];text(im,'topic',[(beat['topic'],'secondary' if i==0 else 'normal')],f,st,525,theme,end)
-    if 'quote' in beat:
-        text(im,'directQuote',[(beat['quote'],'normal')],f,beat['start']+12,1460,theme,end);text(im,'quoteAttribution',[(beat['attribution'],'normal')],f,beat['start']+24,1575,theme,end)
-    else:text(im,'bottomText',[(beat['bottom'],'normal')],f,beat['start']+20,1460,theme,end)
+    scale=1-.5*ease((f-S['shrinkAt'])/M['shrinkDuration']); size=(round(W*scale),round(230*scale));lay=lay.resize(size,Image.Resampling.LANCZOS);im.paste(lay,((W-size[0])//2,240),lay)
+    return im
+
+@lru_cache(maxsize=2)
+def settled_chrome(theme):return chrome(S['shrinkAt']+M['shrinkDuration'],theme)
+
+def frame(f):
+    beat=max((b for b in S['beats'] if b['start']<=f),key=lambda b:b['start']); i=S['beats'].index(beat); end=S['beats'][i+1]['start'] if i+1<len(S['beats']) else None; theme=beat['theme']
+    ts=M['themeStart']; te=S['beats'][2]['start']; es=M['heroExitStart']; settled=S['shrinkAt']+M['shrinkDuration']
+    if ts<=f<te:
+        # Directional, feathered theme transition. Text keeps its contrast on each side; no duplicate hero.
+        p=ease((f-ts)/(te-ts-1)); edge=-12+(W+24)*p
+        mask=Image.fromarray(np.clip((edge-np.arange(W)+12)/24*255,0,255).astype('uint8')[None,:]).resize((W,H))
+        im=Image.composite(settled_chrome('light'),settled_chrome('dark'),mask)
+    else:
+        im=(settled_chrome(theme).copy() if f>=settled else chrome(f,theme))
+        if beat['hero']=='circuit':
+            hf=min(f,90) if f<es else round(90*(ts-f)/(ts-es))-1
+        else:hf=min(f-te,130)
+        h=hero(hf,theme,beat['hero']);im.paste(h,(150,650),h)
+        st=M['firstTopicStart'] if i==0 else beat['start']; text_end=ts if i==1 else end
+        text(im,'topic',[(beat['topic'],'secondary' if i==0 else 'normal')],f,st,525,theme,text_end)
+        if 'quote' in beat:
+            text(im,'directQuote',[(beat['quote'],'normal')],f,beat['start']+18,1460,theme,text_end);text(im,'quoteAttribution',[(beat['attribution'],'normal')],f,beat['start']+36,1575,theme,text_end)
+        else:text(im,'bottomText',[(beat['bottom'],'normal')],f,beat['start']+30,1460,theme,text_end)
     d=ImageDraw.Draw(im);d.rounded_rectangle((96,1816,983,1823),radius=4,fill=C['muted']);w=round(888*f/(N-1));
     if w:d.rounded_rectangle((96,1816,95+w,1823),radius=min(4,w//2),fill=C['primary'])
     return im
