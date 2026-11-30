@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync,mkdirSync,existsSync} from "node:fs";
+import {readFileSync,writeFileSync,mkdirSync,existsSync,mkdtempSync,readdirSync,linkSync} from "node:fs";
 import {createHash} from "node:crypto";
 import {resolve,relative,dirname} from "node:path";
 import {spawnSync} from "node:child_process";
@@ -28,9 +28,26 @@ let audio=null;if(s.audioPath){const file=resolve(root,"public",s.audioPath);aud
 const deps=JSON.parse(run("npm",["ls","--all","--json"]));
 run("npm",["run","validate"]);run("npm",["run","typecheck"]);
 mkdirSync(dirname(out),{recursive:true});
-const cli=resolve(root,"node_modules/.bin/remotion"),args=["render","NativeShort",out,"--props="+propsPath,"--codec=h264","--crf=14","--image-format=png","--pixel-format=yuv420p","--color-space=bt709","--overwrite"];
+const framesDir=mkdtempSync(resolve(root,"out/native-frames-"));
+const cli=resolve(root,"node_modules/.bin/remotion"),args=["render","NativeShort",framesDir,"--props="+propsPath,"--sequence","--image-format=png"];
 const render=spawnSync(cli,args,{cwd:root,stdio:"inherit"});if(render.status!==0)throw Error("native render failed");
-const probe=JSON.parse(run("ffprobe",["-v","error","-count_frames","-show_streams","-show_format","-of","json",out]));const v=probe.streams.find(x=>x.codec_type==="video");if(!v||v.width!==1080||v.height!==1920||v.avg_frame_rate!=="60/1"||Number(v.nb_read_frames)!==frames||v.codec_name!=="h264"||v.pix_fmt!=="yuv420p"||v.color_space!=="bt709")throw Error("export metadata mismatch");if(s.audioPath&&!probe.streams.some(x=>x.codec_type==="audio"))throw Error("audio missing");
+const pngs=readdirSync(framesDir).filter(p=>p.endsWith(".png")).map(p=>({p,n:Number(p.match(/(\d+)\.png$/)?.[1])})).sort((a,b)=>a.n-b.n);
+if(pngs.length!==frames||pngs.some((p,i)=>!Number.isInteger(p.n)||p.n!==pngs[0].n+i))throw Error("missing or misordered PNG frames");
+const sequenceDir=resolve(framesDir,"ordered");mkdirSync(sequenceDir);
+for(let i=0;i<pngs.length;i++){const src=resolve(framesDir,pngs[i].p),bytes=readFileSync(src);if(bytes.readUInt32BE(16)!==1080||bytes.readUInt32BE(20)!==1920)throw Error("PNG dimensions differ at "+i);linkSync(src,resolve(sequenceDir,String(i).padStart(6,"0")+".png"))}
+const input=resolve(sequenceDir,"%06d.png"),vf="scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p";
+const enc=["-v","error","-y","-framerate","60","-i",input];
+if(s.audioPath){const af=resolve(root,"public",s.audioPath);const duration=Number(run("ffprobe",["-v","error","-show_entries","format=duration","-of","default=nw=1:nk=1",af]));if(!Number.isFinite(duration)||Math.abs(duration-s.durationSeconds)>.05)throw Error("mixed audio duration differs from video");enc.push("-i",af,"-map","0:v:0","-map","1:a:0","-c:a","aac","-b:a","192k")}else enc.push("-an");
+enc.push("-vf",vf,"-c:v","libx264","-profile:v","high","-crf","14","-preset","slow","-pix_fmt","yuv420p","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709","-color_range","tv","-movflags","+faststart","-frames:v",String(frames),"-t",String(s.durationSeconds),out);
+run("ffmpeg",enc);
+const probe=JSON.parse(run("ffprobe",["-v","error","-count_frames","-show_streams","-show_format","-of","json",out]));const v=probe.streams.find(x=>x.codec_type==="video");if(!v||v.width!==1080||v.height!==1920||v.avg_frame_rate!=="60/1"||Number(v.nb_read_frames)!==frames||v.codec_name!=="h264"||v.profile!=="High"||v.pix_fmt!=="yuv420p"||v.color_space!=="bt709")throw Error("export metadata mismatch");if(s.audioPath&&!probe.streams.some(x=>x.codec_type==="audio"))throw Error("audio missing");
 run("ffmpeg",["-v","error","-xerror","-i",out,"-f","null","-"]);
-const report={storyId:s.storyId,sourceCommit:git("rev-parse","HEAD"),propsPath,propsSha256:hash(readFileSync(resolve(root,propsPath))),fontRecords,audio,dependencies:deps,node:process.version,renderCommand:[cli,...args],outputSha256:hash(readFileSync(out)),frameModelChecked:frames,decodedFrames:Number(v.nb_read_frames),probe,visualInspection:"PENDING: inspect actual encoded frames, transition intervals, gradient and text edges; no owner approval implied"};
+const mp4=readFileSync(out);let pos=0,moov=-1,mdat=-1;while(pos+8<=mp4.length){let size=mp4.readUInt32BE(pos);const type=mp4.toString("ascii",pos+4,pos+8);if(type==="moov")moov=pos;if(type==="mdat")mdat=pos;if(size===1){size=Number(mp4.readBigUInt64BE(pos+8));}if(size<8)break;pos+=size;}if(moov<0||mdat<0||moov>mdat)throw Error("MP4 faststart metadata missing");
+const stat=relative(root,resolve(framesDir,"psnr.log")).replaceAll("\\","/");
+run("ffmpeg",["-v","error","-framerate","60","-i",input,"-i",out,"-filter_complex","[0:v]"+vf+"[reference];[1:v][reference]psnr=stats_file="+stat,"-an","-f","null","-"]);
+const stats=readFileSync(resolve(root,stat),"utf8").trim().split("\n");if(stats.length!==frames)throw Error("PSNR coverage mismatch");
+const values=stats.map(l=>Number(l.match(/psnr_avg:([\d.]+|inf)/)?.[1]?.replace("inf","Infinity")));
+if(values.some(v=>Number.isNaN(v)||v<32))throw Error("compression quality regression (PSNR below 32 dB); inspect PNG and encoded frames");
+const minPSNR=Math.min(...values);
+const report={storyId:s.storyId,sourceCommit:git("rev-parse","HEAD"),propsPath,propsSha256:hash(readFileSync(resolve(root,propsPath))),fontRecords,audio,dependencies:deps,node:process.version,renderCommand:[cli,...args],encodeCommand:["ffmpeg",...enc],losslessFrames:framesDir,compressionQA:{frames:stats.length,minPSNR:Number.isFinite(minPSNR)?minPSNR:"infinite",thresholdDb:32,metric:"YUV420 reference PSNR, not a visual approval"},outputSha256:hash(readFileSync(out)),frameModelChecked:frames,decodedFrames:Number(v.nb_read_frames),probe,visualInspection:"PENDING: inspect actual encoded frames, transition intervals, gradient and text edges; no owner approval implied"};
 writeFileSync(out+".qa.json",JSON.stringify(report,null,2)+"\n");console.log("Technical checks passed; visual review remains mandatory: "+out+".qa.json");
