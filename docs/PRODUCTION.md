@@ -20,7 +20,7 @@ Before adopting the implementation for a story:
 3. Implement reusable GlyphWire primitives and story-specific modules; retain the original story/schema and prior source. Port GW-002 from editable source, keeping approved visual/audio decisions and correcting only known defects. Run applicable repository tests and new renderer-specific regression checks; record any historical checks that cannot run or fail, without disabling them to claim success.
 4. Retain reproducible render commands, dependency versions, input and output hashes, frame count/duration, and QA evidence before sharing any preview. Require full visual and technical QA under the source-first gate below.
 
-The Python renderer and its commands do not yet exist. The retained Remotion NativeShort and render-native.mjs are historical implementation candidates; their source/model tests remain useful reference checks. Their previous dependency installation and browser-render prerequisites are no longer production gates. No CI repair, deletion of prior code or native rendering success is implied by this policy update.
+The source-driven [Python technical proof](verification/python-technical-demo.md) has a verified offline render command and QA evidence; the reusable production renderer and story migration remain pending. The retained Remotion NativeShort and render-native.mjs are historical implementation candidates; their source/model tests remain useful reference checks. Their previous dependency installation and browser-render prerequisites are no longer production gates. No CI repair, deletion of prior code or native rendering success is implied by this policy update.
 
 ## Audio mixer
 ```sh
