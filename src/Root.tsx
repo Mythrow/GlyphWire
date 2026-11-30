@@ -2,6 +2,7 @@ import React from "react";
 import { Composition } from "remotion";
 import { BrandPreview, TOTAL_FRAMES } from "./brand/BrandPreview";
 import { FontGate } from "./brand/fonts";
+import { BelgiumThumbnail } from "./news/BelgiumThumbnail";
 import { NativeShort } from "./news/NativeShort";
 import type { Story } from "./news/model";
 import demo from "../stories/design-proof.json";
@@ -19,6 +20,7 @@ const GBrand=gate(BrandPreview), GLegacy=gate(ShortTemplate), GTopic=gate(TopicS
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition id="BelgiumThumbnail" component={BelgiumThumbnail} durationInFrames={1} fps={FPS} width={frame.width} height={frame.height}/>
       <Composition id="NativeShort" component={NativeShort} defaultProps={demo as Story} durationInFrames={demo.durationSeconds*FPS} fps={FPS} width={frame.width} height={frame.height} calculateMetadata={({props})=>({durationInFrames:Math.round(props.durationSeconds*FPS)})}/>
       <Composition
         id="BrandPreview"

@@ -1,0 +1,56 @@
+{
+  "storyId": "gw-002-belgium-data-centre",
+  "status": "draft; visual cues provisional, narration not generated; not publication approved",
+  "eventDate": "2026-11-28",
+  "sources": [
+    {
+      "url": "https://www.afp.com/de/node/3855177",
+      "date": "2026-11-28",
+      "supports": [
+        "Google confirmed halt",
+        "near Charleroi",
+        "water-cooling permit dispute",
+        "verbatim quote excerpt"
+      ]
+    },
+    {
+      "url": "https://www.theguardian.com/world/2026/nov/27/belgian-authorities-order-google-to-halt-datacentre-construction-over-lack-of-permits",
+      "date": "2026-11-28",
+      "supports": [
+        "regional site",
+        "appeal and January legal milestone"
+      ]
+    },
+    {
+      "url": "https://www.letemps.ch/en/cyber/belgium-forces-google-to-halt-construction-of-a-data-centre",
+      "date": "2026-11-27",
+      "supports": [
+        "water-cooling amendment refused",
+        "hearing scheduled early January 2027"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "text": "Google halted construction near Charleroi",
+      "source": "https://www.afp.com/de/node/3855177"
+    },
+    {
+      "text": "Water cooling plan refused",
+      "source": "https://www.letemps.ch/en/cyber/belgium-forces-google-to-halt-construction-of-a-data-centre"
+    },
+    {
+      "text": "We have halted works",
+      "source": "https://www.afp.com/de/node/3855177",
+      "type": "exact short excerpt"
+    },
+    {
+      "text": "Court hearing in January 2027",
+      "source": "https://www.letemps.ch/en/cyber/belgium-forces-google-to-halt-construction-of-a-data-centre",
+      "note": "Guardian reports anticipated ruling on 7 January; preserve month-only hearing treatment; confirm procedural wording before final publication."
+    }
+  ],
+  "previewAudio": "none until source soundtrack/loop and actual narration are verified; no claimed approved narration",
+  "reference": "Prior Belgium creative reviews (visual comparison only; never source assets).",
+  "revision": "native-source-r1"
+}

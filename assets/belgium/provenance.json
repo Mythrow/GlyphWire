@@ -1,0 +1,75 @@
+{
+  "dataset": "Natural Earth 1:10m admin-0 boundaries via pinned geojson-regions mirror",
+  "licenseUrl": "https://www.naturalearthdata.com/about/",
+  "sources": [
+    {
+      "code": "FRA",
+      "sourceRepository": "https://github.com/AshKyd/geojson-regions",
+      "revision": "20866bdccdf4c849d10ed8897db3d8a8297f675a",
+      "path": "public/countries/10m/FRA.geojson",
+      "sourceGitBlob": "a0d6747d9cfd3768393397a76d3edd0e2e726fd1",
+      "license": "Natural Earth public domain geographic data",
+      "polygons": 7
+    },
+    {
+      "code": "GBR",
+      "sourceRepository": "https://github.com/AshKyd/geojson-regions",
+      "revision": "20866bdccdf4c849d10ed8897db3d8a8297f675a",
+      "path": "public/countries/10m/GBR.geojson",
+      "sourceGitBlob": "29e0aa9024c91f5a861c16dc04ec6da963f6384b",
+      "license": "Natural Earth public domain geographic data",
+      "polygons": 15
+    },
+    {
+      "code": "DEU",
+      "sourceRepository": "https://github.com/AshKyd/geojson-regions",
+      "revision": "20866bdccdf4c849d10ed8897db3d8a8297f675a",
+      "path": "public/countries/10m/DEU.geojson",
+      "sourceGitBlob": "a6dfbd941b00cb21b0a8db836573ddaefe741624",
+      "license": "Natural Earth public domain geographic data",
+      "polygons": 19
+    },
+    {
+      "code": "NLD",
+      "sourceRepository": "https://github.com/AshKyd/geojson-regions",
+      "revision": "20866bdccdf4c849d10ed8897db3d8a8297f675a",
+      "path": "public/countries/10m/NLD.geojson",
+      "sourceGitBlob": "e77c0236c8be79a5a6f9720075200a40e667e197",
+      "license": "Natural Earth public domain geographic data",
+      "polygons": 9
+    },
+    {
+      "code": "LUX",
+      "sourceRepository": "https://github.com/AshKyd/geojson-regions",
+      "revision": "20866bdccdf4c849d10ed8897db3d8a8297f675a",
+      "path": "public/countries/10m/LUX.geojson",
+      "sourceGitBlob": "2cce4e90fe813cb33e4acabb2c6a7eed21171ec0",
+      "license": "Natural Earth public domain geographic data",
+      "polygons": 1
+    },
+    {
+      "code": "BEL",
+      "sourceRepository": "https://github.com/AshKyd/geojson-regions",
+      "revision": "20866bdccdf4c849d10ed8897db3d8a8297f675a",
+      "path": "public/countries/10m/BEL.geojson",
+      "sourceGitBlob": "2534c839a8136d44aeb29ee5da8ea4210de1072e",
+      "license": "Natural Earth public domain geographic data",
+      "polygons": 1
+    }
+  ],
+  "cityMarkers": [
+    {
+      "name": "Charleroi",
+      "lon": 4.4446,
+      "lat": 50.4108,
+      "scope": "city centre, not project coordinates"
+    },
+    {
+      "name": "Brussels",
+      "lon": 4.3517,
+      "lat": 50.8503,
+      "scope": "city centre"
+    }
+  ],
+  "notes": "Regional polygons selected by geographic extent; the source coordinates are retained without simplification. Render preflight must hash these assets and verify projection, boundaries and label placement. The facility is an illustrative schematic, not site evidence."
+}
