@@ -2,7 +2,7 @@
 
 This log records only what the project owner has approved in the project chat.
 Items still undecided are listed under **Open**, not as decisions.
-Last updated: 2026-11-28.
+Last updated: 2026-11-30.
 
 ## Approved decisions
 
@@ -108,7 +108,7 @@ Choose variants according to the story, not a fixed sequence. Approval applies t
 
 ### Render quality (owner approved 2026-11-27)
 - Native 1080 × 1920 at 60fps for previews and final videos; no upscaling or frame interpolation. Keep elapsed-time motion consistent with the approved original animation, sampling at 60fps.
-- Vector graphics where possible, original approved fonts, high-quality H.264 (12–20 Mbps reference target; quality-based encoding may vary with scene complexity). Lossless frame capture for native Remotion. Verify resolution, frame count, decoding and visible fine detail. Standalone fallback renders must be identified as such.
+- Vector graphics where possible, original approved fonts, high-quality H.264 (12–20 Mbps reference target; quality-based encoding may vary with scene complexity). Lossless frame capture for native Remotion. Verify resolution, frame count, decoding and visible fine detail. Standalone design proofs must follow the source-first gate below; old raster-derived previews are historical only.
 
 ### Editorial alignment (owner confirmed 2026-11-27)
 - Center the opening headline and the persistent reduced headline on the same horizontal centreline throughout scaling. Center supporting paragraphs, topic headings and their labels by default; align related local labels to their own glyph or timeline anchor. Keep the existing top-left category and top-right logo. Historical baseline retained for comparison.
@@ -120,7 +120,7 @@ Choose variants according to the story, not a fixed sequence. Approval applies t
 ### V7 visual review and supporting information (owner approved 2026-11-27)
 - V7 centered text and constructive glyph entrances/deconstructive exits accepted by owner as visual direction. Preserve them in future previews. This approval is not publication approval or a native Remotion test.
 - Header category and Signal G main ring must share an optical vertical centerline; retain logo position and size. Calibrate using actual visible glyph bounds and the selected font, not container alignment alone.
-- Supporting information is adaptive rather than a mandatory bottom footer: key takeaway, verified direct quotation, attributed paraphrase, or key data. Center supporting text by default; local labels align to the corresponding glyph. Prefer 6–12 words and 1–2 lines, Inter 44–52px primary, 32–36px secondary. Highlight sparingly with semantic brand colors. Omit redundant text.
+- Supporting information is adaptive rather than a mandatory bottom footer: key takeaway, verified direct quotation, attributed paraphrase, or key data. Center supporting text by default; local labels align to the corresponding glyph. Prefer 6–12 words and 1–2 lines, historical Inter 44–52px primary, 32–36px secondary (superseded by the approved typography roles below). Highlight sparingly with semantic brand colors. Omit redundant text.
 - Direct quotes must be verified verbatim; use a distinct quotation design, independent speaker identity/role reveal, optional portrait, original letter animation, and reverse stagger or directional withdrawal. Paraphrases must remain unquoted and explicitly attributed. Sources remain in description only.
 - Give dates and numbers their own visual hierarchy. Supporting information may move relative to the glyph as the story requires; preserve readability and the fixed brand frame.
 
@@ -160,7 +160,12 @@ Owner approved no continuous narration captions in GlyphWire videos (meaningful 
 Owner requested music 2 dB below prior reference and 3 dB duck depth rather than 6 dB. Voice +3 dB (141.3%), music -11 dB (28.2%), ducked music -14 dB (20.0%). config/audio.json is authoritative. Rights and loop verification remain pending. Owner rejected the Belgium light preview's crude low-resolution map, box-like map mask, static logo, overly basic visuals and changed accent colours. Preserve exact Signal Lime #A3E635, Wire Cyan #38BDF8 and Alert Coral #FF625C in both themes; light uses Ivory background and Ink body text. Use high-contrast text treatment as necessary, without silently redefining the brand palette; exact treatment awaits review. Use accurate higher-detail geographic data with verified provenance/licensing and suitable projection, continuous camera movement without rectangular map panels, anchored non-overlapping labels, animated original Signal G and layered story-specific visuals. No new preview design is approved by this feedback.
 
 ### Belgium V2 review (owner directed 2026-11-29)
-Owner feedback on Belgium light-theme V2 (2026-11-29): the higher-detail full-frame map direction is accepted; retain accurate geographic source, unboxed continuous camera and non-overlapping labels. Light theme uses only the animated Signal G mark, without dark tile. Semantic emphasis must colour the text itself (headline, topic, supporting text, risk words, quotes and dates), not substitute decorative underlines; avoid partial underline fragments. Keep original accent hues in graphics and logo; contrast-safe text-only variants may be proposed for light backgrounds, subject to owner review. Central story graphics must be substantial, complete and layered correctly; draw infrastructure paths under equipment or route around it, never accidentally cross over equipment. In quotation scenes keep the central hero large and centered, put a smaller genuine italic quote below with separate upright attribution, avoid oversized duplicate quotation marks and decorative separators. For a scheduled date use animated calendar rather than clock; never imply a specific day not verified by reporting. The map direction is approved; the revised quote, calendar and light-theme styling still need visual review.
+Owner feedback on Belgium light-theme V2 (2026-11-29): the higher-detail full-frame map direction is accepted; retain accurate geographic source, unboxed continuous camera and non-overlapping labels. Light theme uses only the animated Signal G mark, without dark tile. Semantic emphasis must colour the text itself (headline, topic, supporting text, risk words, quotes and dates), not substitute decorative underlines; avoid partial underline fragments. Keep original accent hues in graphics and logo; historical contrast-safe text-only variants were proposed; superseded for the current review by the original-token rule below. Central story graphics must be substantial, complete and layered correctly; draw infrastructure paths under equipment or route around it, never accidentally cross over equipment. In quotation scenes keep the central hero large and centered, put a smaller genuine italic quote below with separate upright attribution, avoid oversized duplicate quotation marks and decorative separators. For a scheduled date use animated calendar rather than clock; never imply a specific day not verified by reporting. The map direction is approved; the revised quote, calendar and light-theme styling still need visual review.
+
+### Source-first production and original palette review (owner directed 2026-11-30)
+Every preview, revision and final video must be rendered from retained editable code and original assets; never use a previous GlyphWire MP4 or extracted frames as a revision input. Recover/rebuild missing source before rendering, preserve unrelated approved elements and verify visual regressions as well as playback. Follow the mandatory gate in PRODUCTION.md. The owner requested this correction after repeated clipping, duplicate graphics, colour switches and compression artifacts. Previous raster-patched previews are historical references, not production source.
+For the current light-theme review use only the existing brand tokens: Ivory background, Ink normal text, exact Signal Lime, Wire Cyan and Alert Coral highlights on text as well as graphics. Neutral/shading blends of existing tokens may be used for illustration depth; no new alternate accent palette or underline substitute. Report contrast concerns without silently changing colours. This is the owner-directed test palette, not final approval of the light-theme design.
+The owner also directed full-height text clearance (no clipped descenders), removal of duplicate facility graphics, fixed highlight colour throughout letter animation, and inspection of grain/banding across the entire preview. These corrections do not imply final light-theme approval. Do not reopen settled design choices without owner direction.
 
 ## Open
 These are not decided. Each needs an owner decision before work depends on it.
@@ -172,7 +177,7 @@ These are not decided. Each needs an owner decision before work depends on it.
 - **Thread model:** whether video build threads should move from the current
   model to Haiku 5.5 at medium effort.
 - **Partner flags:** only the US, China, the EU and Japan have flags. The other partner flags await the owner's list of countries.
-- **Light theme:** final colour tokens and map/quote/thumbnail artwork pending review.
+- **Light theme:** original-token review requested; final light-theme visual approval, quote and thumbnail design remain open. Higher-detail unboxed map direction is accepted; dataset/boundary details remain story-specific.
 - **Ivory:** the owner chose #F7F8F2 for text. Whether it is clear of other brands' colors is not checked.
 - **Visual module refinement:** final artwork, map detail/dataset/boundary handling, precise reading/hold times and further owner questions. Supported variants are approved above; production render approval remains separate.
 

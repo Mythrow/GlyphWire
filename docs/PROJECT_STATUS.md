@@ -1,6 +1,16 @@
 # GlyphWire — current status
 
-## Production foundation (review branch)
+## Current handoff — 2026-11-30 (read first)
+
+- Active review branch: `glyphwire/production-foundation`, PR #9. Core creative format approved (Meta glasses); Kokoro narration for that proof owner-approved. No publication approval. Caption-free, light theme supported, higher-detail unboxed map direction accepted. Current light review must use original brand accents for text and graphics; final light-theme, quote and thumbnail approval pending.
+- Immediate blocker: Belgium previews were repeatedly patched from compressed MP4s; latest owner reports grainy text and background banding. Editable Belgium composition is not in Git; do not treat raster previews as source. Next action: reconstruct the approved design as a retained native Remotion composition, pin assets and fonts, implement full-height independent text layers, stable span colours and single shared hero, then render once from source and perform the regression gate in PRODUCTION.md. No rebuilt video or implementation is claimed by this documentation commit.
+- Native code gaps verified by inspection: `LetterReveal.tsx` has entrance only (no reverse-stagger API); `TopicShort.tsx` is still legacy topic/hero renderer with no native Belgium map/quote/calendar composition, no light theme and default logo tile; `mix_audio.py` rejects the approved >1 voice gain and lacks ducking. Config/audio.json contains approved +3/-11/-14 dB targets. Rights/loop endpoint unresolved. No dependency lockfile in current tree; validation has no native frame render or full visual regression gate. CI failures previously reported; current CI result not asserted.
+- Registry contains only GW-001 tariff prototype; Meta and Belgium reviews not registered, no actual publication. Register real stories with evidence; do not infer approvals. Editorial sourcing policy and launch schedule remain open. See DECISIONS.md.
+- Source-first production is now mandatory; no video patches, no frozen replacements, no unrequested image substitutes. Document missing source/assets/QA honestly. Retain editable code and manifest in GitHub per story. Keep private audio and generated media outside Git.
+
+## Historical milestones (superseded where the current handoff differs)
+
+### Production foundation (review branch)
 
 - Approved identity and creative rules: [DECISIONS.md](DECISIONS.md).
 - Existing tariff proof: 24 seconds, four topic heroes; original timings are carried forward as provisional, not acoustically verified. Source article and narration are not committed; ten partner placeholders remain unresolved. Not a release.
@@ -55,7 +65,7 @@ Owner approved Oxanium, Space Grotesk and Montserrat with the role weights/sizes
 Owner explicitly approved the entire format of `glyphwire-meta-glasses-approved-typography-preview.mp4`. This supersedes prior pending creative-format review status. Owner-approved narration and integrated visual/audio direction establish the creative reference; no publication approval, external story verification, fixed music gains or rights clearance is inferred. The preview is a standalone reconstructed MP4, not an editable native production composition.
 
 ### Next priorities
-1. Reproduce the approved format in reusable editable Remotion source, including adaptive scene modules, correct font loading, fixed-layout character reveals, reverse exits, and story-specific cue timings. Save editable source per story; avoid repeated patches to flattened MP4s.
+1. Reproduce the approved format in reusable editable Remotion source, including adaptive scene modules, correct font loading, fixed-layout character reveals, reverse exits, and story-specific cue timings. Save editable source per story; historical note superseded by the strict prohibition in PRODUCTION.md.
 2. Diagnose failing GitHub validation workflows, run typecheck and native render/visual/audio QA; keep PR #9 open until validated. At review, the latest five validation runs reported failure (latest checked head 076d2341b2a585af1bd20dfd49eb2cb788bce114). Root cause not yet investigated.
 3. Confirm reproducible music loop/mix settings and usage rights; verify source claims and define non-owner-reported fact-check policy.
 4. Set editorial cadence, selection policy, caption/light-variant choices if desired, thumbnail and upload metadata template, publishing schedule, and analytics review. Register each real story and obtain explicit final release approval. Registry currently contains only GW-001 tariff proof; do not infer a Meta glasses release.
@@ -71,3 +81,5 @@ The rejected thumbnail was a separately composed graphic, not an AI-generated im
 ## Belgium V2 review (2026-11-29)
 Owner feedback on Belgium light-theme V2 (2026-11-29): the higher-detail full-frame map direction is accepted; retain accurate geographic source, unboxed continuous camera and non-overlapping labels. Light theme uses only the animated Signal G mark, without dark tile. Semantic emphasis must colour the text itself (headline, topic, supporting text, risk words, quotes and dates), not substitute decorative underlines; avoid partial underline fragments. Keep original accent hues in graphics and logo; contrast-safe text-only variants may be proposed for light backgrounds, subject to owner review. Central story graphics must be substantial, complete and layered correctly; draw infrastructure paths under equipment or route around it, never accidentally cross over equipment. In quotation scenes keep the central hero large and centered, put a smaller genuine italic quote below with separate upright attribution, avoid oversized duplicate quotation marks and decorative separators. For a scheduled date use animated calendar rather than clock; never imply a specific day not verified by reporting. The map direction is approved; the revised quote, calendar and light-theme styling still need visual review.
 V3 visual review requested. Native Remotion integration, narration and publication approval remain pending; existing approved audio target settings unchanged.
+
+Current source-first rules recorded 2026-11-30; native implementation and CI fixes are separate pending engineering work.

@@ -21,3 +21,5 @@ The explicit two-line candidate uses 90px headline type and no wrapping within e
 See DECISIONS.md and NEWS_VISUAL_SYSTEM.md for owner-approved adaptive storytelling. The fixed topic and hero positions above describe the tariff preview, not mandatory future scene layout. Module-specific styling remains under review.
 
 At 60fps, original LetterReveal displacement remains 18px, with a 16-output-frame (8 reference tick) entrance and 2-output-frame (1 reference tick) stagger, preserving original elapsed-time easing. The legacy geometry helpers receive continuous 30Hz reference ticks, not rounded 30fps samples. Story startFrame values are actual 60fps frame indices.
+
+Historical tariff implementation only. All new previews/revisions are governed by the mandatory source-first rendering and regression gate in PRODUCTION.md; never use exported frames as editable layers.
