@@ -1,6 +1,6 @@
 # Approved GlyphWire YouTube banner — R4
 
-Owner approved 2026-12-01. Tagline: **The World in Motion**. Channel: [@GlyphWire](https://www.youtube.com/@GlyphWire). This is the approved editable master, not a new design or evidence of upload.
+Owner approved 2026-12-01. Tagline: **The World in Motion**. Channel: [@GlyphWire](https://www.youtube.com/@GlyphWire). This is the approved editable master. Owner confirmed uploading the banner to YouTube on 2026-12-01; live channel appearance has not been independently verified.
 
 - Source: ../../scripts/render_youtube_banner_r4.py (portable recovery of original local R4 source; identical render function, corrected device-review and safe-overlay helpers only).
 - Original 2560×1440 RGB PNG: GlyphWire-YouTube-Banner-R4.png; 70,782 bytes; SHA-256 1ceb3e0029e74f959884eee6c59215bbd741fae178441b150364e79fa3e4f732.
@@ -16,7 +16,7 @@ Reproduce from repository root after restoring the pinned dependencies and origi
 python scripts/render_youtube_banner_r4.py --out out/channel/GlyphWire-YouTube-Banner-R4.png
 ```
 
-Compare the output SHA-256 to the approved original above; inspect all device crops. Keep R1 historical; no new banner or tagline changes without owner approval. No live device check, upload or publication implied.
+Compare the output SHA-256 to the approved original above; inspect all device crops. Keep R1 historical; no new banner or tagline changes without owner approval. No live device check or Short publication implied.
 
 ## Verified recovery and reproduction
 
