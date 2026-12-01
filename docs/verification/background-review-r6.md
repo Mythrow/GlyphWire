@@ -11,3 +11,13 @@ python scripts/background_review.py --frame 480 --source-commit "$(git rev-parse
 ```
 
 The script checks full native dimensions, exact solid foreground core pixels against an independently rendered R5 reference, repeat determinism and time-varying background states. Visual inspection and QA evidence are required before delivery. No video requested or rendered. Owner review pending.
+
+## Actual static render QA
+
+Rendered all four candidates from source commit b8c36fcadcf2c1095ea329311d2ef7bcbf224eff. Verified local Git blobs for renderer, wrapper, story, tokens, font manifest and logo against GitHub; original five font identities verified by the R5 renderer. Runtime Pillow 12.3.0, CairoSVG 2.8.2, NumPy 2.3.5, fontTools 4.63.0. Native RGB PNGs at frame 480 (8.000 s). All four matched 36,393 exact solid-colour foreground core pixels against a freshly rendered R5 reference; antialiased and translucent edges may naturally blend differently. Determinism passed and each background differs at frames 480 and 540. Inspected all four native images and comparison board: no repeated logo wallpaper or isolated vertical scan bars in the new background layers, no cloudy gradients. Existing circuit halo glyph details and fine foreground edge aliasing retained; no unrelated artwork changes. All options dark; light-theme implementation and full motion/transition performance not visually verified. No video rendered, no approval or merge.
+
+Output SHA-256:
+- A: 736bed976592be0b91617f615052106055456f18e0b4db42e57b6612ae9ee39b
+- B: 18def9b56baa81c82d70d9259f1da30bdb9f63443b3028bc557379ac3e1a9c88
+- C: e6de341fc811163407cef5cc6adf303fc0948328ff3a29439bf2d5cca5f016f8
+- D: 6b739c89046580926e3c44dba5ff4fc0efc3ae4b58ef0e7d9e7cac5a68b6c169

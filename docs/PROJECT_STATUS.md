@@ -24,8 +24,10 @@
 
 - R5 source recovered and synchronized: subtle glyph backgrounds, fixed hero position with internal motion, faster entrance/exit and wipe, progress continuity correction. Corrected native R5 re-render complete: 900 frames, 15 s, min PSNR 52.65 dB, progress continuity verified, source/decoded visual samples inspected. Remaining fine-edge and light-theme contrast concerns documented; owner review pending.
 
+- Owner requested revised background designs as source-rendered frames before another video. Four dark-theme candidates rendered at R5 frame 480: contour currents, signal arcs, diagonal traces and layered facets. [R6 source and QA](verification/background-review-r6.md). No repeated logo wallpaper, isolated vertical scan bars or cloudy background. Await background review; no full video rendered and no new design approval.
+
 ## Next actions
-1. Obtain owner review of technical proof R5; recheck dependencies if runtime changes. Implement reusable renderer and port GW-002 from retained editable source; preserve approved designs and check all scenes and affected intervals. Follow PRODUCTION.md; no raster patches.
+1. Obtain owner approval of background options, then render the next technical proof revision and obtain owner review; recheck dependencies if runtime changes. Implement reusable renderer and port GW-002 from retained editable source; preserve approved designs and check all scenes and affected intervals. Follow PRODUCTION.md; no raster patches.
 2. Deliver native MP4 and independently rendered thumbnail after mandatory QA. Verify legal milestone wording for final publication and obtain owner review of light/quote/thumbnail treatment.
 3. After approval, continue narration handoff, verified final mix, publication decisions and real story registry.
 
