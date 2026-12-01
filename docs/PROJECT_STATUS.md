@@ -11,6 +11,8 @@
 
 - Unified qualification continuation: owner authorized work; conservative layout preflight integrated and nine isolated synthetic-mask geometry tests passed. Real R11 and parameterized-module integration suites are pending recovery of the complete source checkout and pinned fonts. See [layout preflight checkpoint](verification/unified-layout-preflight.md). No new module render or production qualification asserted.
 
+- Owner approved offline asset recovery on 2026-12-01. Versioned 25-file manifest, recovery CLI and eight synthetic-asset unit tests complete; actual production asset archive and real restoration remain blocked by missing local bytes and DNS. See [asset recovery](ASSET_RECOVERY.md). No full renderer qualification claimed.
+
 ## Verified engineering evidence
 - Prior foundation checks: see verification/2026-11-30-foundation.md.
 - Belgium source check: Git blob-matched model.ts (856a996a97ee87ef2b9568826de213d2c630a9af) and story JSON (fcc16729794578f8ca99c81e8568c8fd5615aff6) tested locally with Node 22.16.0. Strict standalone TypeScript model check passed. 1,500 planned frame states and 54,000 headline glyph states passed deterministic progress, hero continuity and semantic colour checks. These are model tests, not rendered-frame QA.

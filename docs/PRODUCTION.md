@@ -28,6 +28,10 @@ python scripts/mix_audio.py --voice public/private/narration.wav --speech-interv
 ```
 Replace VERIFIED_SECONDS with measured last full bar endpoint. speech.json contains audio_sha256 of the actual assembled voice and ordered intervals [{start,end}] in global seconds from verified alignment. Use config defaults; no guessed intervals or automatic clipping claims. 80ms attack, 150ms release and merge gaps up to 230ms are engineering defaults subject to listening QA. Outputs a WAV and QA JSON with hashes/gains; verify actual listening, peaks/loudness and rights. Private assets remain outside Git.
 
+## Offline asset recovery (2026-12-01)
+
+Use [ASSET_RECOVERY.md](ASSET_RECOVERY.md) and assets/asset-manifest.json for the mandatory asset identity preflight and offline recovery process. Restore exact authorized assets before rendering; never substitute fonts or fetch network assets during frame generation. Version and verify backups, and do not infer availability from a manifest or a previous runtime. Audio rights remain a separate release gate.
+
 ## Mandatory source-first rendering and regression gate (2026-11-30)
 
 Applies to EVERY visual preview, revision and final export, including experiments. Every video must be rendered programmatically at native resolution/cadence using the approved browser-independent GlyphWire Python pipeline. No substitute still/animation or browser-dependent fallback is permitted. If the approved renderer cannot run, block delivery and report the exact prerequisite. Previously exported MP4s, rasterized frames and screenshots are reference/QA material only, never the editable input to a new revision. Do not patch, recolour, erase, crop, retime, freeze or composite earlier video frames to implement design changes. Legitimate licensed editorial footage is a separate source asset, not a previous GlyphWire export. If the original source is missing, recover it or rebuild it from the approved design and retain it before rendering; if that cannot be done, report the blocker rather than delivering a patched preview.
