@@ -11,7 +11,7 @@
 
 - Unified qualification continuation: owner authorized work; conservative layout preflight integrated and nine isolated synthetic-mask geometry tests passed. Real R11 and parameterized-module integration suites are pending recovery of the complete source checkout and pinned fonts. See [layout preflight checkpoint](verification/unified-layout-preflight.md). No new module render or production qualification asserted.
 
-- Owner approved offline asset recovery on 2026-12-01. Versioned 25-file manifest, recovery CLI and eight synthetic-asset unit tests complete; actual production asset archive and real restoration remain blocked by missing local bytes and DNS. See [asset recovery](ASSET_RECOVERY.md). No full renderer qualification claimed.
+- Owner approved offline asset recovery on 2026-12-01. Versioned 25-file manifest, recovery CLI and eight synthetic-asset unit tests complete; actual production asset archive and real restoration remain blocked by missing local bytes and DNS. See [asset recovery](ASSET_RECOVERY.md). Recovery bootstrap stored in personal Library and rematerialized byte-identically (see ASSET_RECOVERY.md); production asset ZIP still pending. No full renderer qualification claimed.
 
 ## Verified engineering evidence
 - Prior foundation checks: see verification/2026-11-30-foundation.md.
