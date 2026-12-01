@@ -9,6 +9,7 @@ class Module:
     validate: Callable | None = None
     full_width: bool = False
     assets: tuple[str, ...] = ()
+    continuous: bool = False
 
 def validate_layer(hero, module):
     anchor = hero['anchor']
@@ -39,7 +40,11 @@ def render_layer(hero, module, local, mode, theme):
     if module.validate is None:
         layer = module.draw(local, mode, sample=4)
     else:
-        layer = module.draw(local, mode, sample=4, size=size, params=hero.get('params', {}), theme=theme)
+        extra = {}
+        if module.continuous:
+            elapsed = local if mode == 'enter' else (hero['enterEnd']-hero['start']+local if mode == 'steady' else hero['exitStart']-hero['start']+local-hero['exitOffset'])
+            extra['elapsed'] = elapsed
+        layer = module.draw(local, mode, sample=4, size=size, params=hero.get('params', {}), theme=theme, **extra)
     if layer.mode != 'RGBA' or layer.size != size:
         raise ValueError('module output does not match declared native layer')
     return layer
