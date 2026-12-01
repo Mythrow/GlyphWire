@@ -56,7 +56,7 @@ class ReviewRenderer(Renderer):
                                   line(x-w/2,y,x+w/2,y,lime,5)])
                         for n in range(1,8):
                             yy=bottom-n*48
-                            if yy>y:s.append(line(x-w/2+18,yy,x+w/2-18,cyan,1,.45))
+                            if yy>y:s.append(line(x-w/2+18,yy,x+w/2-18,yy,cyan,1,.45))
                     if mode!='enter':
                         label('topicSubtext',display(v),(x-span/2,y-60,x+span/2,y-12))
                     label('secondaryLabel',name,(x-span/2+4,650,x+span/2-4,698))
