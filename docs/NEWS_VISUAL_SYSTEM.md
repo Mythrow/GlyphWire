@@ -8,6 +8,10 @@ Owner decisions: DECISIONS.md. Exact palette and typography: brand/tokens.json a
 - Full-frame independent text, no clipping; include glyph ink/descenders, overhang and 18px movement in bounds. 2-frame stagger, 16-frame character reveal, cubic Bézier (0.2,0.8,0.2,1). Preserve word layout, assign span colour before opacity, reverse stagger or directional exit. No continuous captions.
 - Supporting text is adaptive: takeaway, attributed paraphrase (no quotation marks), verified direct quote or key data. Prefer 6–12 words, 1–2 lines. Large central graphic; smaller italic quote below with upright attribution. Paired dates comparable; scheduled dates calendar-led. No unsupported values/days.
 
+## Programmatic design exploration
+
+Follow the all-visuals policy in DECISIONS.md and the static preview gate in PRODUCTION.md. Background variations, glyph patterns, layouts, storyboards, thumbnails and individual frames are implemented as editable layers/configuration and rendered by the approved GlyphWire pipeline. For multiple options, render actual representative states using the canonical brand tokens and authentic fonts; keep the options separate and unapproved until owner review. Reuse the same source implementation for animation after approval. AI-generated concept imagery is not a substitute for actual source renders; an image or design request does not authorize AI image tools. Explicit owner exceptions and any rendering blockers are handled under PRODUCTION.md.
+
 ## Motion and module selection
 Construct, develop, sustain, deconstruct or transform. Keep shared objects as one instance across related beats; no duplicates or overlap. End settled. Avoid bounce/spin except semantically necessary radar; quiet dissolve when genuinely unrelated. Graphics must be substantial, complete, layered correctly and story-specific. Pipes/paths route behind or around equipment. Do not use decorative boxes, fake data, or misleading imagery.
 
