@@ -9,6 +9,7 @@ from .logo import SignalLogo
 from .backgrounds import Backgrounds, STYLES
 from .graphics import Graphics
 from .timeline import Timeline
+from .module_contract import render_layer
 
 class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
     def __init__(self, story, root=None):
@@ -80,7 +81,6 @@ class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
         if state.hero:
             h=state.hero
             local,mode=self.timeline.hero_state(h,frame)
-            hero=self.modules[h['module']](local,mode,sample=4)
-            assert hero.mode=='RGBA' and hero.size==(780,680)
+            hero=render_layer(h,self.modules[h['module']],local,mode,b['theme'])
             im.paste(hero,tuple(h['anchor']),hero)
         return self.progress(im,frame)

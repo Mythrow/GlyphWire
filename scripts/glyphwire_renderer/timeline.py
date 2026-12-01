@@ -2,6 +2,7 @@
 from bisect import bisect_right
 from dataclasses import dataclass
 import json
+from .module_contract import validate_layer
 
 def require(condition, message):
     if not condition:
@@ -47,8 +48,7 @@ class Timeline:
             require(all(integer(h[k]) for k in ('start','enterEnd','exitStart','end','exitOffset')), 'hero timing types')
             require(last<=h['start']<h['enterEnd']<=h['exitStart']<h['end']<=n, 'overlapping or invalid hero intervals')
             require(h['end']-h['exitStart']==motion['heroOutDuration'] and h['exitOffset'] in (0,1), 'hero exit timing')
-            a=h['anchor']
-            require(len(a)==2 and all(integer(x) for x in a) and 96<=a[0]<=204 and 480<=a[1]<=720, 'hero anchor')
+            validate_layer(h, modules[h['module']])
             last=h['end']
         self.transitions=story['transitions']
         last=0

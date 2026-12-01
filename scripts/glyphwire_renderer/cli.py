@@ -71,6 +71,9 @@ def main():
        'visualReview':'pending','publicationApproved':False,
        'runtime':{'python':platform.python_version(),'platform':platform.platform(),'pillow':version('Pillow'),'cairosvg':version('CairoSVG'),'numpy':version('numpy'),'fonttools':version('fonttools'),'raqm':features.version('raqm'),'freetype':features.version('freetype2'),'ffmpeg':subprocess.check_output(['ffmpeg','-version'],text=True).splitlines()[0]},
        'assetHashes':{str(x.relative_to(r.ROOT)):sha(x) for x in [r.ROOT/'brand/tokens.json',r.ROOT/'brand/fonts.json',r.ROOT/'brand/logo/glyphwire-mark-transparent.svg',r.ROOT/'config/motion-r11.json',r.ROOT/'scripts/hero_sampling.py',*(r.ROOT/'public'/f['file'] for f in json.loads((r.ROOT/'brand/fonts.json').read_text()))]}}
+    for h in r.S['heroes']:
+        for rel in r.modules[h['module']].assets:
+            q['assetHashes'][rel]=sha(r.ROOT/rel)
     q.update(encode(seq,out,r.N,a.audio))
     out.with_suffix('.qa.json').write_text(json.dumps(q,indent=2)+'\n')
 if __name__=='__main__':

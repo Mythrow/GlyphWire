@@ -2,8 +2,10 @@
 import math
 from .primitives import rgb, blend, ease, draw_small_g, draw_path_partial, polyline_point
 from hero_sampling import hero_canvas, finish_hero
+from .module_contract import Module
+from .flag_modules import FlagModules
 
-class Graphics:
+class Graphics(FlagModules):
     def hero_circuit(self, local, mode='steady', *, sample=4):
         n = rgb(self.C['text'])
         bg = rgb(self.C['background'])
@@ -107,4 +109,4 @@ class Graphics:
 
     def hero_registry(self):
         # Register new independent editable modules here; unsupported names fail.
-        return {'circuit': self.hero_circuit, 'calendar': self.hero_calendar}
+        return {'circuit': Module(self.hero_circuit), 'calendar': Module(self.hero_calendar), **self.flag_registry()}
