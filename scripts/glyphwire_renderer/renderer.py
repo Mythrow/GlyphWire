@@ -11,6 +11,7 @@ from .graphics import Graphics
 from .timeline import Timeline
 from .module_contract import render_layer
 from .layout_guard import preflight_layout
+from .adaptive_text import prepare
 
 class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
     def __init__(self, story, root=None):
@@ -30,13 +31,17 @@ class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
         assert len(self.fonts)==5
         self.modules=self.hero_registry()
         self.timeline=Timeline(self.S,self.C,self.R,STYLES,self.modules,self.M)
+        self.headline_size = None
+        if any(k in c for b in self.S['beats'] for c in b['texts'] for k in ('fontSize', 'glyphOffset')):
+            raise ValueError('reserved internal text fields')
+        prepare(self)
         # Preflight actual glyph coverage before any frame generation.
         self.layout('header',((self.S['category'],'normal'),))
         for line in self.S['headline']:
-            self.layout('openingHeadline',tuple(tuple(x) for x in line))
+            self.layout('openingHeadline',tuple(tuple(x) for x in line),self.headline_size)
         for beat in self.S['beats']:
             for c in beat['texts']:
-                self.layout(c['role'],tuple(tuple(x) for x in c['spans']))
+                self.layout(c['role'],tuple(tuple(x) for x in c['spans']),c.get('fontSize'))
         self.layout_regions = preflight_layout(self)
 
     def chrome(self, frame, beat):
@@ -51,7 +56,7 @@ class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
         lay=Image.new('RGBA',(self.W,260),(0,0,0,0))
         idx=0
         for li,line in enumerate(self.S['headline']):
-            idx+=self.text(lay,'openingHeadline',line,frame,0,90+li*108,theme,idx=idx)
+            idx+=self.text(lay,'openingHeadline',line,frame,0,90+li*108,theme,idx=idx,size=self.headline_size)
         scale=1-.44*ease((frame-self.S['shrinkAt'])/self.M['shrinkDuration'])
         size=(round(self.W*scale),round(260*scale))
         lay=lay.resize(size,Image.Resampling.LANCZOS)
@@ -79,7 +84,7 @@ class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
         b=state.beat
         im=self.chrome(frame,b)
         for c in b['texts']:
-            self.text(im,c['role'],c['spans'],frame,c['start'],c['baseline'],b['theme'],c['end'])
+            self.text(im,c['role'],c['spans'],frame,c['start'],c['baseline'],b['theme'],c['end'],idx=c.get('glyphOffset',0),size=c.get('fontSize'))
         if state.hero:
             h=state.hero
             local,mode=self.timeline.hero_state(h,frame)

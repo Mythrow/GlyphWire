@@ -20,14 +20,15 @@ class Typography:
         return self.C['text'] if theme == 'dark' else self.C['background']
 
     @lru_cache(maxsize=256)
-    def font(self, role):
+    def font(self, role, size=None):
         r = self.R[role]
-        size = r['size'] + (6 if role == 'openingHeadline' else 0)
+        if size is None:
+            size = r['size'] + (6 if role == 'openingHeadline' else 0)
         b, cmap = self.fonts[(r['family'], r['weight'], r['style'])]
         return ImageFont.truetype(io.BytesIO(b), size, layout_engine=ImageFont.Layout.RAQM), cmap
     @lru_cache(maxsize=256)
-    def layout(self, role, spans):
-        f, cmap = self.font(role)
+    def layout(self, role, spans, size=None):
+        f, cmap = self.font(role, size)
         txt = ''.join(s[0] for s in spans)
         width = f.getlength(txt, features=FEAT)
         glyphs = []
@@ -48,8 +49,8 @@ class Typography:
         return self.ink(theme) if key == 'normal' else self.C[key]
 
 
-    def text(self, layer, role, spans, f, start, base, theme, end=None, left=False, idx=0):
-        width, gs = self.layout(role, tuple(tuple(s) for s in spans))
+    def text(self, layer, role, spans, f, start, base, theme, end=None, left=False, idx=0, size=None):
+        width, gs = self.layout(role, tuple(tuple(s) for s in spans), size)
         origin = 96 if left else self.W / 2 - width / 2
         in_dur = self.M['glyphInDuration']
         out_dur = self.M['glyphOutDuration']

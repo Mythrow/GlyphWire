@@ -90,7 +90,9 @@ def preflight_layout(renderer):
 
     headline_lines = []
     for i, spans in enumerate(s['headline']):
-        width, glyphs = r.layout('openingHeadline', tuple(tuple(x) for x in spans))
+        args = ('openingHeadline', tuple(tuple(x) for x in spans))
+        size = getattr(r, 'headline_size', None)
+        width, glyphs = r.layout(*args) if size is None else r.layout(*args, size)
         box = text_envelope(width, glyphs, 90 + i * 108, exits=False)
         require_inside(f'headline line {i + 1}', box, Box(95, 0, 985, 260))
         headline_lines.append(box)
@@ -117,7 +119,9 @@ def preflight_layout(renderer):
     for i, beat in enumerate(s['beats']):
         for j, cue in enumerate(beat['texts']):
             name = f'beat {i + 1} text {j + 1} ({cue["role"]})'
-            width, glyphs = r.layout(cue['role'], tuple(tuple(x) for x in cue['spans']))
+            args = (cue['role'], tuple(tuple(x) for x in cue['spans']))
+            size = cue.get('fontSize')
+            width, glyphs = r.layout(*args) if size is None else r.layout(*args, size)
             box = text_envelope(width, glyphs, cue['baseline'])
             require_inside(name, box, Box(95, 0, 985, 1720))
             regions.append(Reserved(name, cue['start'], cue['end'], box))
