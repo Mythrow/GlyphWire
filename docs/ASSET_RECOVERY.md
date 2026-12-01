@@ -36,3 +36,17 @@ Eight offline unit tests passed using synthetic assets: round-trip ZIP restore a
 ## Persistent recovery bootstrap
 
 Personal Library `/GlyphWire/GlyphWire-Recovery-Bootstrap-2026-12-01-r1.zip` (library ID `libfile_87b7e84be65081918aa02cc021e1216f`). Contains README, exact committed manifest, recovery CLI and tests only; no production asset bytes. Uploaded and rematerialized via Library; byte-for-byte comparison passed, ZIP CRC checks passed, size 6304 bytes, SHA-256 `2141530d062b9d47c672c9bf8495cc8d981555f89ec759927d6c810c424500ff`. This establishes persistent bootstrap availability and a working Library-to-runtime route, not production asset availability. Retrieve by name or ID on future sessions; actual asset ZIP remains pending.
+
+## Verified production asset backup — 2026-12-01
+
+Owner supplied GitHub source ZIP bearing commit d77b4d2fabc35d893f1053265489348be654669b (146 files; ZIP CRC passed). The archive manifest's Git blob 07f22a1fe0da6bbc22a535f75d5cded93a79af50 matches the authoritative GitHub tree. All 25 manifest entries passed exact size, Git blob and recorded SHA-256 checks. Created both archives with the committed recovery CLI; restored all 25 assets to an empty directory, then uploaded archives to the private personal Library /GlyphWire and rematerialized them. Both recovered ZIPs matched the originals byte-for-byte; all 25 restored assets verified again in a fresh directory. The earlier pending archive status is superseded.
+
+| Library file | Library ID | SHA-256 |
+| --- | --- | --- |
+| GlyphWire-Assets-2026-12-01-r1.zip (24 core/geography files, 626841 bytes) | libfile_3ea5c2a1dc6081918538470127b53051 | ca690a976a7aeee200a59f94c9b18bbe037f99d8a942f7119982a38b61d73c6c |
+| GlyphWire-Private-Audio-2026-12-01-r1.zip (1 audio file, 1266807 bytes) | libfile_d07845e498988191bc2686e9fadc7111 | 58f5449e3de63b09982bb9a773af0c15372e9ef07c82fcca54e022aba426c0 |
+| GlyphWire-Source-Snapshot-d77b4d2.zip (2151404 bytes) | libfile_303c85e2c5d48191b3c1d73c0a27addf | b2f5399916b39bb14b544e20738066c061abd2faf83c1337f40ca9b0559528b1 |
+
+The source snapshot was rematerialized and compared byte-for-byte. An initial Library alias GlyphWire-Source-d77b4d2.zip could not be materialized; use the verified Source-Snapshot filename above instead. The snapshot is a recovery base, not the latest GitHub authority; reconcile subsequent commits and validate current manifest before rendering. Do not duplicate or publicly redistribute private audio. The music publication rights/loop endpoint remain unresolved.
+
+Reproduction: `python scripts/recover_assets.py pack --groups core,geography --archive <visual-zip>`; separately pack audio with `--groups audio`. Then `python scripts/recover_assets.py recover --root <empty-dir> --manifest assets/asset-manifest.json --groups core,geography,audio --archive <visual-zip> --archive <audio-zip>`. No new external mirror or network access was required for verified Library recovery. Runtime dependency and renderer checks are recorded in verification/unified-asset-restore.md.
