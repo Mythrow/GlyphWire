@@ -3,6 +3,7 @@
 Last consolidated: 2026-12-01. Historical decisions and original wording are retained in archive/2026-11-30/DECISIONS.md and Git history. Unresolved items below are not approvals.
 
 ## Identity and editorial
+- Owner confirmed the discussed channel configuration on 2026-12-01; see publishing/channel-settings.md. Global English-language international news coverage; India country of residence, not made for kids, News & Politics category, no default video location.
 - Channel description adopted by owner on 2026-12-01; retained text in publishing/channel-description.md (owner-confirmed addition, not independently checked on YouTube).
 - **Channel branding (owner approved 2026-12-01):** GlyphWire, @GlyphWire, tagline **The World in Motion**. Original Signal G profile picture applied by owner. Banner R4 approved: original Ink editorial ribbon background, Signal G beside Ivory GlyphWire wordmark, modern lime/cyan divider and centered Ivory Montserrat 500 36px tagline. Canonical assets and reproduction: brand/banner/README.md; original logos in brand/logo/. Earlier News in Motion proposal superseded. Owner confirmed manual banner upload on 2026-12-01.
 - GlyphWire, YouTube Shorts only. Quick informative modern-futuristic programmatic motion graphics; normally 15–30s, up to about 60s if needed. Topics: Latest News, World News, World Affairs, Business, Technology, Science.
