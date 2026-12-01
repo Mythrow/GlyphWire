@@ -73,7 +73,7 @@ class MediaTests(unittest.TestCase):
                 h.update(module=name,params=p);s['heroes']=[h];s['beats']=s['beats'][:1];s['durationFrames']=180
                 r=Renderer(s,root=root);h=r.S['heroes'][0];m=r.modules[name]
                 b=render_layer(h,m,60,'steady','dark')
-                self.assertEqual(b.size,(888,860));self.assertEqual(b.getpixel((444,340)),(180,40,80,255))
+                self.assertEqual(b.size,(888,964) if name=='portrait-photo' else (888,860));self.assertEqual(b.getpixel((444,340)),(180,40,80,255))
                 if name=='portrait-photo':self.assertEqual(b.getpixel((124,20))[3],0)
                 self.assertIsNone(render_layer(h,m,0,'enter','dark').getbbox())
                 self.assertIsNone(render_layer(h,m,18,'exit','dark').getbbox())

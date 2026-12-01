@@ -1,12 +1,13 @@
 """Offline original-photo layers; no generated replacement, network or retouch."""
 import hashlib
 import io
+import math
 from functools import lru_cache
 from pathlib import Path
 from urllib.parse import urlsplit
 from PIL import Image, ImageCms, ImageDraw, ImageOps
 from .module_contract import Module
-from .flag_modules import circle
+from .flag_modules import circle, line
 from .numerical_modules import decimal_value
 
 REQUIRED={'mode','asset','sha256','source','rights','credit','creditInFrame','subject','context','focus'}
@@ -81,22 +82,52 @@ class PhotoModules:
         im=self.original_photo(asset,sha)
         return photo_crop(im,(640,640) if portrait else (840,600),focus)
 
-    def photo_labels(self,p,layer=None,opacity=1,theme='dark'):
-        self.numeric_label('topicSubtext',p['subject'],(20,680,868,745),layer=layer,opacity=opacity,theme=theme)
-        self.numeric_label('secondaryLabel',p['context'],(20,752,868,795),layer=layer,opacity=opacity,theme=theme)
+    def photo_labels(self,p,layer=None,opacity=1,theme='dark',*,portrait=False):
+        boxes=((20,730,868,795),(20,835,868,878),(20,918,868,955)) if portrait else ((20,680,868,745),(20,752,868,795),(20,803,868,850))
+        self.numeric_label('topicSubtext',p['subject'],boxes[0],layer=layer,opacity=opacity,theme=theme)
+        self.numeric_label('secondaryLabel',p['context'],boxes[1],layer=layer,opacity=opacity,theme=theme)
         if p['creditInFrame']:
-            self.numeric_label('secondaryLabel',p['credit'],(20,803,868,850),layer=layer,opacity=opacity,theme=theme)
+            self.numeric_label('secondaryLabel',p['credit'],boxes[2],layer=layer,opacity=opacity,theme=theme)
 
     def validate_photo(self,p,portrait):
         asset,focus=photo_spec(p)
         self.prepared_photo(str(asset),p['sha256'],focus,portrait)
-        self.photo_labels(p)
+        self.photo_labels(p,portrait=portrait)
 
-    def photo_art(self,local,mode,*,sample,size,params,theme,portrait):
+    def portrait_glyphs(self,elapsed,theme):
+        """Decorative signal fragments outside the original photo crop."""
+        c=self.C; cyan=c['secondary'] if theme=='dark' else self.ink(theme)
+        lime=c['primary'] if theme=='dark' else self.ink(theme)
+        cx,cy=444,340
+        s=[circle(cx,cy,326,'none',cyan,2,.65)]
+        def point(radius,degrees):
+            a=math.radians(degrees)
+            return cx+radius*math.cos(a),cy+radius*math.sin(a)
+        for i,(start,end) in enumerate(((-48,-26),(-18,18),(26,48),(132,154),(162,198),(206,228))):
+            x,y=point(348,start);X,Y=point(348,end)
+            pulse=.43+.17*math.sin(elapsed*math.tau/120+i*.9)
+            col=lime if i in (1,4) else cyan
+            s.append(f'<path d="M{x:.3f} {y:.3f} A348 348 0 0 1 {X:.3f} {Y:.3f}" fill="none" stroke="{col}" stroke-width="3" stroke-linecap="round" opacity="{pulse:.4f}"/>')
+        for j,deg in enumerate((-42,-30,-15,0,15,30,42,138,150,165,180,195,210,222)):
+            x,y=point(359,deg);X,Y=point(369 if j%3==0 else 364,deg)
+            s.append(line(x,y,X,Y,cyan,2,.32))
+        # Small circuit fragments in the side gutters, never over the image.
+        for side in (-1,1):
+            def X(x):return cx+side*x
+            for j,(yy,offset) in enumerate(((190,0),(490,8))):
+                pulse=.28+.12*math.sin(elapsed*math.tau/120+j*1.4+(0 if side==1 else math.pi))
+                s.append(f'<path d="M{X(365+offset)} {yy-22} H{X(400+offset)} V{yy+5} H{X(415)}" fill="none" stroke="{cyan}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="{pulse:.4f}"/>')
+                s.append(circle(X(415),yy+5,3,lime,opacity=pulse))
+            for yy in (280,400):
+                x=X(401)
+                s.extend([line(x-5,yy,x+5,yy,cyan,2,.36),line(x,yy-5,x,yy+5,cyan,2,.36)])
+        return s
+
+    def photo_art(self,local,mode,*,sample,size,params,theme,portrait,elapsed=0):
         asset,focus=photo_spec(params)
         im=self.prepared_photo(str(asset),params['sha256'],focus,portrait).convert('RGBA')
         a=self.phase(local,mode);c=self.C
-        layer=self.svg_layer(size,[circle(444,340,326,'none',c['secondary'] if theme=='dark' else self.ink(theme),2,.65)] if portrait else [],a,sample)
+        layer=self.svg_layer(size,self.portrait_glyphs(elapsed,theme) if portrait else [],a,sample)
         if portrait:
             mask=Image.new('L',(640*sample,640*sample))
             ImageDraw.Draw(mask).ellipse((0,0,640*sample-1,640*sample-1),fill=255)
@@ -105,15 +136,15 @@ class PhotoModules:
             mask=Image.new('L',im.size,255)
         im.putalpha(mask.point(lambda q:round(q*a)))
         layer.alpha_composite(im,(124,20) if portrait else (24,40))
-        self.photo_labels(params,layer,a,theme)
+        self.photo_labels(params,layer,a,theme,portrait=portrait)
         return layer
 
     def hero_editorial_photo(self,local,mode,*,sample,size,params,theme):
         return self.photo_art(local,mode,sample=sample,size=size,params=params,theme=theme,portrait=False)
 
-    def hero_portrait_photo(self,local,mode,*,sample,size,params,theme):
-        return self.photo_art(local,mode,sample=sample,size=size,params=params,theme=theme,portrait=True)
+    def hero_portrait_photo(self,local,mode,*,sample,size,params,theme,elapsed):
+        return self.photo_art(local,mode,sample=sample,size=size,params=params,theme=theme,portrait=True,elapsed=elapsed)
 
     def photo_registry(self):
         return {'editorial-photo':Module(self.hero_editorial_photo,(888,860),lambda p:self.validate_photo(p,False),entry_frames=42),
-                'portrait-photo':Module(self.hero_portrait_photo,(888,860),lambda p:self.validate_photo(p,True),entry_frames=42)}
+                'portrait-photo':Module(self.hero_portrait_photo,(888,964),lambda p:self.validate_photo(p,True),continuous=True,entry_frames=42)}
