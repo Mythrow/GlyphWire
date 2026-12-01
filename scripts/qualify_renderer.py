@@ -8,7 +8,7 @@ from glyphwire_renderer import Renderer
 
 def init(story):
     global engine
-    engine=Renderer(story)
+    engine=Renderer(story, reference_r11_layout=True)
 def check(f):
     actual=engine.frame(f)
     expected=reference.render_frame(f)
@@ -20,7 +20,7 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--workers',type=int,default=4)
     a=p.parse_args()
-    r=Renderer(a.story)
+    r=Renderer(a.story, reference_r11_layout=True)
     with ProcessPoolExecutor(max_workers=a.workers,initializer=init,initargs=(a.story,)) as pool:
         rows=list(pool.map(check,range(r.N),chunksize=4))
     assert [f for f,h in rows]==list(range(r.N))

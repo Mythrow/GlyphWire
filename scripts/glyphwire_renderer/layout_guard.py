@@ -7,6 +7,10 @@ one registered module rather than overlapping independent top-level layers.
 from dataclasses import dataclass
 from math import ceil, floor
 
+# Canonical global headline origin. Preserve the historical anchor for R11 QA.
+HEADLINE_TOP = 248
+R11_HEADLINE_TOP = 220
+
 
 @dataclass(frozen=True)
 class Box:
@@ -104,12 +108,13 @@ def preflight_layout(renderer):
     settle = min(r.N, s['shrinkAt'] + r.M['shrinkDuration'])
     scale = .56
     offset = (1080 - round(1080 * scale)) // 2
-    opening = Box(head.left - 4, 220 + head.top - 4,
-                  head.right + 4, 220 + head.bottom + 4)
+    y = getattr(r, 'headline_y', HEADLINE_TOP)
+    opening = Box(head.left - 4, y + head.top - 4,
+                  head.right + 4, y + head.bottom + 4)
     settled = Box(offset + floor(head.left * scale) - 4,
-                  220 + floor(head.top * scale) - 4,
+                  y + floor(head.top * scale) - 4,
                   offset + ceil(head.right * scale) + 4,
-                  220 + ceil(head.bottom * scale) + 4)
+                  y + ceil(head.bottom * scale) + 4)
     if settle > 0:
         regions.append(Reserved('opening/shrinking headline', 0, settle,
                                 union([opening, settled])))

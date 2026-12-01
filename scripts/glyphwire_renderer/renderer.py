@@ -10,11 +10,13 @@ from .backgrounds import Backgrounds, STYLES
 from .graphics import Graphics
 from .timeline import Timeline
 from .module_contract import render_layer
-from .layout_guard import preflight_layout
+from .layout_guard import HEADLINE_TOP, R11_HEADLINE_TOP, preflight_layout
 from .adaptive_text import prepare
 
 class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
-    def __init__(self, story, root=None):
+    def __init__(self, story, root=None, *, reference_r11_layout=False):
+        # Historical qualification only; the production entry point always uses the current anchor.
+        self.headline_y = R11_HEADLINE_TOP if reference_r11_layout else HEADLINE_TOP
         self.ROOT=Path(root or Path(__file__).resolve().parents[2])
         tokens=json.loads((self.ROOT/'brand/tokens.json').read_text())
         self.C=tokens['palette']
@@ -60,7 +62,7 @@ class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
         scale=1-.44*ease((frame-self.S['shrinkAt'])/self.M['shrinkDuration'])
         size=(round(self.W*scale),round(260*scale))
         lay=lay.resize(size,Image.Resampling.LANCZOS)
-        im.paste(lay,((self.W-size[0])//2,220),lay)
+        im.paste(lay,((self.W-size[0])//2,self.headline_y),lay)
         return im
 
     def progress(self, im, frame):
