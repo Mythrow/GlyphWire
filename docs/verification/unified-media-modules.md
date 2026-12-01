@@ -15,3 +15,7 @@ Owner approved both selected numerical chart designs and authorized continuation
 - Frame 120 SHA-256 0423d4799152b856eafc3b0a68fc8874b1df609b412ce1f73ded85054d141459; frame 300 SHA-256 67848dd550708649cd2a27d2785a5f8ab113381215ff6a1747080c18060785d4. Contact sheet SHA-256 a45ec005340312456a76ada563628e05d15d57b1645581508008df2dcf96bb42.
 - Reproduce: `PYTHONPATH=scripts python -m glyphwire_renderer.cli --story stories/gw-technical-weather-review.json --source-commit 8048e6f2036f54639e4f20e570e3b83d9d4d27c2 --frame 120 --out out/weather-icon.png`; use frame 300 for detailed design. Render each requested state directly from source.
 - No full video, actual licensed-photo preview, multi-series trend, owner weather/photo approval, publication or merge. Next real original photo recovery and review, full chart/media and template qualification, broader thumbnail support, registry integration, audio rights/alignment and benchmark.
+
+## Owner selection — 2026-12-01
+
+The owner selected the minimal weather icon style after reviewing both R1 options. The reviewed dark-theme minimal design is the default for future weather compositions; layered atmospheric artwork remains an unapproved alternative. No renderer or test changes were made for this selection. Prior technical coverage and outstanding photo asset, light-theme and full video QA limitations remain unchanged.
