@@ -34,12 +34,15 @@
       "currentStoryPath": "stories/gw-template-tariffs.json",
       "currentThumbnailPath": "stories/gw-template-tariffs-thumbnail-review.json",
       "currentQualification": {
-        "stage": "source_reconstructed",
+        "stage": "source_preflight_passed",
         "timing": "provisional",
         "narration": "not_aligned",
         "publicationEligible": false,
-        "visualReview": "pending",
-        "nativeVideoQA": "pending"
+        "visualReview": "sample_review_pending_owner",
+        "nativeVideoQA": "partial_motion_excerpt_passed",
+        "sourceGeometryFrames": 1440,
+        "motionExcerptFrames": 72,
+        "fullLengthRendered": false
       }
     },
     {
@@ -80,12 +83,15 @@
       "currentStoryPath": "stories/gw-template-belgium-data-centre.json",
       "currentThumbnailPath": "stories/gw-template-belgium-thumbnail-review.json",
       "currentQualification": {
-        "stage": "source_reconstructed",
+        "stage": "source_preflight_passed",
         "timing": "provisional",
         "narration": "not_aligned",
         "publicationEligible": false,
-        "visualReview": "pending",
-        "nativeVideoQA": "pending"
+        "visualReview": "sample_review_pending_owner",
+        "nativeVideoQA": "partial_motion_excerpt_passed",
+        "sourceGeometryFrames": 1500,
+        "motionExcerptFrames": 120,
+        "fullLengthRendered": false
       }
     }
   ]
