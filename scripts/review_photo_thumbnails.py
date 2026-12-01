@@ -47,7 +47,13 @@ def main():
         assert render_layer(h,m,18,'exit','dark').getbbox() is None
         b=render_layer(h,m,60,'steady','dark')
         assert b.size==m.size and b.mode=='RGBA'
-        assert b.tobytes()==render_layer(h,m,90,'steady','dark').tobytes()
+        assert b.tobytes()==render_layer(h,m,60,'steady','dark').tobytes()
+        later=render_layer(h,m,90,'steady','dark')
+        if m.continuous:
+            assert b.tobytes()!=later.tobytes()
+            assert b.crop((260,180,628,500)).tobytes()==later.crop((260,180,628,500)).tobytes()
+        else:
+            assert b.tobytes()==later.tobytes()
         x,y=h['anchor'];w,height=m.size
         for f in (h['start']+21,h['start']+42,h['start']+120,h['start']+170):
             im=r.frame(f)
