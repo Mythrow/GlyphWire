@@ -39,7 +39,7 @@ class Typography:
                 prefix += ch
                 l, t, r, b = f.getbbox(ch, anchor='ls', features=FEAT)
                 mask = Image.new('L', (max(1, r - l), max(1, b - t)))
-                ImageDraw.Draw(mask).self.text((-l, -t), ch, font=f, fill=255, anchor='ls', features=FEAT)
+                ImageDraw.Draw(mask).text((-l, -t), ch, font=f, fill=255, anchor='ls', features=FEAT)
                 glyphs.append((x, l, t, mask, accent))
         return width, glyphs
 

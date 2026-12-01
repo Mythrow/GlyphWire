@@ -25,6 +25,7 @@ class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
         self.LOGO_BYTES=(self.ROOT/'brand/logo/glyphwire-mark-transparent.svg').read_bytes()
         assert git_blob_sha(self.LOGO_BYTES)=='c14e8c210f832051a852ec24f565d67735c662b1'
         self.load_fonts()
+        assert len(self.fonts)==5
         self.modules=self.hero_registry()
         self.timeline=Timeline(self.S,self.C,self.R,STYLES,self.modules,self.M)
         # Preflight actual glyph coverage before any frame generation.

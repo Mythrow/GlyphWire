@@ -1,5 +1,7 @@
 """Native PNG rendering, optional verified mixed audio, full codec QA."""
-import argparse, hashlib, json, subprocess, sys
+import argparse, hashlib, json, subprocess, sys, platform
+from importlib.metadata import version
+from PIL import features
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
 from .renderer import Renderer
@@ -66,7 +68,9 @@ def main():
         assert list(pool.map(worker,((f,seq) for f in range(r.N)),chunksize=4))==list(range(r.N))
     q={'sourceCommit':a.source_commit,'storySha256':sha(a.story),'frameCount':r.N,'audioSha256':sha(a.audio) if a.audio else None,
        'sourceHashes':{str(x.relative_to(r.ROOT)):sha(x) for x in sorted((r.ROOT/'scripts/glyphwire_renderer').glob('*.py'))},
-       'visualReview':'pending','publicationApproved':False}
+       'visualReview':'pending','publicationApproved':False,
+       'runtime':{'python':platform.python_version(),'platform':platform.platform(),'pillow':version('Pillow'),'cairosvg':version('CairoSVG'),'numpy':version('numpy'),'fonttools':version('fonttools'),'raqm':features.version('raqm'),'freetype':features.version('freetype2'),'ffmpeg':subprocess.check_output(['ffmpeg','-version'],text=True).splitlines()[0]},
+       'assetHashes':{str(x.relative_to(r.ROOT)):sha(x) for x in [r.ROOT/'brand/tokens.json',r.ROOT/'brand/fonts.json',r.ROOT/'brand/logo/glyphwire-mark-transparent.svg',r.ROOT/'config/motion-r11.json',r.ROOT/'scripts/hero_sampling.py',*(r.ROOT/'public'/f['file'] for f in json.loads((r.ROOT/'brand/fonts.json').read_text()))]}}
     q.update(encode(seq,out,r.N,a.audio))
     out.with_suffix('.qa.json').write_text(json.dumps(q,indent=2)+'\n')
 if __name__=='__main__':

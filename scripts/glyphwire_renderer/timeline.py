@@ -37,7 +37,7 @@ class Timeline:
             require(b['theme'] in ('dark','light') and b['background'] in backgrounds, 'theme/background')
             end=self.starts[i+1] if i+1<len(self.starts) else n
             for c in b['texts']:
-                require(c['role'] in roles and spans_ok(c['spans'],palette), 'text role/spans')
+                require(c['role'] in roles and integer(roles[c['role']]['size']) and spans_ok(c['spans'],palette), 'text role/spans')
                 require(all(integer(c[k]) for k in ('start','end','baseline')) and b['start']<=c['start']<c['end']<=end and 0<c['baseline']<1720, 'text timing/baseline')
         self.heroes=story['heroes']
         require(len({h['id'] for h in self.heroes})==len(self.heroes), 'duplicate hero id')
