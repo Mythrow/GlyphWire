@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "GW-Technical-Weather-Review",
+  "durationFrames": 360,
+  "category": "DESIGN",
+  "headline": [[["Weather graphics","normal"]]],
+  "shrinkAt": 60,
+  "adaptiveText": true,
+  "beats": [{"start": 0,"theme": "dark","background": "B","texts": []},{"start": 180,"theme": "dark","background": "B","texts": []}],
+  "heroes": [
+    {"id":"icon","module":"weather-icon","start":0,"enterEnd":42,"exitStart":162,"end":180,"exitOffset":0,"anchor":[96,600],"params":{"mode":"technical-example","source":"Synthetic example only","location":"Example city","kind":"forecast","validTime":"2026-12-01T15:30+00:00","condition":"rain","temperature":"24","unit":"C"}},
+    {"id":"atmosphere","module":"weather-atmospheric","start":180,"enterEnd":222,"exitStart":342,"end":360,"exitOffset":1,"anchor":[96,600],"params":{"mode":"technical-example","source":"Synthetic example only","location":"Example city","kind":"forecast","validTime":"2026-12-01T15:30+00:00","condition":"rain","temperature":"24","unit":"C"}}
+  ],
+  "transitions": []
+}

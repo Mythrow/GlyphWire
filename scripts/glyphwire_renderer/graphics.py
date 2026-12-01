@@ -9,8 +9,10 @@ from .geography_modules import GeographyModules
 from .facility_modules import FacilityModules
 from .calendar_modules import CalendarModules
 from .numerical_modules import NumericalModules
+from .weather_modules import WeatherModules
+from .photo_modules import PhotoModules
 
-class Graphics(FlagModules, InstrumentModules, GeographyModules, FacilityModules, CalendarModules, NumericalModules):
+class Graphics(FlagModules, InstrumentModules, GeographyModules, FacilityModules, CalendarModules, NumericalModules, WeatherModules, PhotoModules):
     def hero_circuit(self, local, mode='steady', *, sample=4):
         n = rgb(self.C['text'])
         bg = rgb(self.C['background'])
@@ -114,4 +116,4 @@ class Graphics(FlagModules, InstrumentModules, GeographyModules, FacilityModules
 
     def hero_registry(self):
         # Register new independent editable modules here; unsupported names fail.
-        return {'circuit': Module(self.hero_circuit), 'calendar': Module(self.hero_calendar), **self.flag_registry(), **self.instrument_registry(), **self.geography_registry(), **self.facility_registry(), **self.calendar_registry(), **self.numerical_registry()}
+        return {'circuit': Module(self.hero_circuit), 'calendar': Module(self.hero_calendar), **self.flag_registry(), **self.instrument_registry(), **self.geography_registry(), **self.facility_registry(), **self.calendar_registry(), **self.numerical_registry(), **self.weather_registry(), **self.photo_registry()}
