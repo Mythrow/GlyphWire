@@ -30,7 +30,17 @@
         "stories/tariff-preview.json",
         "src/shorts/TariffShort.tsx"
       ],
-      "notes": "Historical unverified tariff proof; incomplete source facts, partner list and narration. Use as a technical module test only; recover or rebuild editable source before rendering."
+      "notes": "Historical unverified tariff proof; incomplete source facts, partner list and narration. Use as a technical module test only; recover or rebuild editable source before rendering.",
+      "currentStoryPath": "stories/gw-template-tariffs.json",
+      "currentThumbnailPath": "stories/gw-template-tariffs-thumbnail-review.json",
+      "currentQualification": {
+        "stage": "source_reconstructed",
+        "timing": "provisional",
+        "narration": "not_aligned",
+        "publicationEligible": false,
+        "visualReview": "pending",
+        "nativeVideoQA": "pending"
+      }
     },
     {
       "id": "GW-Template-Belgium-Data-Centre",
@@ -66,7 +76,17 @@
         "assets/belgium/geography.json",
         "assets/belgium/provenance.json"
       ],
-      "notes": "Retained editable Belgium example; map/facility/quote/calendar/thumbnail and narration integration qualification pending. Not publication eligible."
+      "notes": "Retained editable Belgium example; map/facility/quote/calendar/thumbnail and narration integration qualification pending. Not publication eligible.",
+      "currentStoryPath": "stories/gw-template-belgium-data-centre.json",
+      "currentThumbnailPath": "stories/gw-template-belgium-thumbnail-review.json",
+      "currentQualification": {
+        "stage": "source_reconstructed",
+        "timing": "provisional",
+        "narration": "not_aligned",
+        "publicationEligible": false,
+        "visualReview": "pending",
+        "nativeVideoQA": "pending"
+      }
     }
   ]
 }

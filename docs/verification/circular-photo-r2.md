@@ -17,3 +17,7 @@ Review PNG SHA-256:
 - four-frame contact sheet: 0415606832a95e2a5c62478f74f3410a263c9da1bf6b5e21d81747bab2732ad9
 
 Await owner review. No merge, publication or final video.
+
+## Owner approval
+
+2026-12-02 IST: owner approved revised R2 circular photo and matching thumbnail, and authorized continuing with unified template reconstruction. No renderer change needed. Real-person portrait, light-theme and full-video qualification remain separate gates.

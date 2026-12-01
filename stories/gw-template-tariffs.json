@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 1,
+  "id": "GW-Template-Tariffs",
+  "durationFrames": 1440,
+  "category": "TECHNICAL · DEMO",
+  "headline": [
+    [
+      [
+        "Tariff graphics",
+        "normal"
+      ]
+    ],
+    [
+      [
+        "Technical example",
+        "primary"
+      ]
+    ]
+  ],
+  "shrinkAt": 156,
+  "adaptiveText": true,
+  "beats": [
+    {
+      "start": 0,
+      "theme": "dark",
+      "background": "B",
+      "texts": [
+        {
+          "role": "bottomText",
+          "spans": [
+            [
+              "Example flag network",
+              "normal"
+            ]
+          ],
+          "start": 270,
+          "end": 540,
+          "baseline": 1580
+        }
+      ]
+    },
+    {
+      "start": 540,
+      "theme": "dark",
+      "background": "B",
+      "texts": [
+        {
+          "role": "topic",
+          "spans": [
+            [
+              "RADAR SCHEMATIC",
+              "primary"
+            ]
+          ],
+          "start": 540,
+          "end": 810,
+          "baseline": 580
+        },
+        {
+          "role": "bottomText",
+          "spans": [
+            [
+              "Illustrative scan only",
+              "normal"
+            ]
+          ],
+          "start": 600,
+          "end": 810,
+          "baseline": 1580
+        }
+      ]
+    },
+    {
+      "start": 810,
+      "theme": "dark",
+      "background": "B",
+      "texts": [
+        {
+          "role": "topic",
+          "spans": [
+            [
+              "RATE DISPLAY",
+              "primary"
+            ]
+          ],
+          "start": 810,
+          "end": 990,
+          "baseline": 580
+        },
+        {
+          "role": "bottomText",
+          "spans": [
+            [
+              "Synthetic value, not a tariff",
+              "normal"
+            ]
+          ],
+          "start": 852,
+          "end": 990,
+          "baseline": 1580
+        }
+      ]
+    },
+    {
+      "start": 990,
+      "theme": "dark",
+      "background": "B",
+      "texts": [
+        {
+          "role": "topic",
+          "spans": [
+            [
+              "FLAG CONNECTION",
+              "primary"
+            ]
+          ],
+          "start": 990,
+          "end": 1440,
+          "baseline": 580
+        },
+        {
+          "role": "bottomText",
+          "spans": [
+            [
+              "Neutral relationship example",
+              "normal"
+            ]
+          ],
+          "start": 1032,
+          "end": 1440,
+          "baseline": 1220
+        }
+      ]
+    }
+  ],
+  "heroes": [
+    {
+      "id": "network",
+      "module": "partner-network",
+      "start": 0,
+      "enterEnd": 42,
+      "exitStart": 522,
+      "end": 540,
+      "exitOffset": 0,
+      "anchor": [
+        130,
+        640
+      ],
+      "params": {
+        "center": "US",
+        "partners": [
+          "CN",
+          "EU",
+          "JP"
+        ]
+      }
+    },
+    {
+      "id": "radar",
+      "module": "radar",
+      "start": 540,
+      "enterEnd": 582,
+      "exitStart": 792,
+      "end": 810,
+      "exitOffset": 0,
+      "anchor": [
+        130,
+        640
+      ],
+      "params": {
+        "mode": "illustrative"
+      }
+    },
+    {
+      "id": "dial",
+      "module": "rate-dial",
+      "start": 810,
+      "enterEnd": 852,
+      "exitStart": 972,
+      "end": 990,
+      "exitOffset": 0,
+      "anchor": [
+        130,
+        640
+      ],
+      "params": {
+        "minimum": "0",
+        "maximum": "100",
+        "value": "35",
+        "unit": "%",
+        "scope": "Example rate",
+        "source": "Synthetic technical fixture",
+        "mode": "technical-example"
+      }
+    },
+    {
+      "id": "connection",
+      "module": "flag-connection",
+      "start": 990,
+      "enterEnd": 1032,
+      "exitStart": 1422,
+      "end": 1440,
+      "exitOffset": 1,
+      "anchor": [
+        130,
+        760
+      ],
+      "params": {
+        "left": "US",
+        "right": "CN",
+        "status": "neutral"
+      }
+    }
+  ],
+  "transitions": []
+}

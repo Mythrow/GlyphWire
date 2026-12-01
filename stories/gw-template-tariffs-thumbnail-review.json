@@ -1,0 +1,37 @@
+{
+  "id": "GW-Template-Tariffs-thumbnail-review",
+  "category": "TECHNICAL · DEMO",
+  "headline": [
+    [
+      [
+        "Tariff graphics",
+        "normal"
+      ]
+    ],
+    [
+      [
+        "Technical example",
+        "primary"
+      ]
+    ]
+  ],
+  "theme": "dark",
+  "background": "B",
+  "hero": {
+    "module": "partner-network",
+    "params": {
+      "center": "US",
+      "partners": [
+        "CN",
+        "EU",
+        "JP"
+      ]
+    }
+  },
+  "label": [
+    [
+      "EXAMPLE FLAGS",
+      "normal"
+    ]
+  ]
+}

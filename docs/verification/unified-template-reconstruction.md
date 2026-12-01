@@ -1,0 +1,9 @@
+# Unified template reconstruction — source review
+
+Owner authorized reconstruction on 2026-12-02 IST after circular photo R2 approval. Active production branch, unmerged PR #9. Read the original tariff and Belgium story files and Belgium source record. Use only the current shared Renderer; no historic exports. Source-only stage at this commit, actual rendering pending.
+
+Tariffs: original 24 seconds and boundaries at 540,810,990 retained; original 270-frame topic start retained. The original file lists CN, EU, JP and null partners, no confirmed total or actual rates, no verified narration. Use US-centred three example flags, illustrative radar, labelled synthetic 35% dial, neutral US–China flag connection. Visible TECHNICAL · DEMO header and Technical example title; no unsupported 14+ or tension claim. These are test values/relationships only.
+
+Belgium: original 25 seconds and starts 0,450,900,1200 retained, original two-line headline preserved, R3 dark theme in place of unresolved historical light treatment. Retained historical source-record location, water cooling dispute and attributed quote (not independently reverified as part of this technical reconstruction). One facility track spans dispute and response. January 2027 month-only legal milestone deliberately avoids deciding hearing vs ruling; the original source record contains both descriptions. Visible ARCHIVE · REVIEW category. Actual quote visual treatment and source fact check remain open.
+
+Both stories use editable source only and normal schema. No approved narration or acoustic alignment, no video/publication approval. Keep current story/thumbnail paths in content/templates.json; leave official news registry empty. Provisional timing is not verified acoustic timing. Use native CLI and thumbnail renderer after current branch and asset hashes are verified. Actual render records and review gates will be appended separately.
