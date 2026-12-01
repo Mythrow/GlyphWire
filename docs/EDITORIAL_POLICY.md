@@ -11,13 +11,15 @@ Global English-language coverage of significant developments across approved top
 Prioritize relevant original evidence, including government/regulator records, court documents, company disclosures, research papers, official statistics, international institutions and direct statements. Official sources establish what they document or announce; they do not independently validate their own disputed claims. Use domestic/regional media, local-language reporting and independent journalists to cover underrepresented countries, and reputable international reporting for context.
 
 Examples by subject:
-- General: Reuters, AP, AFP; BBC, The Guardian, Al Jazeera, DW.
+- General: Reuters, AP, AFP; BBC, The Guardian, Al Jazeera, DW, CNN, Fox News, Sky News (UK).
 - World affairs: Reuters, Politico, Nikkei Asia, Foreign Policy.
 - Business/economy: Bloomberg, Financial Times, CNBC, Wall Street Journal.
 - Technology: TechCrunch, The Verge, Ars Technica, Wired.
 - Science/space: Nature, Science, NASA, ESA, Phys.org; original studies and research institutions.
 
 Examples by geography (discovery candidates, not endorsements; assess each report):
+- North America: CNN, Fox News (United States).
+- United Kingdom: BBC, The Guardian, Sky News (UK).
 - South Asia: The Times of India, The Hindu, Indian Express, Dawn, The Daily Star, Kathmandu Post, Daily Mirror Sri Lanka.
 - East Asia: NHK, Kyodo News, Yonhap, CNA Taiwan (Central News Agency), Caixin, South China Morning Post.
 - Southeast Asia: CNA Singapore, The Straits Times, Bangkok Post, Jakarta Post, Rappler, Malaysiakini, VnExpress.
@@ -60,3 +62,7 @@ Freshness never overrides factual verification, owner approval or production QA.
 ## Speed and early discoverability (owner decision 2026-12-01)
 
 Minimize elapsed time from detection of a news development to verified public upload, so GlyphWire can compete for emerging viewer search interest as early as possible. Speed is a core production priority, not permission to skip source verification, bias review, accurate scripts, approved narration handoff, committed editable sources, native render/visual/audio QA or manual owner approval and upload. Use reusable modules and prepared assets, avoid unnecessary workflow delays, and prioritize time-sensitive stories as soon as verified. Search-oriented metadata should use specific event, actor and location terms naturally and accurately; no sensationalism or misleading claims. Do not promise search indexing time or ranking. Fixed turnaround targets, monitoring method/frequency, alerting, production acceleration implementation and publishing cadence are still to be decided; continuous monitoring and automatic publication are not authorized by this decision. Record measurable detection-to-release latency and bottlenecks, keeping unknown times null and event/report dates distinct. Time spent on verification and owner review must not be hidden. Official platform context: https://support.google.com/youtube/answer/16090438 and https://support.google.com/youtube/answer/9057101 (search relevance, engagement, quality; news freshness among other signals).
+
+## Eligible production formats (owner decision 2026-12-01)
+
+Select only simple breaking news and standard news stories. Simple breaking news: a clear, timely, verifiable development that can be conveyed quickly using a concise script and qualified reusable visual modules. Standard news: a significant development needing additional context or several visual beats but still suitable for rapid short-form production. Do not select complex stories requiring lengthy explanations, extensive investigation or elaborate bespoke production; defer or exclude them. A complex underlying event is eligible only if a specific verified development can be covered accurately and neutrally without omitting essential context. Preserve the approved duration, factual verification, narration, source retention, visual/audio QA and manual approval requirements. Previously proposed 30-minute and 60-minute turnaround targets remain illustrative until explicitly approved and measured; the proposed complex-story/120-minute tier is rejected.
