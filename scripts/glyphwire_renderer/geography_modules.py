@@ -48,10 +48,11 @@ class GeographyModules:
         fade.putdata([round(255*min(1,y/182,(size[1]-1-y)/173)) for y in range(size[1])])
         im.putalpha(ImageChops.multiply(im.getchannel('A'),fade.resize(size)))
         a=ease((elapsed-36)/45); bx,by=project(4.3517,50.8503,z)
-        marks=[circle(bx,by,5,ink),circle(540,515,17+9*a,'none',c['alert'],3),circle(540,515,7,c['alert'],ink,1.5),f'<path d="M552 527 L630 610 H790" fill="none" stroke="{ink}" stroke-width="3"/>']
+        marks=[circle(bx,by,5,c['background'],c['text'],1),circle(540,515,17+9*a,'none',c['alert'],3),circle(540,515,7,c['alert'],ink,1.5),f'<path d="M552 527 L630 610 H790" fill="none" stroke="{ink}" stroke-width="3"/>']
         im.alpha_composite(self.svg_layer(size,marks,a*p,sample))
         self.instrument_label('secondaryLabel','Charleroi',(884,625),(794,602,984,649),layer=im,opacity=a*p,theme=theme)
-        used=[(510,475,574,554),(550,525,984,649),(bx-12,by-12,bx+12,by+12)]
+        self.instrument_label('secondaryLabel','Brussels',(bx,by-28),(bx-90,by-50,bx+90,by-8),layer=im,opacity=a*p,theme='light')
+        used=[(510,475,574,554),(550,525,984,649),(bx-94,by-54,bx+94,by+12)]
         for name,lon,lat in [('FRANCE',2.8,49.47),('NETHERLANDS',5.25,51.62),('GERMANY',6.95,50.82),('UK',.1,51.65)]:
             x,y=project(lon,lat,z); w,_=self.layout('secondaryLabel',((name,'normal'),)); box=(x-w/2-8,y-24,x+w/2+8,y+24)
             if box[0]<96 or box[2]>984 or box[1]<190 or box[3]>850 or any(max(box[0],b[0])<min(box[2],b[2]) and max(box[1],b[1])<min(box[3],b[3]) for b in used):
