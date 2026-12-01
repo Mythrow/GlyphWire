@@ -18,7 +18,7 @@ Examples by subject:
 - Science/space: Nature, Science, NASA, ESA, Phys.org; original studies and research institutions.
 
 Examples by geography (discovery candidates, not endorsements; assess each report):
-- South Asia: The Hindu, Indian Express, Dawn, The Daily Star, Kathmandu Post, Daily Mirror Sri Lanka.
+- South Asia: The Times of India, The Hindu, Indian Express, Dawn, The Daily Star, Kathmandu Post, Daily Mirror Sri Lanka.
 - East Asia: NHK, Kyodo News, Yonhap, CNA Taiwan (Central News Agency), Caixin, South China Morning Post.
 - Southeast Asia: CNA Singapore, The Straits Times, Bangkok Post, Jakarta Post, Rappler, Malaysiakini, VnExpress.
 - Central Asia: Eurasianet, Kazinform, AKIpress, Gazeta.uz.
@@ -56,3 +56,7 @@ Measured from event or significant new development, not article republication ti
 - Over 7 days: new developments or significant ongoing stories only.
 
 Freshness never overrides factual verification, owner approval or production QA. Previously registered drafts must be reassessed before publication under this policy. Corrections or new developments require accurate provenance, not recycling an old story as new. No automated selection/publication authorized.
+
+## Speed and early discoverability (owner decision 2026-12-01)
+
+Minimize elapsed time from detection of a news development to verified public upload, so GlyphWire can compete for emerging viewer search interest as early as possible. Speed is a core production priority, not permission to skip source verification, bias review, accurate scripts, approved narration handoff, committed editable sources, native render/visual/audio QA or manual owner approval and upload. Use reusable modules and prepared assets, avoid unnecessary workflow delays, and prioritize time-sensitive stories as soon as verified. Search-oriented metadata should use specific event, actor and location terms naturally and accurately; no sensationalism or misleading claims. Do not promise search indexing time or ranking. Fixed turnaround targets, monitoring method/frequency, alerting, production acceleration implementation and publishing cadence are still to be decided; continuous monitoring and automatic publication are not authorized by this decision. Record measurable detection-to-release latency and bottlenecks, keeping unknown times null and event/report dates distinct. Time spent on verification and owner review must not be hidden. Official platform context: https://support.google.com/youtube/answer/16090438 and https://support.google.com/youtube/answer/9057101 (search relevance, engagement, quality; news freshness among other signals).

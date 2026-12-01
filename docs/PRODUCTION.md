@@ -8,7 +8,7 @@ Owner policy: DECISIONS.md. Exact parameters: brand/tokens.json, brand/fonts.jso
 3. Use AUDIO_HANDOFF.md: Work audio-only generates exact scene WAVs, private playable HTML for owner listening approval, then verified ZIP with genuine WhisperX alignment, independent ASR, hashes/durations. Verify handoff and derive global cues; never fabricate timing.
 4. Mix approved source bed using config/audio.json, verified last full bar end and speech intervals bound to combined voice SHA-256. Rights and audible QA required. No publication if unresolved.
 5. Render from committed editable source, run technical checks and inspect actual lossless/encoded frames and full motion. Owner approves final video; manual upload only. Record source/output hashes, metadata and status in publishing/ and content registry.
-6. Record confirmed upload/schedule/publication and equal-age analytics; missing values null.
+6. Record confirmed upload/schedule/publication and equal-age analytics; missing values null. Measure detection-to-publication latency and stage bottlenecks per EDITORIAL_POLICY.md; use reusable qualified modules to minimize delays without bypassing any gate.
 
 ## Approved rendering architecture and qualification (2026-11-30)
 
