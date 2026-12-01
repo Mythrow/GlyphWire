@@ -1,6 +1,6 @@
 # GlyphWire — current handoff
 
-2026-11-30 · Official repository https://github.com/Mythrow/GlyphWire · Active branch glyphwire/production-foundation · PR #9 unmerged.
+2026-12-01 · Official repository https://github.com/Mythrow/GlyphWire · Active branch glyphwire/production-foundation · PR #9 unmerged.
 
 ## Current state
 - Core Meta glasses creative format approved; specific Kokoro narration owner-approved. No publication approval. No continuous captions. Original brand-token light review and detailed unboxed map direction accepted; final light, quotation and thumbnail styling pending.
@@ -24,10 +24,12 @@
 
 - R5 source recovered and synchronized: subtle glyph backgrounds, fixed hero position with internal motion, faster entrance/exit and wipe, progress continuity correction. Corrected native R5 re-render complete: 900 frames, 15 s, min PSNR 52.65 dB, progress continuity verified, source/decoded visual samples inspected. Remaining fine-edge and light-theme contrast concerns documented; owner review pending.
 
-- Owner requested revised background designs as source-rendered frames before another video. Four dark-theme candidates rendered at R5 frame 480: contour currents, signal arcs, diagonal traces and layered facets. [R6 source and QA](verification/background-review-r6.md). No repeated logo wallpaper, isolated vertical scan bars or cloudy background. Await background review; no full video rendered and no new design approval.
+- Owner requested revised background designs as source-rendered frames before another video. Four dark-theme candidates rendered at R5 frame 480: contour currents, signal arcs, diagonal traces and layered facets. [R6 source and QA](verification/background-review-r6.md). No repeated logo wallpaper, isolated vertical scan bars or cloudy background. R6 rejected by owner as unsuitable for news Shorts; retained for history.
+
+- R7 news-oriented background family and R7B video background accepted by owner on 2026-12-01. Exact local source for all four R7 options and the R7B render entry point recovered and synchronized after the historical preview. [Approval, provenance and edge-quality diagnosis](verification/background-review-r7.md). R7B: 15 s, 1080×1920/60fps, 900 frames, silent; local source-first violation recorded, not retroactively described as a GitHub-backed render. Owner reports pixelated graphic edges; direct native-resolution Pillow geometry verified as a contributor. Correction and full QA pending. No final demo, GW-002 or publication approval.
 
 ## Next actions
-1. Obtain owner approval of background options, then render the next technical proof revision and obtain owner review; recheck dependencies if runtime changes. Implement reusable renderer and port GW-002 from retained editable source; preserve approved designs and check all scenes and affected intervals. Follow PRODUCTION.md; no raster patches.
+1. Preserve approved R7B background and existing layout/timing. Correct the foreground graphic aliasing from editable source (evaluate CairoSVG vector rasterization or oversampled source geometry with one high-quality downsample to the native layer size, not upscaling existing frames). Compare native source and encoded edge crops and inspect all affected scenes/animation intervals. Verify 1080×1920/60fps, full decode, source-to-encode comparison, colour and regression checks; obtain owner review of corrected preview. Then qualify reusable renderer and port GW-002. Follow PRODUCTION.md; no raster patches.
 2. Deliver native MP4 and independently rendered thumbnail after mandatory QA. Verify legal milestone wording for final publication and obtain owner review of light/quote/thumbnail treatment.
 3. After approval, continue narration handoff, verified final mix, publication decisions and real story registry.
 

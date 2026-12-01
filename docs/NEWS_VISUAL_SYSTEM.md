@@ -12,6 +12,10 @@ Owner decisions: DECISIONS.md. Exact palette and typography: brand/tokens.json a
 
 Follow the all-visuals policy in DECISIONS.md and the static preview gate in PRODUCTION.md. Background variations, glyph patterns, layouts, storyboards, thumbnails and individual frames are implemented as editable layers/configuration and rendered by the approved GlyphWire pipeline. For multiple options, render actual representative states using the canonical brand tokens and authentic fonts; keep the options separate and unapproved until owner review. Reuse the same source implementation for animation after approval. AI-generated concept imagery is not a substitute for actual source renders; an image or design request does not authorize AI image tools. Explicit owner exceptions and any rendering blockers are handled under PRODUCTION.md.
 
+## Approved background family
+
+See DECISIONS.md for owner approval and [R7 source and QA](verification/background-review-r7.md) for exact implementation and review history. Select a restrained full-frame pattern appropriate to the news subject; add new reusable styles as needed rather than enforcing a fixed style count. Preserve a clear foreground area and keep glyph/graphic activity subtle and subordinate. Avoid cloud-like glow, repeated logos and conspicuous scan bars. The R7B video uses editorial ribbons. Preserve that background in the foreground edge-quality correction; do not reopen its design. Actual data/geography must not be misrepresented by decorative graphics.
+
 ## Motion and module selection
 Construct, develop, sustain, deconstruct or transform. Keep shared objects as one instance across related beats; no duplicates or overlap. End settled. Avoid bounce/spin except semantically necessary radar; quiet dissolve when genuinely unrelated. Graphics must be substantial, complete, layered correctly and story-specific. Pipes/paths route behind or around equipment. Do not use decorative boxes, fake data, or misleading imagery.
 
