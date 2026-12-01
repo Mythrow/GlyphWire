@@ -1,6 +1,6 @@
 # GlyphWire editorial and source policy
 
-Owner approved 2026-12-01, including expanded geographical coverage and independent story-level bias assessment. Authority for detailed sourcing, verification, neutrality and freshness rules; DECISIONS.md records approval. Story selection scoring, cadence, and article access alternatives remain separate open decisions.
+Owner approved 2026-12-01, including expanded geographical coverage and independent story-level bias assessment. Authority for detailed sourcing, verification, neutrality and freshness rules; DECISIONS.md records approval. Cadence, monitoring implementation, and article access alternatives remain separate open decisions.
 
 ## Editorial standard
 
@@ -66,3 +66,17 @@ Minimize elapsed time from detection of a news development to verified public up
 ## Eligible production formats (owner decision 2026-12-01)
 
 Select only simple breaking news and standard news stories. Simple breaking news: a clear, timely, verifiable development that can be conveyed quickly using a concise script and qualified reusable visual modules. Standard news: a significant development needing additional context or several visual beats but still suitable for rapid short-form production. Do not select complex stories requiring lengthy explanations, extensive investigation or elaborate bespoke production; defer or exclude them. A complex underlying event is eligible only if a specific verified development can be covered accurately and neutrally without omitting essential context. Preserve the approved duration, factual verification, narration, source retention, visual/audio QA and manual approval requirements. Owner approved detection-to-publication targets on 2026-12-01: 30 minutes for simple breaking news, 60 minutes for standard news. These are operational objectives, not measured capabilities or deadlines that override verification, narration, QA or owner review. Track actual elapsed time and reasons for misses; defer if necessary rather than compromise quality. The complex-story/120-minute tier is rejected.
+
+## Story selection and prioritization (owner approved 2026-12-01)
+
+Anticipate news significance instead of waiting for search demand. Mandatory eligibility gates: approved topic and simple breaking/standard format, sufficiently verified facts and neutral treatment under the existing policy (including the explicit owner-report exception). Popularity never overrides eligibility. Score eligible candidates from 0–10 on each of these criteria and compute the weighted total out of 100:
+
+| Criterion | Weight | Meaning |
+|---|---:|---|
+| Freshness | 30% | Recency of the actual development, not republication |
+| Real-world impact | 25% | Supported scale and consequences |
+| Emerging significance | 20% | Evidence-led potential importance before widespread coverage or demand |
+| Production feasibility | 15% | Ability to produce within approved 30/60-minute objectives while meeting gates |
+| Audience relevance | 10% | Relevance to a global audience, including important regional events |
+
+Emerging significance indicators: first-mover opportunity, unexpected developments that change existing expectations, plausible downstream consequences supported by evidence, historical milestones/firsts, significant underreported events and direct primary-source discovery. Do not state predicted consequences as established facts. Search trends are optional discovery signals only, never a scoring requirement or reason to delay publication. Do not select primarily for virality. Record criterion scores and brief evidence-based rationale; keep significance distinct from demonstrated impact and flag uncertainty. Prioritize higher-scoring eligible candidates subject to owner selection and final approval. The previously suggested score bands (85/70/55), monitoring intervals and automation stages are not separately confirmed; do not make them binding or activate monitoring without owner approval.
