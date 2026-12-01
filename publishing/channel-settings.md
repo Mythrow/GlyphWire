@@ -37,4 +37,4 @@ Owner confirmed completing the discussed setup on 2026-12-01. Standard and inter
 
 ## Remaining setup
 
-Playlist creation confirmed by owner on 2026-12-01; see playlists.md. Editorial sourcing/verification approved 2026-12-01; see ../docs/EDITORIAL_POLICY.md. Story selection and publication cadence remain open. Channel home layout deferred until content exists. No Short publication inferred.
+Playlist creation confirmed by owner on 2026-12-01; see playlists.md. Editorial sourcing/verification approved 2026-12-01; see ../docs/EDITORIAL_POLICY.md. Story selection, immediate event-driven publishing and standard upload format are approved; see ../docs/EDITORIAL_POLICY.md and UPLOAD_FORMAT.md. Confirm channel-specific Shorts thumbnail feature availability before first release. Channel home layout deferred until content exists. No Short publication inferred.
