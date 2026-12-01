@@ -6,7 +6,7 @@ Current progress belongs in PROJECT_STATUS.md; this file lists future work, not 
 |---|---|
 | Production foundation | Retain existing source/model, source provenance, pinned typography and approved mixer; build independent Python/Pillow/FreeType/CairoSVG/FFmpeg renderer |
 | Renderer qualification | Build and qualify reusable primitives from the owner-approved R11 technical proof; reproduce its native 1080×1920/60fps composition and motion, verify offline dependencies/recovery, and extend regression/visual checks. GitHub Actions repair deferred by owner. |
-| Belgium migration | Port retained GW-002 editable source into approved Python engine; verify actual map/camera, detailed data-centre art, quotation/calendar and independent thumbnail; no patching |
+| GW-Templates qualification | Port both retained tariff and Belgium examples into approved Python engine; qualify partner hub/flag/radar/rate dial/connection and map/camera/facility/quote/calendar/thumbnail modules, audio and speed; no patching or release IDs |
 | Remaining creative approvals | Light theme, direct-quote artwork, thumbnail |
 | Editorial and launch | Apply approved editorial policy and speed priority; apply approved simple breaking/standard news eligibility and weighted prioritization, use approved on-demand discovery and measure detection/turnaround, apply approved immediate publishing/no scheduling policy, apply approved upload format and reusable HTML actual release tracker; integrate stage/latency evidence and analytics; rights clearance. Channel setup completed per owner confirmation |
 | Repeatable production | Story registry, research→script→Work audio→render→approval→manual upload |

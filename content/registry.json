@@ -1,45 +1,4 @@
 {
   "schemaVersion": 1,
-  "items": [
-    {
-      "id": "GW-001",
-      "eventKey": "tariff-partners-preview",
-      "title": "US readies tariffs on 14+ trading partners",
-      "status": "preview",
-      "provenance": "unverified",
-      "sourceUrls": [],
-      "eventDate": null,
-      "storyPath": "stories/tariff-preview.json",
-      "notes": "Existing visual proof. Original source, exact narration, partner list and audio alignment are not in Git. Do not publish.",
-      "publication": {
-        "ownerApproved": false,
-        "uploadedAt": null,
-        "scheduledAt": null,
-        "publishedAt": null,
-        "youtubeUrl": null
-      }
-    },
-    {
-      "id": "GW-002",
-      "eventKey": "google-belgium-data-centre-halt-2026-11-28",
-      "title": "Google halts data centre construction in Belgium",
-      "status": "draft",
-      "provenance": "external",
-      "sourceUrls": [
-        "https://www.afp.com/de/node/3855177",
-        "https://www.theguardian.com/world/2026/nov/27/belgian-authorities-order-google-to-halt-datacentre-construction-over-lack-of-permits",
-        "https://www.letemps.ch/en/cyber/belgium-forces-google-to-halt-construction-of-a-data-centre"
-      ],
-      "eventDate": "2026-11-28",
-      "storyPath": "stories/gw-002-belgium-data-centre.json",
-      "notes": "Editable Remotion source reconstruction retained for port to owner-approved browser-independent Python engine. Provisional visual cues, music-only review; migration and renderer qualification pending. No verified MP4, narration or release approval.",
-      "publication": {
-        "ownerApproved": false,
-        "uploadedAt": null,
-        "scheduledAt": null,
-        "publishedAt": null,
-        "youtubeUrl": null
-      }
-    }
-  ]
+  "items": []
 }

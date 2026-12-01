@@ -7,3 +7,7 @@ Apply ../docs/EDITORIAL_POLICY.md to selection and story source records. Record 
 Owner-approved lifecycle and dashboard: DASHBOARD.md. Maintain existing status values for compatibility, and record explicit workflow evidence separately. Do not infer verification or approval from a legacy draft/preview. Retain deferred/rejected candidates and historical previews without promoting their stage. Refresh from active branch on every dashboard request.
 
 Use ../docs/NEWS_DISCOVERY.md for on-demand candidate discovery and event-level deduplication. A new article about an existing event is not a new story; register a separate story only for a material verified new development. Record actual discovery times, source evidence and scores without inventing verification or selection.
+
+## Production templates
+
+Owner reclassified the two historical tests on 2026-12-01 as GW-Template-Tariffs and GW-Template-Belgium-Data-Centre. Their original records and source links are retained in templates.json, outside the live news registry. Reserve GW-001 onward for actual news candidates; the old provisional IDs are retired references for templates, not aliases of future official stories. Template qualification and creative approval do not establish publication approval. Exclude templates from release counts and calendar. Legacy source paths are retained for reproducibility and existing tests; name new template sources and outputs with GW-Template-* identifiers, never a numbered release ID.

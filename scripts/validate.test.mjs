@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { validateStory, validateRegistry, validateRepository } from "./validate.mjs";
 const story = () => JSON.parse(readFileSync(new URL("../stories/tariff-preview.json", import.meta.url)));
-const registry = () => JSON.parse(readFileSync(new URL("../content/registry.json", import.meta.url)));
+const registry = () => ({schemaVersion:1,items:[{id:"GW-900",eventKey:"synthetic-validation-event",title:"Synthetic validation fixture",status:"preview",provenance:"unverified",sourceUrls:[],eventDate:null,storyPath:"stories/tariff-preview.json",publication:{ownerApproved:false,uploadedAt:null,scheduledAt:null,publishedAt:null,youtubeUrl:null}}]});
+test("empty live news registry is valid",()=>assert.equal(validateRegistry({schemaVersion:1,items:[]}),true));
 test("current repository", () => assert.equal(validateRepository(), true));
 test("valid provisional story", () => assert.equal(validateStory(story()), true));
 test("reject repeated or out-of-range timings", () => {

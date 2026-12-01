@@ -12,9 +12,9 @@ At request time read registry.json and relevant release/source/analytics records
 
 ## Refresh procedure
 
-1. Verify active branch and read registry.json, relevant records and this document at current head.
+1. Verify active branch and read registry.json, templates.json, relevant records and this document at current head.
 2. Prepare a presentation snapshot without mutating canonical data: registry items plus optional verified workflow/analytics fields, sourceCommit, capturedAt. Never fabricate stage evidence. 
 3. For standalone HTML, replace the exact JSON placeholder `__GLYPHWIRE_DATA__` in dashboard.html with serialized snapshot JSON, escaping < as \\u003c and U+2028/U+2029 as Unicode escapes. The result is a self-contained HTML document; no network or background polling required. Alternatively render the same dashboard in chat with current data and working controls. Display capture time and source commit. Never claim live synchronization.
 4. Verify the generated dashboard against registry counts, publication dates, missing values, filters and current commit. Provide working output where requested. Record actual stage changes in GitHub, not the HTML snapshot.
 
-Initial state retains GW-001 historical unverified proof and GW-002 draft. No publication or completed production inferred. Template implementation is distinct from production rendering; it does not create news visuals or replace native video QA.
+The live news registry is empty following owner-approved template reclassification. Read templates.json for a separate GW-Templates section; include its items as `templates` in the presentation snapshot. Do not count templates as registered news, approved releases, publication activity or production latency for actual news. Display only current template names, never legacy provisional IDs. No publication or completed production inferred. Template implementation is distinct from production rendering; it does not create news visuals or replace native video QA.
