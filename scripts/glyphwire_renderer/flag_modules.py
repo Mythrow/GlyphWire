@@ -6,6 +6,7 @@ states are explicit; no missing flags or inferred tensions. Global entry/exit is
 import base64
 import io
 import math
+import re
 from functools import lru_cache
 from PIL import Image
 import cairosvg
@@ -59,7 +60,11 @@ class FlagModules:
         raw = (self.ROOT/'brand/flags'/f'{code.lower()}.svg').read_bytes()
         if git_blob_sha(raw) != FLAG_BLOBS[code]:
             raise ValueError('flag asset hash mismatch')
-        return 'data:image/png;base64,'+base64.b64encode(cairosvg.svg2png(bytestring=raw, output_width=1024, output_height=1024)).decode('ascii')
+        # CairoSVG does not resolve CSS custom properties; use the asset's own fallback colours.
+        normalized = re.sub(rb'var\(--flag-palette-[a-z-]+,\s*(#[0-9a-fA-F]{3,6})\)', rb'\1', raw)
+        if b'var(' in normalized:
+            raise ValueError('unsupported flag colour variable')
+        return 'data:image/png;base64,'+base64.b64encode(cairosvg.svg2png(bytestring=normalized, output_width=1024, output_height=1024)).decode('ascii')
 
     def flag_svg(self, code, x, y, r, opacity):
         c = self.C
