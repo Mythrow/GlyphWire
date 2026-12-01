@@ -39,7 +39,7 @@ def compose_intro(frame, theme):
         demo.background = original_bg
 
 
-def render_frame(frame):
+def render_frame(frame, *, hero_sample=1):
     beat = max((b for b in demo.S['beats'] if b['start'] <= frame), key=lambda b: b['start'])
     i = demo.S['beats'].index(beat)
     end = demo.S['beats'][i + 1]['start'] if i + 1 < len(demo.S['beats']) else demo.N
@@ -71,19 +71,19 @@ def render_frame(frame):
 
     if beat['hero'] == 'circuit':
         if frame < demo.M['circuitEnterEnd']:
-            hero = demo.hero_circuit(frame, 'enter')
+            hero = demo.hero_circuit(frame, 'enter', sample=hero_sample)
         elif frame >= demo.M['circuitExitStart']:
-            hero = demo.hero_circuit(frame - demo.M['circuitExitStart'], 'exit')
+            hero = demo.hero_circuit(frame - demo.M['circuitExitStart'], 'exit', sample=hero_sample)
         else:
-            hero = demo.hero_circuit(frame - demo.M['circuitEnterEnd'], 'steady')
+            hero = demo.hero_circuit(frame - demo.M['circuitEnterEnd'], 'steady', sample=hero_sample)
     else:
         local = frame - beat['start']
         if local < demo.M['heroInDuration']:
-            hero = demo.hero_calendar(local, 'enter')
+            hero = demo.hero_calendar(local, 'enter', sample=hero_sample)
         elif end - frame <= demo.M['heroOutDuration']:
-            hero = demo.hero_calendar(demo.M['heroOutDuration'] - (end - frame) + 1, 'exit')
+            hero = demo.hero_calendar(demo.M['heroOutDuration'] - (end - frame) + 1, 'exit', sample=hero_sample)
         else:
-            hero = demo.hero_calendar(local - demo.M['heroInDuration'], 'steady')
+            hero = demo.hero_calendar(local - demo.M['heroInDuration'], 'steady', sample=hero_sample)
     im.paste(hero, (150, 650), hero)
     return demo.progress(im, frame)
 

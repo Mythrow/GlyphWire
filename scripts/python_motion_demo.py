@@ -4,6 +4,7 @@ from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont
 import cairosvg, numpy as np
 from fontTools.ttLib import TTFont
+from hero_sampling import hero_canvas, finish_hero
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 T = json.loads((ROOT / 'brand/tokens.json').read_text())
@@ -286,12 +287,11 @@ def draw_path_partial(d, points, color, width, progress, alpha=255):
     d.line(partial, fill=(*color, alpha), width=width, joint='curve')
 
 
-def hero_circuit(local, mode='steady'):
+def hero_circuit(local, mode='steady', *, sample=1):
     n = rgb(C['text'])
     bg = rgb(C['background'])
     lime = rgb(C['primary']); cyan = rgb(C['secondary']); coral = rgb(C['alert']); muted = blend(C['background'], C['muted'], 0.75)
-    im = Image.new('RGBA', (780, 680), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im, 'RGBA')
+    im, d = hero_canvas(sample)
     center = (390, 340)
 
     if mode == 'enter':
@@ -349,15 +349,14 @@ def hero_circuit(local, mode='steady'):
     d.line((342,340,376,374,440,302), fill=(*lime, round(255 * p)), width=12, joint='curve')
     if mode == 'exit':
         im.putalpha(im.getchannel('A').point(lambda q: round(q*p)))
-    return im
+    return finish_hero(im, sample)
 
 
-def hero_calendar(local, mode='steady'):
+def hero_calendar(local, mode='steady', *, sample=1):
     n = rgb(C['background'])
     bg = rgb(C['text'])
     cyan = rgb(C['secondary']); lime = rgb(C['primary']); muted = blend(C['text'], C['muted'], 0.42)
-    im = Image.new('RGBA', (780, 680), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im, 'RGBA')
+    im, d = hero_canvas(sample)
     if mode == 'enter':
         p = ease(local / M['heroInDuration'])
     elif mode == 'exit':
@@ -387,7 +386,7 @@ def hero_calendar(local, mode='steady'):
         draw_small_g(d, 120 + i * 80, 650, 16, blend(C['text'], C['secondary'], 0.16), round(18 * p))
     if mode in ('enter', 'exit'):
         im.putalpha(im.getchannel('A').point(lambda q: round(q*p)))
-    return im
+    return finish_hero(im, sample)
 
 
 def scene_style(frame):
