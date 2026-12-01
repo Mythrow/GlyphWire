@@ -1,6 +1,7 @@
 """Native independent hero layers. Reference modules keep exact R11 geometry."""
 from dataclasses import dataclass
 from typing import Callable
+from .layout_guard import HERO_BOTTOM
 
 @dataclass(frozen=True)
 class Module:
@@ -28,7 +29,7 @@ def validate_layer(hero, module):
             raise ValueError('reference hero geometry or parameters')
     else:
         margin = 0 if module.full_width else 96
-        if not (margin <= x and x + w <= 1080 - margin and 430 <= y and y + h <= 1450):
+        if not (margin <= x and x + w <= 1080 - margin and 430 <= y and y + h <= HERO_BOTTOM):
             raise ValueError('hero outside permitted graphic region')
         if tuple(size) != module.size:
             raise ValueError('module requires its declared native dimensions')

@@ -12,11 +12,15 @@ from .timeline import Timeline
 from .module_contract import render_layer
 from .layout_guard import HEADLINE_TOP, R11_HEADLINE_TOP, preflight_layout
 from .adaptive_text import prepare
+from .balanced_layout import HEADLINE_ORIGIN, arrange
 
 class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
-    def __init__(self, story, root=None, *, reference_r11_layout=False):
+    def __init__(self, story, root=None, *, reference_r11_layout=False, reference_248_layout=False):
         # Historical qualification only; the production entry point always uses the current anchor.
-        self.headline_y = R11_HEADLINE_TOP if reference_r11_layout else HEADLINE_TOP
+        if reference_r11_layout and reference_248_layout:
+            raise ValueError("choose one historical layout")
+        historical = reference_r11_layout or reference_248_layout
+        self.headline_y = R11_HEADLINE_TOP if reference_r11_layout else HEADLINE_TOP if historical else HEADLINE_ORIGIN
         self.ROOT=Path(root or Path(__file__).resolve().parents[2])
         tokens=json.loads((self.ROOT/'brand/tokens.json').read_text())
         self.C=tokens['palette']
@@ -44,7 +48,9 @@ class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
         for beat in self.S['beats']:
             for c in beat['texts']:
                 self.layout(c['role'],tuple(tuple(x) for x in c['spans']),c.get('fontSize'))
-        self.layout_regions = preflight_layout(self)
+        self.layout_regions = preflight_layout(self) if historical else arrange(self)
+        if not historical:
+            self.timeline=Timeline(self.S,self.C,self.R,STYLES,self.modules,self.M)
 
     def chrome(self, frame, beat):
         theme=beat['theme']

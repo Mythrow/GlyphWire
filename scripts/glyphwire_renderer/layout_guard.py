@@ -7,9 +7,13 @@ one registered module rather than overlapping independent top-level layers.
 from dataclasses import dataclass
 from math import ceil, floor
 
-# Canonical global headline origin. Preserve the historical anchor for R11 QA.
+# Historical anchors are only for regression; current layout constants below.
 HEADLINE_TOP = 248
 R11_HEADLINE_TOP = 220
+HEADLINE_ORIGIN = 360
+CONTENT_GAP = 40
+HEADER_GAP = 120
+HERO_BOTTOM = 1660
 
 
 @dataclass(frozen=True)
@@ -72,7 +76,7 @@ def require_disjoint(regions):
                 raise ValueError(f'layout collision: {a.name} / {b.name}')
 
 
-def preflight_layout(renderer):
+def preflight_layout(renderer, *, include_headline=True):
     """Check the actual measured text and declared module rectangles.
 
     Envelopes are conservative across animation intervals; this is a geometry
@@ -115,10 +119,10 @@ def preflight_layout(renderer):
                   y + floor(head.top * scale) - 4,
                   offset + ceil(head.right * scale) + 4,
                   y + ceil(head.bottom * scale) + 4)
-    if settle > 0:
+    if include_headline and settle > 0:
         regions.append(Reserved('opening/shrinking headline', 0, settle,
                                 union([opening, settled])))
-    if settle < r.N:
+    if include_headline and settle < r.N:
         regions.append(Reserved('settled headline', settle, r.N, settled))
 
     for i, beat in enumerate(s['beats']):

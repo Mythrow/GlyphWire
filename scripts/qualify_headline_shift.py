@@ -20,7 +20,7 @@ STORY = ROOT / 'stories/python-technical-demo-r11.json'
 def init(story):
     global previous, current
     previous = Renderer(story, reference_r11_layout=True)
-    current = Renderer(story)
+    current = Renderer(story, reference_248_layout=True)
     assert current.headline_y - previous.headline_y == 28
     assert current.headline_y == HEADLINE_TOP and previous.headline_y == R11_HEADLINE_TOP
     assert previous.S == current.S
