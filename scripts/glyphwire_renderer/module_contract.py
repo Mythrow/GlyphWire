@@ -11,6 +11,7 @@ class Module:
     full_width: bool = False
     assets: tuple[str, ...] = ()
     continuous: bool = False
+    entry_frames: int | None = None
 
 def validate_layer(hero, module):
     anchor = hero['anchor']
@@ -21,6 +22,8 @@ def validate_layer(hero, module):
         raise ValueError('hero size')
     x, y = anchor
     w, h = size
+    if module.entry_frames is not None and hero['enterEnd']-hero['start'] != module.entry_frames:
+        raise ValueError('module requires its declared entry duration')
     params = hero.get('params', {})
     if not isinstance(params, dict):
         raise ValueError('hero params')

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "GW-Technical-Numerical-Review",
+  "durationFrames": 540,
+  "category": "DESIGN",
+  "headline": [[ ["Numerical graphics", "normal"] ]],
+  "shrinkAt": 90,
+  "adaptiveText": true,
+  "beats": [
+    {"start": 0, "theme": "dark", "background": "B", "texts": []},
+    {"start": 180, "theme": "dark", "background": "B", "texts": []},
+    {"start": 360, "theme": "dark", "background": "B", "texts": []}
+  ],
+  "heroes": [
+    {"id": "figure", "module": "key-figure", "start": 0, "enterEnd": 42, "exitStart": 162, "end": 180, "exitOffset": 0, "anchor": [96, 720], "params": {"mode": "technical-example", "source": "Synthetic example only", "scope": "Example capacity", "unit": "MW", "period": "2026", "value": "125.60"}},
+    {"id": "bars", "module": "comparison-bars", "start": 180, "enterEnd": 222, "exitStart": 342, "end": 360, "exitOffset": 0, "anchor": [96, 600], "params": {"mode": "technical-example", "source": "Synthetic example only", "scope": "Example comparison", "unit": "MW", "period": "2026", "maximum": "100", "items": [{"label": "Category A", "value": "80"}, {"label": "Category B", "value": "55"}, {"label": "Category C", "value": "35"}]}},
+    {"id": "trend", "module": "trend-line", "start": 360, "enterEnd": 402, "exitStart": 522, "end": 540, "exitOffset": 1, "anchor": [96, 650], "params": {"mode": "technical-example", "source": "Synthetic example only", "scope": "Example trend", "unit": "Index", "period": "2026-01-01 to 2026-04-01", "minimum": "0", "maximum": "100", "points": [{"date": "2026-01-01", "value": "22"}, {"date": "2026-01-20", "value": "45"}, {"date": "2026-03-01", "value": "38"}, {"date": "2026-04-01", "value": "82"}]}}
+  ],
+  "transitions": []
+}
