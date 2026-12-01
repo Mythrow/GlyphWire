@@ -3,6 +3,7 @@
 Last consolidated: 2026-12-01. Historical decisions and original wording are retained in archive/2026-11-30/DECISIONS.md and Git history. Unresolved items below are not approvals.
 
 ## Identity and editorial
+- Owner confirmed creating the six channel playlists on 2026-12-01: Latest News, World News, World Affairs, Business & Economy, Technology & Innovation, Science & Space. Retained configuration and supplied descriptions in publishing/playlists.md. Latest News is the all-Shorts collection; use relevant topic collections as appropriate. Live playlist settings and URLs are not independently verified.
 - Owner confirmed completing the discussed feature eligibility, upload defaults and comment moderation setup on 2026-12-01. Private default visibility; English video/metadata, News & Politics, standard YouTube license, embedding and likes enabled, comments on with basic moderation; story-specific title, description and tags left blank in defaults. See publishing/channel-settings.md. Actual feature tier availability not independently verified.
 - Owner confirmed the discussed channel configuration on 2026-12-01; see publishing/channel-settings.md. Global English-language international news coverage; India country of residence, not made for kids, News & Politics category, no default video location.
 - Channel description adopted by owner on 2026-12-01; retained text in publishing/channel-description.md (owner-confirmed addition, not independently checked on YouTube).
