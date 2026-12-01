@@ -16,6 +16,25 @@ The owner confirmed completing the preceding setup; the supplied keyword list is
 
 GlyphWire, Glyph Wire, The World in Motion, World News, Global News, Latest News, Breaking News, International News, World Affairs, Current Affairs, Geopolitics, Business News, Technology News, Science News, Global Affairs, News Shorts, Animated News, Visual News, News Updates, News in Seconds, International Affairs, Global Events, Tech News, Economic News, Science and Technology
 
+## Feature eligibility and upload defaults
+
+Owner confirmed completing the discussed setup on 2026-12-01. Standard and intermediate features were requested enabled; advanced features enabled if eligible. Exact live feature tiers and settings are not independently verified.
+
+| Setting | Adopted default |
+|---|---|
+| Title | Blank; story-specific |
+| Description | Blank; story-specific with sources |
+| Visibility | Private |
+| Tags | Blank; story-specific |
+| Category | News & Politics |
+| Video language | English |
+| Title and description language | English |
+| License | Standard YouTube License |
+| Embedding | Enabled |
+| Comments | On |
+| Comment moderation | Basic |
+| Show number of likes | Enabled |
+
 ## Remaining setup
 
-Feature eligibility, remaining upload defaults, moderation, playlist structure, editorial sourcing/verification and publication cadence remain open. Do not infer completion from recommendations.
+Playlist structure, editorial sourcing/verification, story selection and publication cadence remain open. Channel home layout deferred until content exists. No Short publication inferred.
