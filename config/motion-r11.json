@@ -1,0 +1,16 @@
+{
+  "reference": "R11",
+  "fps": 60,
+  "units": "frames",
+  "glyphInDuration": 12,
+  "glyphStagger": 1.8,
+  "glyphOutDuration": 10,
+  "logoDuration": 54,
+  "logoSignalStart": 18,
+  "logoSignalDraw": 12,
+  "logoSignalCycle": 90,
+  "logoSignalRamp": 18,
+  "heroInDuration": 42,
+  "heroOutDuration": 18,
+  "shrinkDuration": 78
+}
