@@ -28,8 +28,10 @@
 
 - R7 news-oriented background family and R7B video background accepted by owner on 2026-12-01. Exact local source for all four R7 options and the R7B render entry point recovered and synchronized after the historical preview. [Approval, provenance and edge-quality diagnosis](verification/background-review-r7.md). R7B: 15 s, 1080×1920/60fps, 900 frames, silent; local source-first violation recorded, not retroactively described as a GitHub-backed render. Owner reports pixelated graphic edges; direct native-resolution Pillow geometry verified as a contributor. Correction and full QA pending. No final demo, GW-002 or publication approval.
 
+- R8 source-layer edge correction completed from committed source 25dc6cb: 4× hero geometry sampling, 900 native frames, all 3,600 outside-hero regression comparisons and 24 wipe frames exact, full decode and min PSNR 53.15 dB. Sampled source and decoded comparisons show smoother graphic edges. [R8 source and QA](verification/technical-demo-r8.md). Await owner review; no new design or release approval.
+
 ## Next actions
-1. Preserve approved R7B background and existing layout/timing. Correct the foreground graphic aliasing from editable source (evaluate CairoSVG vector rasterization or oversampled source geometry with one high-quality downsample to the native layer size, not upscaling existing frames). Compare native source and encoded edge crops and inspect all affected scenes/animation intervals. Verify 1080×1920/60fps, full decode, source-to-encode comparison, colour and regression checks; obtain owner review of corrected preview. Then qualify reusable renderer and port GW-002. Follow PRODUCTION.md; no raster patches.
+1. Obtain owner review of R8 corrected preview, preserving approved R7B background, timing and layout. Then qualify reusable renderer and port GW-002. Follow PRODUCTION.md; no raster patches.
 2. Deliver native MP4 and independently rendered thumbnail after mandatory QA. Verify legal milestone wording for final publication and obtain owner review of light/quote/thumbnail treatment.
 3. After approval, continue narration handoff, verified final mix, publication decisions and real story registry.
 
