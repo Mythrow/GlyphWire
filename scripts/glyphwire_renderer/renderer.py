@@ -10,6 +10,7 @@ from .backgrounds import Backgrounds, STYLES
 from .graphics import Graphics
 from .timeline import Timeline
 from .module_contract import render_layer
+from .layout_guard import preflight_layout
 
 class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
     def __init__(self, story, root=None):
@@ -36,6 +37,7 @@ class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
         for beat in self.S['beats']:
             for c in beat['texts']:
                 self.layout(c['role'],tuple(tuple(x) for x in c['spans']))
+        self.layout_regions = preflight_layout(self)
 
     def chrome(self, frame, beat):
         theme=beat['theme']
