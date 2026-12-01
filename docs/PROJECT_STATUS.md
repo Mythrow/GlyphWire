@@ -30,6 +30,8 @@
 
 - R8 source-layer edge correction completed from committed source 25dc6cb: 4× hero geometry sampling, 900 native frames, all 3,600 outside-hero regression comparisons and 24 wipe frames exact, full decode and min PSNR 53.15 dB. Sampled source and decoded comparisons show smoother graphic edges. [R8 source and QA](verification/technical-demo-r8.md). Owner confirmed pixelation fixed and approved R8 visuals on 2026-12-01. R8 source-layer edge quality is the required production baseline. Exact reference motion values recorded in NEWS_VISUAL_SYSTEM.md; no new global speed-token changes. Reusable engine and GW-002 not yet approved.
 
+- R9 text timing review candidate rendered from committed source a9494dd: 500 ms character entrance and 30 ms stagger (30 and 1.8 frames at 60 fps), all other design/timing preserved, 900 frames, 4,500 protected-region comparisons passed, min PSNR 53.0 dB. [R9 source and QA](verification/technical-demo-r9.md). Await owner timing review; R8 remains approved baseline.
+
 ## Next actions
 1. R8 visual review complete. Qualify reusable renderer using the approved anti-aliased rendering baseline and motion reference, then port GW-002 from editable source while preserving approved designs. Follow PRODUCTION.md; no raster patches.
 2. Deliver native MP4 and independently rendered thumbnail after mandatory QA. Verify legal milestone wording for final publication and obtain owner review of light/quote/thumbnail treatment.
