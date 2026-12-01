@@ -1,0 +1,58 @@
+# GlyphWire editorial and source policy
+
+Owner approved 2026-12-01, including expanded geographical coverage and independent story-level bias assessment. Authority for detailed sourcing, verification, neutrality and freshness rules; DECISIONS.md records approval. Story selection scoring, cadence, and article access alternatives remain separate open decisions.
+
+## Editorial standard
+
+Global English-language coverage of significant developments across approved topics. Seek informative value, not controversy; report positive and negative developments without sensationalism or misleading headlines. Distinguish established facts from allegations, opinions, analysis, forecasts and preliminary reports. Write original narration, not copied articles. Do not frame an event solely through one country's media perspective. Never invent sources or facts.
+
+## Discovery network (expandable, not a whitelist)
+
+Prioritize relevant original evidence, including government/regulator records, court documents, company disclosures, research papers, official statistics, international institutions and direct statements. Official sources establish what they document or announce; they do not independently validate their own disputed claims. Use domestic/regional media, local-language reporting and independent journalists to cover underrepresented countries, and reputable international reporting for context.
+
+Examples by subject:
+- General: Reuters, AP, AFP; BBC, The Guardian, Al Jazeera, DW.
+- World affairs: Reuters, Politico, Nikkei Asia, Foreign Policy.
+- Business/economy: Bloomberg, Financial Times, CNBC, Wall Street Journal.
+- Technology: TechCrunch, The Verge, Ars Technica, Wired.
+- Science/space: Nature, Science, NASA, ESA, Phys.org; original studies and research institutions.
+
+Examples by geography (discovery candidates, not endorsements; assess each report):
+- South Asia: The Hindu, Indian Express, Dawn, The Daily Star, Kathmandu Post, Daily Mirror Sri Lanka.
+- East Asia: NHK, Kyodo News, Yonhap, CNA Taiwan (Central News Agency), Caixin, South China Morning Post.
+- Southeast Asia: CNA Singapore, The Straits Times, Bangkok Post, Jakarta Post, Rappler, Malaysiakini, VnExpress.
+- Central Asia: Eurasianet, Kazinform, AKIpress, Gazeta.uz.
+- Caucasus: OC Media, Civil.ge, JAMnews, CivilNet.
+- Middle East: Al-Monitor, Arab News, The National, L'Orient Today, Haaretz, Times of Israel, Amwaj Media.
+- North Africa: Mada Masr, Egypt Independent, Morocco World News, Nawaat.
+- Sub-Saharan Africa: Africanews, The Africa Report, Nation Africa, Premium Times, Daily Maverick, The EastAfrican, Daily Monitor, Graphic Online.
+- Continental Europe: Euronews, France 24, DW, ANSA, EFE, Swissinfo.
+- Eastern Europe/Balkans: Balkan Insight, Kyiv Independent, Ukrainska Pravda, Meduza, RFE/RL.
+- Latin America: Agência Brasil, Folha de S.Paulo, Animal Político, La Silla Vacía, La Nación (Argentina), El País América, Infobae.
+- Caribbean: Jamaica Gleaner, Trinidad and Tobago Newsday, Caribbean Media Corporation.
+- Australia/New Zealand: ABC News Australia, SBS News, RNZ.
+- Pacific Islands: RNZ Pacific, Pacific Island Times, Islands Business, Fiji Times.
+
+The network is not exhaustive, and no publication is deemed inherently unbiased. Verify source identity, availability, ownership/funding, editorial context and actual article evidence when used. Search directly in the country/region affected; include local-language sources with careful translation when useful. Seek reporting on neglected regions and developments beyond conflict or disaster, without imposing artificial geographic quotas. Individual example outlets have not all undergone a separate ownership/reliability audit. Discovery references: https://newsbridges.com/asia-pacific-news-sources/ ; https://researchguides.uoregon.edu/mena_studies/news_local ; https://sites.usc.edu/latinamerica/news-and-media/ ; https://canterbury.libguides.com/pacific/newspapers ; https://newspapersonline.com/african-newspapers/ . These directories locate candidate sources, not adjudicate neutrality.
+
+## Mandatory story-level verification and bias review
+
+Perform during selection, before script production; repeat if material facts change before release.
+1. Identify what actually happened, event date/time, location, actors, original evidence and relevant context. Compare actual development time against publication time.
+2. Check whether reporting separates facts from commentary and whether headlines match evidence; inspect loaded wording, selective facts, omitted context, unsupported causal claims, political/commercial incentives, outlet ownership/funding, official affiliations and potential translation errors where relevant. Note limitations, do not infer bias from nationality or ownership alone.
+3. For every externally sourced story, prefer evidence-led neutral reports; actively seek independent reporting and conflicting accounts where bias or a disputed issue may affect accuracy. On cross-border or disputed events seek reporting from relevant affected regions/perspectives and original records when available. Do not treat multiple reprints of one wire report or press release as independent corroboration.
+4. One authoritative primary source can suffice for the specific official announcement itself. Regular reporting requires at least two independent credible sources. Breaking news must be verified before production; attribute preliminary claims. Verify direct quotations against original wording and statistics against source, units, date and context. Social media is a lead until verified. Rumours/speculation are not established facts.
+5. Resolve material disagreements against evidence, or clearly attribute competing claims and uncertainty. Do not manufacture false balance, assign equal weight to weak and strong evidence, or repeat partisan framing as fact. If a core claim cannot be supported or neutral treatment is not possible within the format, defer or reject the story rather than force a release.
+6. Preserve existing approved owner-report exception: explicitly owner-identified owner-reported stories require no external fact-check; mark provenance accurately, do not claim independent verification, and still use neutral narration and disclose uncertainties. Owner-supplied links to external reporting follow the normal external-source checks unless explicitly identified as owner reports.
+7. Record evidence in story source records: original URLs, publication date, event date, claims supported, primary/secondary provenance, independence/syndication, relevant source perspectives or potential bias, material conflicting accounts, how resolved/attributed, remaining uncertainty and verification outcome (including owner-reported or deferred). Put original source links in video description only; retain factual speaker/context attribution in-video where necessary. Never assert checks that were not performed.
+
+## Freshness
+
+Measured from event or significant new development, not article republication time:
+- Within 6h: highest priority.
+- 6–24h: high.
+- 24–48h: normal.
+- 2–7 days: exceptional stories only.
+- Over 7 days: new developments or significant ongoing stories only.
+
+Freshness never overrides factual verification, owner approval or production QA. Previously registered drafts must be reassessed before publication under this policy. Corrections or new developments require accurate provenance, not recycling an old story as new. No automated selection/publication authorized.
