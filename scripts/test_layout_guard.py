@@ -28,7 +28,7 @@ def fixture():
         return 300, [glyph(300)]
     s = dict(category='DEMO', headline=[[['Technical', 'normal']], [['Reference', 'primary']]],
              shrinkAt=156, beats=[dict(texts=[dict(role='topic', spans=[['Topic', 'normal']],
-                 baseline=525, start=222, end=300), dict(role='bottomText',
+                 baseline=525, start=234, end=300), dict(role='bottomText',
                  spans=[['Support', 'normal']], baseline=1460, start=20, end=300)])],
              heroes=[dict(id='example', module='circuit', anchor=[150, 650], start=0, end=300)])
     return SimpleNamespace(S=s, N=900, M={'shrinkDuration': 78}, layout=layout,
@@ -52,6 +52,28 @@ class LayoutGuardTests(unittest.TestCase):
 
     def test_separated_layout(self):
         self.assertEqual(len(guard.preflight_layout(fixture())), 8)
+
+    def test_shift_rejects_old_clearance(self):
+        r = fixture()
+        r.S['beats'][0]['texts'][0]['start'] = 222
+        r.headline_y = guard.R11_HEADLINE_TOP
+        guard.preflight_layout(r)
+        r.headline_y = guard.HEADLINE_TOP
+        with self.assertRaisesRegex(ValueError, 'opening/shrinking headline / beat 1 text 1'):
+            guard.preflight_layout(r)
+
+    def test_shift_reserves_same_regions_except_headline(self):
+        r = fixture()
+        r.headline_y = guard.R11_HEADLINE_TOP
+        before = guard.preflight_layout(r)
+        r.headline_y = guard.HEADLINE_TOP
+        after = guard.preflight_layout(r)
+        for a,b in zip(before, after, strict=True):
+            self.assertEqual((a.name,a.start,a.end),(b.name,b.start,b.end))
+            if 'headline' in a.name:
+                self.assertEqual(b.box,Box(a.box.left,a.box.top+28,a.box.right,a.box.bottom+28))
+            else:
+                self.assertEqual(a,b)
 
     def test_hero_collision(self):
         r = fixture()
