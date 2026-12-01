@@ -38,6 +38,10 @@
 
 - Reusable Python core implemented and regression-qualified from committed source 3578c0f on 2026-12-01. Per-story configuration and timeline, approved R11 text/Signal G/background modules, 4× hero sampling, circuit/calendar registry and native render/QA CLI. Four offline smoke tests passed (including an independent story, eight background/theme combinations and invalid-input rejection). All 900 new lossless RGB frames exactly matched fresh rendering from original committed R11 source, including all 24 wipe frames. Progress monotonic 0–888 pixels. Full MP4 decode and 900 source-to-encode checks passed; minimum PSNR 52.94 dB. 897/900 decoded frames match historical approved R11 exactly; three transition frames differ by at most four RGB levels from compression while lossless inputs match exactly. Sampled source and encoded visuals inspected; existing light-theme contrast unchanged. [Renderer qualification](verification/reusable-renderer-r11.md). Maps, charts, photography, weather, independent thumbnail and audio integration remain unqualified; no GW-002 render, merge or release approval.
 
+## Channel launch status
+
+- Owner reported creating the GlyphWire YouTube channel on 2026-12-01. Channel display name is GlyphWire; actual handle, channel URL and account configuration are not yet confirmed. Channel creation is owner-reported, not independently verified. Profile artwork, banner, description, channel configuration, editorial verification rules and posting schedule remain pending. No upload or publication is implied.
+
 ## Next actions
 1. Port GW-002 from retained editable source into the regression-qualified reusable Python core. Implement and qualify the required map/camera and detailed facility modules, shared hero continuity, quotation/calendar and independent thumbnail composition. Preserve R11 motion and R8 4× hero sampling; follow PRODUCTION.md and RENDERER.md. No raster patches.
 2. Deliver native MP4 and independently rendered thumbnail after mandatory QA. Verify legal milestone wording for final publication and obtain owner review of light/quote/thumbnail treatment.
