@@ -5,7 +5,7 @@ Owner decisions: DECISIONS.md. Exact palette and typography: brand/tokens.json a
 ## Frame and text
 - Native 1080×1920/60fps, 96px gutters. Signal G animated 120px at top/right 96, no plate in light theme; category ink optically aligned to ring centre y156. Continuous 8px lime progress at bottom 96. Opening centered two-line headline with hero; scale one fixed composition to 40px persistent. Center topic/support lines; local labels anchored.
 - Dark Ink / light Ivory; original Signal Lime, Wire Cyan, Alert Coral for semantic highlights (text itself), no alternate light accent palette during current review; neutral blends for illustration depth. No underline emphasis. Contrast concerns disclosed. Use only approved role weights/styles and true italic for verified quote, 32px minimum.
-- Full-frame independent text, no clipping; include glyph ink/descenders, overhang and the full reveal/exit travel in bounds. Use the R8 reference motion values below. Preserve word layout, assign span colour before opacity, directional staggered exit. No continuous captions.
+- Full-frame independent text, no clipping; include glyph ink/descenders, overhang and the full reveal/exit travel in bounds. Use the approved R11 reference motion values below. Preserve word layout, assign span colour before opacity, directional staggered exit. No continuous captions.
 - Supporting text is adaptive: takeaway, attributed paraphrase (no quotation marks), verified direct quote or key data. Prefer 6–12 words, 1–2 lines. Large central graphic; smaller italic quote below with upright attribution. Paired dates comparable; scheduled dates calendar-led. No unsupported values/days.
 
 ## Programmatic design exploration
@@ -16,15 +16,17 @@ Follow the all-visuals policy in DECISIONS.md and the static preview gate in PRO
 
 See DECISIONS.md for owner approval and [R7 source and QA](verification/background-review-r7.md) for exact implementation and review history. Select a restrained full-frame pattern appropriate to the news subject; add new reusable styles as needed rather than enforcing a fixed style count. Preserve a clear foreground area and keep glyph/graphic activity subtle and subordinate. Avoid cloud-like glow, repeated logos and conspicuous scan bars. The R7B video uses editorial ribbons. Preserve that background in the foreground edge-quality correction; do not reopen its design. Actual data/geography must not be misrepresented by decorative graphics.
 
-## R8 approved visual reference and observed motion values (2026-12-01)
+## R11 approved visual and motion reference (2026-12-01)
 
-The owner approved R8 visuals and confirmed smoother edges. Reuse the 4× source-layer sampling method for Pillow hero primitives per PRODUCTION.md. The approved R8 runner is scripts/render_video_r8.py, with composition in scripts/render_video_r7_b.py, hero/text functions in scripts/python_motion_demo.py and exact frame values in stories/python-technical-demo.json. These are the observed reference values, not a new universal mandatory timing for every story. The older generic fast/base/slow and stagger tokens in brand/tokens.json are not the timings of this demo. Do not silently change those tokens or the approved R8 source. Adapt hold duration to narration and editorial context.
+The owner approved the corrected R11 video, including the new logo animation and text timing. Reuse the R8 4× source-layer sampling method for Pillow hero primitives per PRODUCTION.md. The authoritative executable reference is scripts/render_video_r11.py at source commit 72b65de170629fb0671b415f573d538b1513baf5, using scripts/render_video_r7_b.py, scripts/python_motion_demo.py and stories/python-technical-demo.json without altering them. R11 overrides only the shared glyph entrance/stagger and logo animation; all other observed R8 motion values remain unchanged. The table records the approved defaults and demo-specific intervals; adapt story hold duration and specialised modules to narration/editorial context. Historical generic motion tokens in brand/tokens.json are not the R11 motion profile; do not use them to override it. Consolidate the approved defaults into the reusable renderer's canonical configuration at implementation, retaining reproducibility of historical runners.
 
-| Animation | Actual R8 value at 60 fps | Behaviour |
+| Animation | Approved R11 value at 60 fps | Behaviour |
 |---|---|---|
-| Character entrance | 18 frames / 300 ms; 3-frame / 50 ms stagger | 14 px upward rise and fade, fixed glyph positions and semantic colour |
+| Character entrance | 12 frames / 200 ms; 1.8-frame / 30 ms stagger | 14 px upward rise and fade, fixed glyph positions and semantic colour; no rounding of fractional stagger |
 | Character exit | 10 frames / 166.7 ms; 1-frame / 16.7 ms forward index stagger | 18 px upward fade; outgoing text stops at scene boundary (later glyphs can be truncated by the boundary; not a reverse-stagger implementation) |
-| Logo draw | 54 frames / 900 ms | SVG path draw, signal marks fade, stays visible |
+| Logo draw | 54 frames / 900 ms | Original G SVG stroke draws, dot fades; original anchor and geometry unchanged |
+| Logo signal arc entry | 12 frames / 200 ms each | Three original arcs drawn sequentially, frames 18–53 inclusive (starts at 300, 500 and 700 ms) |
+| Logo continuous signal | 90 frames / 1.5 s period; 18-frame / 300 ms ramp | Outward travelling opacity wave, one-third-cycle phase separation; each arc stays visible, opacity varies between 52% and 100% of its original base opacity after ramp; G and dot remain settled |
 | Headline shrink | 78 frames / 1300 ms | Scale 100% to 56%, begins frame 156 / 2.6s, completes frame 234 / 3.9s |
 | Hero entrance | 42 frames / 700 ms | Anchored activation; circuit has 54-frame / 900 ms entrance window |
 | Hero exit | 18 frames / 300 ms | Anchored deconstruction / fade |
@@ -37,7 +39,7 @@ The owner approved R8 visuals and confirmed smoother edges. Reuse the 4× source
 | Hold | Adaptive | Circuit shared across first two beats, remains steady frames 54–635; calendar steady 720–881 |
 | Progress | Linear 888px across 899 frame intervals | 0–888px, monotonic, persists through wipe |
 
-Actual easing for eased entrances, exits, scaling and wipe: cubic Bézier (0.2, 0.8, 0.2, 1); exit uses 1-ease, not a separate ease-in curve. Progress is linear. Internal motion is periodic/linear as above. The background used in R8 is editorial ribbons: edge ribbons vary ±8 px at 0.7 rad/s (~8.98s period) and ±6 px at 0.6 rad/s (~10.47s), edge block widths vary ±8 px at 0.9 and 0.8 rad/s (~6.98s and 7.85s). Background variants A/C/D have their own source-defined timing; they are not used in R8. No map zoom, number count-up, photo or weather module timing is established by R8.
+Actual easing for eased entrances, exits, scaling and wipe: cubic Bézier (0.2, 0.8, 0.2, 1); exit uses 1-ease, not a separate ease-in curve. Progress is linear. Internal motion is periodic/linear as above. The background used in R11 is editorial ribbons: edge ribbons vary ±8 px at 0.7 rad/s (~8.98s period) and ±6 px at 0.6 rad/s (~10.47s), edge block widths vary ±8 px at 0.9 and 0.8 rad/s (~6.98s and 7.85s). Background variants A/C/D have their own source-defined timing; they are not used in R11. No map zoom, number count-up, photo or weather module timing is established by R11.
 
 ## Motion and module selection
 Construct, develop, sustain, deconstruct or transform. Keep shared objects as one instance across related beats; no duplicates or overlap. End settled. Avoid bounce/spin except semantically necessary radar; quiet dissolve when genuinely unrelated. Graphics must be substantial, complete, layered correctly and story-specific. Pipes/paths route behind or around equipment. Do not use decorative boxes, fake data, or misleading imagery.
