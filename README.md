@@ -9,6 +9,7 @@ Official repository: https://github.com/Mythrow/GlyphWire.
 - [Agent instructions](AGENTS.md) — operating constraints.
 - [Approved decisions](docs/DECISIONS.md) — owner-approved policy.
 - [Editorial policy](docs/EDITORIAL_POLICY.md) — global sourcing, bias review, fact-checking, freshness and speed-to-publication.
+- [Production architecture and authority hierarchy](docs/ARCHITECTURE.md) — one renderer, reusable modules, test-only templates.
 - [Reusable renderer](docs/RENDERER.md) — architecture and render command.
 - [Production](docs/PRODUCTION.md) — mandatory source-first and QA gates.
 - [Visual system](docs/NEWS_VISUAL_SYSTEM.md) — design implementation.
