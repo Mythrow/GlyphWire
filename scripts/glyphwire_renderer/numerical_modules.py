@@ -144,31 +144,57 @@ class NumericalModules:
         self.example_label(params,im,p,theme,size[1])
         return im
 
-    def bar_labels(self,p,layer=None,opacity=1,theme='dark',reveal=True):
-        maximum,rows=bar_data(p);self.numeric_context(p,layer,opacity,theme)
-        for i,(label,v) in enumerate(rows):
-            y=146+i*144
-            self.numeric_label('topic',label,(24,y,550,y+45),align='left',layer=layer,opacity=opacity,theme=theme)
-            self.numeric_label('bottomText',display(v),(570,y,864,y+45),align='right',layer=layer if reveal else None,opacity=opacity,theme=theme)
-        y=146+len(rows)*144-42
-        self.numeric_label('secondaryLabel','0',(24,y,220,y+42),align='left',layer=layer,opacity=opacity,theme=theme)
-        self.numeric_label('secondaryLabel',display(maximum),(620,y,864,y+42),align='right',layer=layer,opacity=opacity,theme=theme)
-
     def validate_bars(self,p):
-        self.bar_labels(p)
+        maximum, rows = bar_data(p)
+        self.numeric_context(p)
+        pitch = 132 if len(rows) == 4 else 144
+        for j, (name, value) in enumerate(rows):
+            y = 148 + j * pitch
+            self.numeric_label('topic', name, (30, y, 610, y+44), align='left')
+            self.numeric_label('topicSubtext', display(value), (640, y-8, 858, y+48), align='right')
+        y = 146 + len(rows)*pitch - 9
+        self.numeric_label('secondaryLabel', '0', (30, y, 200, y+42), align='left')
+        self.numeric_label('secondaryLabel', display(maximum), (650, y, 858, y+42), align='right')
 
-    def hero_comparison_bars(self,local,mode,*,sample,size,params,theme):
-        maximum,rows=bar_data(params);p=self.phase(local,mode);k=p if mode=='enter' else 1
-        c=self.C;ink=self.ink(theme);shapes=[]
-        for i,(_,v) in enumerate(rows):
-            y=146+i*144+60
-            shapes.append(line(24,y+18,864,y+18,ink,2,.23))
-            if v and k:
-                shapes.append(rect(24,y,840*float(v/maximum)*k,36,c['secondary'] if theme=='dark' else ink))
-            shapes.append(line(24,y-3,24,y+39,ink,2,.65))
-        im=self.svg_layer(size,shapes,p,sample)
-        self.bar_labels(params,im,p,theme,reveal=mode!='enter')
-        self.example_label(params,im,p,theme,size[1]);return im
+    def hero_comparison_bars(self, local, mode, *, sample, size, params, theme):
+        maximum, rows = bar_data(params)
+        opacity = self.phase(local, mode)
+        progress = opacity if mode == 'enter' else 1
+        color = self.C['secondary'] if theme == 'dark' else self.ink(theme)
+        shapes = [f'<defs><linearGradient id="fluid" x1="0" y1="0" x2="0" y2="1">'
+                  f'<stop offset="0" stop-color="{color}" stop-opacity="1"/>'
+                  f'<stop offset="1" stop-color="{color}" stop-opacity=".78"/>'
+                  '</linearGradient></defs>']
+        pitch = 132 if len(rows) == 4 else 144
+        labels = []
+        for j, (name, value) in enumerate(rows):
+            y = 148 + j * pitch
+            cy = y + 83
+            labels.append(('topic', name, (30, y, 610, y+44), 'left'))
+            if mode != 'enter':
+                labels.append(('topicSubtext', display(value), (640, y-8, 858, y+48), 'right'))
+            shapes.extend([
+                rect(36, cy-26, 816, 52, color, 'none', 1, 26, .09),
+                rect(36, cy-26, 816, 52, 'none', color, 1, 26, .38)])
+            width = 816 * float(value / maximum) * progress
+            if width > 0:
+                # A single continuous colored body: no terminal marker, no
+                # extension past the exact proportional data endpoint.
+                shapes.append(rect(36, cy-22, width, 44, 'url(#fluid)',
+                                   'none', 1, min(22, width/2)))
+            for n in range(1, 20):
+                x = 36 + 816*n/20
+                shapes.append(line(x, cy+31, x, cy+36, color, 1, .42))
+        y = 146 + len(rows)*pitch - 9
+        labels.extend([('secondaryLabel', '0', (30, y, 200, y+42), 'left'),
+                       ('secondaryLabel', display(maximum), (650, y, 858, y+42), 'right')])
+        im = self.svg_layer(size, shapes, opacity, sample)
+        self.numeric_context(params, im, opacity, theme)
+        for role, txt, box, align in labels:
+            self.numeric_label(role, txt, box, align=align, layer=im, opacity=opacity, theme=theme)
+        self.example_label(params, im, opacity, theme, size[1])
+        return im
+
 
     def trend_labels(self,p,layer=None,opacity=1,theme='dark',reveal=True):
         lo,hi,points=trend_data(p);self.numeric_context(p,layer,opacity,theme)
@@ -183,19 +209,54 @@ class NumericalModules:
         self.trend_labels(p)
 
     def hero_trend_line(self,local,mode,*,sample,size,params,theme):
-        lo,hi,points=trend_data(params);xy=trend_xy(lo,hi,points)
-        p=self.phase(local,mode);k=p if mode=='enter' else 1;ink=self.ink(theme);c=self.C
-        shapes=[line(180,y,770,y,ink,2,.3) for y in (218,398,578)]
-        shapes.append(line(180,218,180,578,ink,2,.8))
-        for x,_ in xy:shapes.append(line(x,578,x,589,ink,2,.65))
-        cutoff=180+590*k;col=c['primary'] if theme=='dark' else ink
+        lo,hi,pts=trend_data(params)
+        xy=trend_xy(lo,hi,pts)
+        a=self.phase(local,mode); k=a if mode=='enter' else 1
+        c=self.C; ink=self.ink(theme)
+        cyan=c['secondary'] if theme=='dark' else ink
+        lime=c['primary'] if theme=='dark' else ink
+        cutoff=180+590*k
+        partial=[xy[0]]
         for (x,y),(X,Y) in zip(xy,xy[1:]):
             if cutoff>x:
-                z=min(1,(cutoff-x)/(X-x));shapes.append(line(x,y,x+(X-x)*z,y+(Y-y)*z,col,6))
-        for x,y in xy:
-            if x<=cutoff:shapes.append(circle(x,y,9,col,ink,2))
-        im=self.svg_layer(size,shapes,p,sample)
-        self.trend_labels(params,im,p,theme,reveal=mode!='enter');self.example_label(params,im,p,theme,size[1]);return im
+                z=min(1,(cutoff-x)/(X-x))
+                partial.append((x+(X-x)*z,y+(Y-y)*z))
+        s=[]
+        # subtle grid + stronger green primary aesthetic
+        for n in range(5):
+            y=218+n*90
+            s.append(line(180,y,770,y,ink,1,.14 if n%2 else .24))
+        for n in range(7):
+            x=180+590*n/6
+            s.append(line(x,218,x,578,cyan,1,.08))
+        s.append(line(180,218,180,578,ink,2,.55))
+        for x,_ in xy:
+            s.append(line(x,578,x,590,ink,2,.55))
+        if len(partial)>1:
+            path=' '.join(f'{x:.3f},{y:.3f}' for x,y in partial)
+            # green holographic area fill, cyan stays secondary accent
+            s.append(f'<defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{lime}" stop-opacity=".30"/><stop offset="1" stop-color="{lime}" stop-opacity=".03"/></linearGradient></defs>')
+            s.append(f'<polygon points="180,578 {path} {partial[-1][0]},578" fill="url(#area)"/>')
+            s.append(f'<polyline points="{path}" fill="none" stroke="{lime}" stroke-width="18" stroke-opacity=".08" stroke-linejoin="round" stroke-linecap="round"/>')
+            s.append(f'<polyline points="{path}" fill="none" stroke="{lime}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>')
+        # near-glowing solid dots, not hollow
+        for j,((x,y),(dt,v)) in enumerate(zip(xy,pts)):
+            if x>cutoff:
+                continue
+            s.extend([
+                circle(x,y,13,lime,'none',1,.18),
+                circle(x,y,9,lime,'none',1,.30),
+                circle(x,y,5,lime,'none',1,1),
+            ])
+            if j==len(xy)-1:
+                s.extend([
+                    circle(x,y,24,'none',lime,2,.55),
+                    circle(x,y,16,'none',cyan,2,.35),
+                ])
+        im=self.svg_layer(size,s,a,sample)
+        self.trend_labels(params,im,a,theme,reveal=mode!='enter')
+        self.example_label(params,im,a,theme,size[1])
+        return im
 
     def numerical_registry(self):
         entry=self.M['heroInDuration']
