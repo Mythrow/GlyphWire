@@ -72,6 +72,39 @@ class FlagModules:
                 +f'<image href="{self.flag_uri(code)}" x="{x-r}" y="{y-r}" width="{2*r}" height="{2*r}"/>'
                 +circle(x,y,r+1,'none',c['muted'],1,.35)+'</g>')
 
+    def flag_glyphs(self, x, y, r, axes, elapsed, theme, *, gap, opacity=1):
+        """Exterior decorative signal arcs and ticks, never data or flag ink.
+
+        Axes are chosen between relationship paths. All distances are local
+        native pixels; the original circular flag and its border are unchanged.
+        """
+        c=self.C
+        cyan=c['secondary'] if theme=='dark' else self.ink(theme)
+        lime=c['primary'] if theme=='dark' else self.ink(theme)
+        radius=r+gap
+        small=r<60
+        width=2 if small else 3
+        shapes=[]
+        for i,axis in enumerate(axes):
+            a=math.radians(axis)
+            pulse=.62+.18*math.sin(elapsed*math.tau/120+i*1.4)
+            for j,(lo,hi) in enumerate(((-25,-10),(-6,12),(16,27))):
+                sx,sy=point(x,y,radius,a+math.radians(lo))
+                ex,ey=point(x,y,radius,a+math.radians(hi))
+                color=lime if j==1 else cyan
+                shapes.append(f'<path d="M{sx:.3f} {sy:.3f} A{radius:.3f} {radius:.3f} 0 0 1 {ex:.3f} {ey:.3f}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" opacity="{pulse:.4f}"/>')
+            for offset in (-20,-10,0,10,20):
+                angle=a+math.radians(offset)
+                sx,sy=point(x,y,radius+5,angle)
+                ex,ey=point(x,y,radius+(10 if offset==0 else 8),angle)
+                shapes.append(line(sx,sy,ex,ey,cyan,1.5 if small else 2,.42))
+            # Short right-angle terminal, separated from the arc and crop.
+            sx,sy=point(x,y,radius+5,a+math.radians(33))
+            ex,ey=point(x,y,radius+11,a+math.radians(33))
+            tx,ty=ex-5*math.sin(a+math.radians(33)),ey+5*math.cos(a+math.radians(33))
+            shapes.append(f'<path d="M{sx:.3f} {sy:.3f} L{ex:.3f} {ey:.3f} L{tx:.3f} {ty:.3f}" fill="none" stroke="{cyan}" stroke-width="{width-0.5}" stroke-linejoin="round" opacity="{pulse*.72:.4f}"/>')
+        return f'<g opacity="{opacity}">'+''.join(shapes)+'</g>'
+
     def svg_layer(self, size, layers, opacity, sample):
         if sample != 4:
             raise ValueError('native modules require 4x source sampling')
@@ -83,7 +116,7 @@ class FlagModules:
     def phase(self, local, mode):
         return ease(local/self.M['heroInDuration']) if mode=='enter' else 1-ease(local/self.M['heroOutDuration']) if mode=='exit' else 1.0
 
-    def hero_partner_network(self, local, mode, *, sample, size, params, theme):
+    def hero_partner_network(self, local, mode, *, sample, size, params, theme, elapsed=0):
         validate_network(params)
         c=self.C
         p=self.phase(local,mode)
@@ -105,11 +138,17 @@ class FlagModules:
                 if mode!='exit':
                     pulse=(local*.009+i/n)%1
                     layers.append(circle(sx+(x-sx)*pulse,sy+(y-sy)*pulse,3,c['secondary'],opacity=.65*k))
-                layers.append(self.flag_svg(code,x,y,48*(.7+.3*k),k))
-        layers.append(self.flag_svg(params['center'],cx,cy,105*(.78+.22*p),1))
+                r=48*(.7+.3*k)
+                direction=math.degrees(angle)
+                layers.append(self.flag_glyphs(x,y,r,(direction-90,direction+90),elapsed,theme,gap=12,opacity=k))
+                layers.append(self.flag_svg(code,x,y,r,k))
+        r=105*(.78+.22*p)
+        axes=tuple(-90+360*(i+.5)/n for i in range(n))
+        layers.append(self.flag_glyphs(cx,cy,r,axes,elapsed,theme,gap=34))
+        layers.append(self.flag_svg(params['center'],cx,cy,r,1))
         return self.svg_layer(size,layers,p,sample)
 
-    def hero_flag_connection(self, local, mode, *, sample, size, params, theme):
+    def hero_flag_connection(self, local, mode, *, sample, size, params, theme, elapsed=0):
         validate_connection(params)
         c=self.C
         p=self.phase(local,mode)
@@ -123,10 +162,12 @@ class FlagModules:
         if mode!='exit':
             q=(local*.009)%1
             layers.append(circle(sx+(ex-sx)*q,cy,5,c['text'],opacity=.75*math.sin(math.pi*q)))
-        layers.extend((self.flag_svg(params['left'],131,cy,123,1),self.flag_svg(params['right'],689,cy,123,1)))
+        for code,x in ((params['left'],131),(params['right'],689)):
+            layers.append(self.flag_glyphs(x,cy,123,(-90,90),elapsed,theme,gap=15))
+            layers.append(self.flag_svg(code,x,cy,123,1))
         return self.svg_layer(size,layers,p,sample)
 
     def flag_registry(self):
         assets=tuple(f'brand/flags/{k.lower()}.svg' for k in FLAG_BLOBS)
-        return {'partner-network':Module(self.hero_partner_network,(820,820),validate_network,assets=assets),
-                'flag-connection':Module(self.hero_flag_connection,(820,328),validate_connection,assets=assets)}
+        return {'partner-network':Module(self.hero_partner_network,(820,820),validate_network,assets=assets,continuous=True),
+                'flag-connection':Module(self.hero_flag_connection,(820,328),validate_connection,assets=assets,continuous=True)}
