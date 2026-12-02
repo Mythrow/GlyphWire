@@ -70,22 +70,22 @@
         "timedStoryPath": "stories/gw-template-tariffs-audio-v1.json",
         "audioIntegrationRecord": "production/template-audio-v1.json",
         "mixStatus": "encoded_candidate_owner_listening_pending",
-        "avRevision": "AV-V1",
-        "avSourceCommit": "44b346deae2e86df6cfc74edbd496558f48cf87a",
+        "avRevision": "AV-V2",
+        "avSourceCommit": "029efc6b24485d9035044cbf4f5cb9d7499f20b8",
         "avStoryPath": "stories/gw-template-tariffs-audio-v1.json",
-        "avVideoSha256": "6f038f7c21e3d060e137c125a118d7b6dbe51a910115360168399ea04f58dc6e",
+        "avVideoSha256": "f64b17c06906bf9c9bbac6fd489eb97fc1cc9fa9cb566c0c9f6b2fc0e8352175",
         "avFrames": 1335,
         "avDurationSeconds": 22.25,
         "avCodecQA": "full_decode_all_frame_psnr_passed",
         "avAudioQA": "encoded_audio_identity_and_sampled_lag_passed",
-        "avVisualReview": "owner_positive_visual_review_header_typography_verified",
-        "avReviewRecord": "production/template-av-v1.json",
+        "avVisualReview": "av_v2_sampled_visual_passed_owner_av_review_pending",
+        "avReviewRecord": "production/template-av-v2.json",
         "avVisualReviewOn": "2026-12-02",
         "headerTypographyQA": "approved_role_and_pinned_font_verified",
         "templateDesignApproval": "owner_approved_with_lime_header",
         "templateDesignApprovedOn": "2026-12-02",
         "headerColour": "dark_primary_light_ink",
-        "headerColourRevisionQA": "pending"
+        "headerColourRevisionQA": "all_1335_source_headers_verified_sampled_decoded_visual_passed"
       }
     },
     {
@@ -183,7 +183,7 @@
         "templateDesignApproval": "owner_approved_with_lime_header",
         "templateDesignApprovedOn": "2026-12-02",
         "headerColour": "dark_primary_light_ink",
-        "headerColourRevisionQA": "pending"
+        "headerColourRevisionQA": "source_regression_passed_full_render_pending"
       }
     }
   ]
