@@ -1,0 +1,9 @@
+{
+  "id": "GW-Template-Belgium-Data-Centre-thumbnail-review",
+  "category": "TECHNOLOGY · WORLD",
+  "headline": [[ ["Google halts data", "normal"] ], [ ["centre construction", "primary"] ]],
+  "theme": "dark",
+  "background": "B",
+  "hero": {"module": "belgium-facility", "params": {"mode": "illustrative", "status": "halted"}},
+  "label": [["BELGIUM", "normal"]]
+}

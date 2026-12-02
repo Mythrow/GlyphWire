@@ -1,0 +1,19 @@
+{
+  "path": "assets/editorial/hubble-xdf-skimage-026.jpg",
+  "bytes": 527940,
+  "sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4",
+  "dimensions": [
+    1000,
+    872
+  ],
+  "source": "https://science.nasa.gov/asset/hubble/hubble-extreme-deep-field-xdf/",
+  "distribution": "scikit-image 0.26.0 data/hubble_deep_field.jpg; exact packaged JPEG, not the full-resolution master",
+  "distributionDocumentation": "https://scikit-image.org/docs/0.26.x/api/skimage.data.html#skimage.data.hubble_deep_field",
+  "rights": "Documented as public-domain NASA image by scikit-image. Preserve the full source attribution; apply ESA/Hubble CC BY 4.0 attribution conditions conservatively.",
+  "rightsURL": "https://esahubble.org/copyright/",
+  "credit": "NASA, ESA, G. Illingworth, D. Magee, and P. Oesch (University of California, Santa Cruz), R. Bouwens (Leiden University), and the HUDF09 Team",
+  "context": "Historic telescope-exposure composite, released 2012-09-25. For non-news design review only; crops do not establish portrait subject suitability.",
+  "libraryFileId": "libfile_4ee7ccc3e024819191badd38a17844d9",
+  "backingFileId": "file_00000000c38481fa93e771c76f8286f7",
+  "libraryPath": "/GlyphWire/Hubble-XDF-skimage-0.26.0.jpg"
+}

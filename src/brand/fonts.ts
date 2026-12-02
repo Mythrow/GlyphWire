@@ -1,21 +1,7 @@
-import { loadFont as loadSpaceGrotesk } from "@remotion/google-fonts/SpaceGrotesk";
-import { loadFont as loadInter } from "@remotion/google-fonts/Inter";
-import { loadFont as loadJetBrainsMono } from "@remotion/google-fonts/JetBrainsMono";
-
-// Loaded once at module import. Each call returns the font family name
-// and a promise that resolves when the font is ready to render.
-const display = loadSpaceGrotesk("normal", { weights: ["500", "700"] });
-const body = loadInter("normal", { weights: ["400", "500", "600"] });
-const label = loadJetBrainsMono("normal", { weights: ["500", "700"] });
-
-export const fontFamily = {
-  display: display.fontFamily,
-  body: body.fontFamily,
-  label: label.fontFamily,
-};
-
-export const fontsReady = Promise.all([
-  display.waitUntilDone(),
-  body.waitUntilDone(),
-  label.waitUntilDone(),
-]);
+import React,{useEffect,useState} from "react";
+import {delayRender,continueRender,cancelRender,staticFile} from "remotion";
+import manifest from "../../brand/fonts.json";
+export const fontFamily={display:"Space Grotesk",body:"Montserrat",quote:"Montserrat",label:"Oxanium"};
+let loading:Promise<void>|undefined;
+export function loadPinnedFonts(){if(!loading)loading=Promise.all(manifest.map(async f=>{const face=new FontFace(f.family,`url("${staticFile(f.file)}")`,{weight:String(f.weight),style:f.style});await face.load();document.fonts.add(face);if(face.status!=="loaded")throw Error("Font not loaded: "+f.file);})).then(()=>undefined);return loading;}
+export const FontGate:React.FC<{children:React.ReactNode}>=({children})=>{const [handle]=useState(()=>delayRender("Load pinned GlyphWire fonts"));const [ready,setReady]=useState(false);useEffect(()=>{loadPinnedFonts().then(()=>{setReady(true);}).catch(e=>cancelRender(e));},[handle]);useEffect(()=>{if(ready)continueRender(handle);},[ready,handle]);return ready?React.createElement(React.Fragment,null,children):null;};

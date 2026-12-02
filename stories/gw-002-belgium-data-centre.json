@@ -1,0 +1,197 @@
+{
+  "storyId": "gw-002-belgium-data-centre",
+  "category": "TECHNOLOGY · WORLD",
+  "theme": "light",
+  "durationSeconds": 25,
+  "headline": {
+    "lines": [
+      [
+        {
+          "text": "Google halts data"
+        }
+      ],
+      [
+        {
+          "text": "centre construction",
+          "accent": "primary"
+        }
+      ]
+    ]
+  },
+  "shrinkAt": 156,
+  "timingStatus": "provisional",
+  "heroes": [
+    {
+      "id": "location",
+      "kind": "custom",
+      "module": "belgium-map",
+      "provenance": "assets/belgium/provenance.json"
+    },
+    {
+      "id": "facility",
+      "kind": "custom",
+      "module": "belgium-facility",
+      "provenance": "Original illustrative editable vectors; not actual site footage"
+    },
+    {
+      "id": "calendar",
+      "kind": "calendar"
+    }
+  ],
+  "beats": [
+    {
+      "id": "location",
+      "start": 0,
+      "heroId": "location",
+      "topic": {
+        "lines": [
+          [
+            {
+              "text": "LOCATION",
+              "accent": "primary"
+            }
+          ]
+        ]
+      },
+      "subtext": {
+        "lines": [
+          [
+            {
+              "text": "BELGIUM"
+            }
+          ]
+        ]
+      },
+      "bottom": {
+        "lines": [
+          [
+            {
+              "text": "Near Charleroi,"
+            }
+          ],
+          [
+            {
+              "text": "southern Belgium.",
+              "accent": "secondary"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dispute",
+      "start": 450,
+      "heroId": "facility",
+      "topic": {
+        "lines": [
+          [
+            {
+              "text": "PLANNING DISPUTE",
+              "accent": "alert"
+            }
+          ]
+        ]
+      },
+      "subtext": {
+        "lines": [
+          [
+            {
+              "text": "Water cooling"
+            }
+          ]
+        ]
+      },
+      "bottom": {
+        "lines": [
+          [
+            {
+              "text": "Water cooling plan"
+            }
+          ],
+          [
+            {
+              "text": "refused.",
+              "accent": "alert"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "response",
+      "start": 900,
+      "heroId": "facility",
+      "topic": {
+        "lines": [
+          [
+            {
+              "text": "GOOGLE’S RESPONSE",
+              "accent": "secondary"
+            }
+          ]
+        ]
+      },
+      "quote": {
+        "lines": [
+          [
+            {
+              "text": "“We have "
+            },
+            {
+              "text": "halted works",
+              "accent": "alert"
+            },
+            {
+              "text": "”"
+            }
+          ]
+        ]
+      },
+      "attribution": {
+        "lines": [
+          [
+            {
+              "text": "Google spokesperson"
+            }
+          ]
+        ]
+      },
+      "quoteSource": "https://www.afp.com/de/node/3855177"
+    },
+    {
+      "id": "next",
+      "start": 1200,
+      "heroId": "calendar",
+      "topic": {
+        "lines": [
+          [
+            {
+              "text": "NEXT STEP",
+              "accent": "secondary"
+            }
+          ]
+        ]
+      },
+      "subtext": {
+        "lines": [
+          [
+            {
+              "text": "Court hearing"
+            }
+          ]
+        ]
+      },
+      "bottom": {
+        "lines": [
+          [
+            {
+              "text": "January 2027",
+              "accent": "primary"
+            }
+          ]
+        ]
+      }
+    }
+  ],
+  "audioPath": "private/gw-002-preview-bed.wav"
+}

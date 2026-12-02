@@ -5,7 +5,17 @@
   "scripts": {
     "start": "remotion studio",
     "render:preview": "remotion render BrandPreview out/brand-preview.mp4",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "render:tariff": "remotion render TariffShort out/tariff-preview.mp4",
+    "render:story": "remotion render Short out/story-preview.mp4",
+    "validate": "node --experimental-strip-types --test scripts/validate.test.mjs && node --experimental-strip-types scripts/validate.mjs && npm run visual:check && npm run test:native && npm run test:belgium",
+    "render:baseline": "remotion render TariffBaseline out/tariff-baseline.mp4",
+    "visual:check": "node --experimental-strip-types --test scripts/hero-art.test.mjs",
+    "test:native": "node --experimental-strip-types --test scripts/native.test.mjs",
+    "render:native": "node --experimental-strip-types scripts/render-native.mjs",
+    "prepare:belgium-audio": "node scripts/prepare-belgium-audio.mjs",
+    "render:belgium-thumbnail": "remotion still BelgiumThumbnail out/gw-002-belgium-thumbnail.png --frame=0 --image-format=png",
+    "test:belgium": "node --experimental-strip-types --test scripts/belgium.test.mjs"
   },
   "dependencies": {
     "@remotion/google-fonts": "4.0.200",

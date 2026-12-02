@@ -1,0 +1,134 @@
+{
+  "storyId": "design-proof",
+  "category": "DESIGN · DEMO",
+  "theme": "light",
+  "durationSeconds": 24,
+  "headline": {
+    "lines": [
+      [
+        {
+          "text": "GlyphWire"
+        }
+      ],
+      [
+        {
+          "text": "motion system",
+          "accent": "primary"
+        }
+      ]
+    ]
+  },
+  "shrinkAt": 150,
+  "timingStatus": "provisional",
+  "heroes": [
+    {
+      "id": "diagram",
+      "kind": "vector",
+      "provenance": "Original abstract demonstration; no news claim.",
+      "shapes": [
+        {
+          "kind": "rect",
+          "x": 120,
+          "y": 110,
+          "w": 600,
+          "h": 410,
+          "rx": 26,
+          "fill": "muted",
+          "stroke": "normal"
+        },
+        {
+          "kind": "path",
+          "d": "M180 410L300 250L420 355L650 160",
+          "stroke": "secondary",
+          "width": 12
+        },
+        {
+          "kind": "circle",
+          "x": 650,
+          "y": 160,
+          "r": 30,
+          "fill": "primary"
+        }
+      ]
+    },
+    {
+      "id": "calendar",
+      "kind": "calendar"
+    }
+  ],
+  "beats": [
+    {
+      "id": "opening",
+      "start": 0,
+      "heroId": "diagram",
+      "topic": {
+        "lines": [
+          [
+            {
+              "text": "VISUAL DEMO",
+              "accent": "secondary"
+            }
+          ]
+        ]
+      },
+      "bottom": {
+        "lines": [
+          [
+            {
+              "text": "Independent vector layers"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "continuity",
+      "start": 480,
+      "heroId": "diagram",
+      "topic": {
+        "lines": [
+          [
+            {
+              "text": "CONTINUITY",
+              "accent": "primary"
+            }
+          ]
+        ]
+      },
+      "bottom": {
+        "lines": [
+          [
+            {
+              "text": "One persistent graphic"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "id": "date",
+      "start": 960,
+      "heroId": "calendar",
+      "topic": {
+        "lines": [
+          [
+            {
+              "text": "CALENDAR",
+              "accent": "secondary"
+            }
+          ]
+        ]
+      },
+      "bottom": {
+        "lines": [
+          [
+            {
+              "text": "January 2027",
+              "accent": "primary"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

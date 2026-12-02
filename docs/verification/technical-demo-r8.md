@@ -1,0 +1,21 @@
+# Technical demo R8 — foreground edge correction
+
+Owner authorized correcting R7B graphic pixelation. Preserve approved editorial ribbons background, text, colors, scene timing, hero anchor and existing editable geometry. The only visual change is source-layer subpixel sampling of circle, line, polygon, arc and calendar shapes. Render hero coordinates directly onto 3120×2720 RGBA (4× in each dimension), using scaled coordinates/strokes and original alpha/animation states. Coverage-average with premultiplied-alpha BOX filter to 780×680 before native composition; no scaling of an exported image or video. No additional dependency; Pillow 12.3.0 and previous exact runtime pins. Keep original 1× sampling default for reproducibility of R7B; R8 runner opts in. Silent non-news proof, 900 frames, 15 s, native 1080×1920/60fps. Same CRF 14 and BT.709 output policy. No new permanent design rule.
+
+Reproduce from the committed source, with original authorized assets and verified dependencies:
+
+```sh
+python scripts/render_video_r8.py --source-commit "$(git rev-parse HEAD)" --out out/r8/GlyphWire-Python-Technical-Demo-R8.mp4
+```
+
+Optional --reference points to an existing R7B lossless sequence for QA only; it is read after each current frame has been generated and saved, never for rendering. Without it the runner freshly renders the original 1× composition for comparison. All-frame outside-hero exact pixel checks, progress, wipe, source-to-encode PSNR, metadata and full decode are implemented. Actual render and sampled native visual/edge inspection are pending. See requirements-python.txt and the R7 provenance record.
+
+## R8 actual render and QA (2026-12-01)
+
+Rendered from source commit 25dc6cb9db024e49496d3d0fa45bb473afe86594, verified locally against committed source blobs before rendering. Runtime CPython 3.13.5, Pillow 12.3.0, CairoSVG 2.8.2, NumPy 2.3.5, fontTools 4.63.0, FFmpeg 7.1.5; original five font identities checked. Source layer 3120×2720 supersampling with alpha-aware BOX downsampling, composed natively. All 900 source PNGs regenerated from editable code. Historical R7B PNGs were read only for regression QA, after current frame generation. No exported media inputs. All 3,600 outside-hero region comparisons passed across 900 frames; all 24 wipe frames pixel-identical including the hero region; 861 frames changed inside the hero region. Progress count monotonic, final 888 pixels. Measured original/new circuit node crop (local frame 426, x64:161, y85:181): 4 versus 30 unique RGBA values, 3 versus 22 alpha levels; calendar corner crop: 4 versus 23 RGBA values, 4 versus 17 alpha levels. This confirms fractional edge coverage. 30 source and 30 decoded composition samples inspected across all scenes and transition states, plus enlarged source and four decoded before/after geometry crops. The decoded circle and calendar edges are visibly smoother in those comparisons. Existing low light-theme lime contrast and 4:2:0 chroma limits remain; no full continuous human playback, exhaustive human frame-by-frame visual review or platform/device check. Per-frame regression and codec checks are not substitutes for those reviews.
+
+MP4: GlyphWire-Python-Technical-Demo-R8.mp4, 1,019,960 bytes, SHA-256 50f976253f37c9d968255fd5586b529ecdebc2286f6c74bb308cfaa6900fe9a3. Native 1080×1920, 60fps, 900 decoded frames, 15.000s, silent by design, H.264 High CRF14, yuv420p TV range BT.709 matrix/primaries/transfer. Full decode passed. All 900 source-to-encode PSNR comparisons passed, minimum 53.15 dB. No legacy repository-wide tests performed, no CI changes, no merge. Owner visual approval of R8 pending. Not a GW-002 render or final production qualification.
+
+## Owner approval — 2026-12-01
+
+Owner confirmed the graphic pixelation is fixed and approved R8 visuals. Adopt this source-layer antialiasing approach as the production quality baseline per DECISIONS.md and PRODUCTION.md. Actual animation timings are recorded in NEWS_VISUAL_SYSTEM.md, from the unchanged approved source. Earlier pending approval statements above are historical. No new video rendered, no source/timing/token changes made, no general renderer qualification or GW-002 release approval inferred. Existing platform/device QA limitations remain.

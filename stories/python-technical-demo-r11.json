@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "id": "python-technical-demo-r11",
+  "durationFrames": 900,
+  "category": "DESIGN · DEMO",
+  "headline": [
+    [
+      [
+        "GlyphWire",
+        "normal"
+      ]
+    ],
+    [
+      [
+        "motion system",
+        "primary"
+      ]
+    ]
+  ],
+  "shrinkAt": 156,
+  "beats": [
+    {
+      "start": 0,
+      "theme": "dark",
+      "background": "B",
+      "texts": [
+        {
+          "role": "topic",
+          "spans": [
+            [
+              "VECTOR",
+              "secondary"
+            ]
+          ],
+          "start": 222,
+          "end": 300,
+          "baseline": 525
+        },
+        {
+          "role": "bottomText",
+          "spans": [
+            [
+              "Independent vector layers",
+              "normal"
+            ]
+          ],
+          "start": 20,
+          "end": 300,
+          "baseline": 1460
+        }
+      ]
+    },
+    {
+      "start": 300,
+      "theme": "dark",
+      "background": "B",
+      "texts": [
+        {
+          "role": "topic",
+          "spans": [
+            [
+              "CONTINUITY",
+              "normal"
+            ]
+          ],
+          "start": 300,
+          "end": 654,
+          "baseline": 525
+        },
+        {
+          "role": "directQuote",
+          "spans": [
+            [
+              "“Every layer stays editable”",
+              "normal"
+            ]
+          ],
+          "start": 316,
+          "end": 654,
+          "baseline": 1460
+        },
+        {
+          "role": "quoteAttribution",
+          "spans": [
+            [
+              "Typography sample",
+              "normal"
+            ]
+          ],
+          "start": 324,
+          "end": 654,
+          "baseline": 1575
+        }
+      ]
+    },
+    {
+      "start": 678,
+      "theme": "light",
+      "background": "B",
+      "texts": [
+        {
+          "role": "topic",
+          "spans": [
+            [
+              "CALENDAR",
+              "normal"
+            ]
+          ],
+          "start": 678,
+          "end": 900,
+          "baseline": 525
+        },
+        {
+          "role": "bottomText",
+          "spans": [
+            [
+              "January 2027",
+              "normal"
+            ]
+          ],
+          "start": 698,
+          "end": 900,
+          "baseline": 1460
+        }
+      ]
+    }
+  ],
+  "heroes": [
+    {
+      "id": "network",
+      "module": "circuit",
+      "start": 0,
+      "enterEnd": 54,
+      "exitStart": 636,
+      "end": 654,
+      "exitOffset": 0,
+      "anchor": [
+        150,
+        650
+      ]
+    },
+    {
+      "id": "date",
+      "module": "calendar",
+      "start": 678,
+      "enterEnd": 720,
+      "exitStart": 882,
+      "end": 900,
+      "exitOffset": 1,
+      "anchor": [
+        150,
+        650
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "start": 654,
+      "end": 678,
+      "fromBeat": 1,
+      "toBeat": 2
+    }
+  ]
+}

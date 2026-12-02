@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 1,
+  "id": "GW-Template-Belgium-Data-Centre",
+  "durationFrames": 1500,
+  "category": "TECHNOLOGY",
+  "headline": [
+    [
+      [
+        "Google halts data",
+        "normal"
+      ]
+    ],
+    [
+      [
+        "centre construction",
+        "primary"
+      ]
+    ]
+  ],
+  "shrinkAt": 156,
+  "adaptiveText": true,
+  "beats": [
+    {
+      "start": 0,
+      "theme": "dark",
+      "background": "B",
+      "texts": [
+        {
+          "role": "bottomText",
+          "spans": [
+            [
+              "Near Charleroi, Belgium",
+              "normal"
+            ]
+          ],
+          "start": 270,
+          "end": 450,
+          "baseline": 1690
+        }
+      ]
+    },
+    {
+      "start": 450,
+      "theme": "dark",
+      "background": "B",
+      "texts": [
+        {
+          "role": "topic",
+          "spans": [
+            [
+              "PLANNING DISPUTE",
+              "alert"
+            ]
+          ],
+          "start": 450,
+          "end": 900,
+          "baseline": 580
+        },
+        {
+          "role": "bottomText",
+          "spans": [
+            [
+              "Water cooling plan refused",
+              "normal"
+            ]
+          ],
+          "start": 510,
+          "end": 900,
+          "baseline": 1580
+        }
+      ]
+    },
+    {
+      "start": 900,
+      "theme": "dark",
+      "background": "B",
+      "texts": [
+        {
+          "role": "topic",
+          "spans": [
+            [
+              "GOOGLE’S RESPONSE",
+              "secondary"
+            ]
+          ],
+          "start": 900,
+          "end": 1200,
+          "baseline": 580
+        },
+        {
+          "role": "directQuote",
+          "spans": [
+            [
+              "“We have ",
+              "normal"
+            ],
+            [
+              "halted works",
+              "alert"
+            ],
+            [
+              "”",
+              "normal"
+            ]
+          ],
+          "start": 930,
+          "end": 1200,
+          "baseline": 1580
+        },
+        {
+          "role": "quoteAttribution",
+          "spans": [
+            [
+              "Google spokesperson",
+              "normal"
+            ]
+          ],
+          "start": 990,
+          "end": 1200,
+          "baseline": 1680
+        }
+      ]
+    },
+    {
+      "start": 1200,
+      "theme": "dark",
+      "background": "B",
+      "texts": [
+        {
+          "role": "topic",
+          "spans": [
+            [
+              "LEGAL MILESTONE",
+              "secondary"
+            ]
+          ],
+          "start": 1200,
+          "end": 1500,
+          "baseline": 580
+        },
+        {
+          "role": "bottomText",
+          "spans": [
+            [
+              "January 2027",
+              "primary"
+            ]
+          ],
+          "start": 1260,
+          "end": 1500,
+          "baseline": 1550
+        }
+      ]
+    }
+  ],
+  "heroes": [
+    {
+      "id": "location",
+      "module": "belgium-map",
+      "start": 0,
+      "enterEnd": 42,
+      "exitStart": 432,
+      "end": 450,
+      "exitOffset": 0,
+      "anchor": [
+        0,
+        630
+      ],
+      "params": {
+        "region": "BEL",
+        "location": "Charleroi",
+        "cameraFrames": 300
+      }
+    },
+    {
+      "id": "facility",
+      "module": "belgium-facility",
+      "start": 450,
+      "enterEnd": 492,
+      "exitStart": 1182,
+      "end": 1200,
+      "exitOffset": 0,
+      "anchor": [
+        96,
+        650
+      ],
+      "params": {
+        "mode": "illustrative",
+        "status": "halted"
+      }
+    },
+    {
+      "id": "calendar",
+      "module": "dated-calendar",
+      "start": 1200,
+      "enterEnd": 1242,
+      "exitStart": 1482,
+      "end": 1500,
+      "exitOffset": 1,
+      "anchor": [
+        150,
+        700
+      ],
+      "params": {
+        "date": "2027-01",
+        "precision": "month",
+        "source": "https://www.letemps.ch/en/cyber/belgium-forces-google-to-halt-construction-of-a-data-centre",
+        "mode": "reported-data"
+      }
+    }
+  ],
+  "transitions": []
+}

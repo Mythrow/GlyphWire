@@ -1,0 +1,15 @@
+# R9 text motion review candidate — 2026-12-01
+
+Owner requested to see a 500 ms character entrance and 30 ms character stagger in the approved R8 demo. Change only the two entrance values for every text role using the shared reveal mechanism. At 60 fps use 30 frames and 1.8 frames respectively; evaluate at native integer output frame indices without rounding the stagger itself. Existing rise distance, easing, exit timings, layout, colours, background, 4× hero sampling, graphic motion, scene boundaries and 15-second silent duration are unchanged. R8 remains approved baseline; R9 is a review candidate, not a permanent timing decision.
+
+Reproduce from this committed revision with original assets and dependencies (requirements-python.txt and R8 verification record):
+```sh
+python scripts/render_video_r9.py --source-commit "$(git rev-parse HEAD)" --out out/r9/GlyphWire-Python-Technical-Demo-R9.mp4
+```
+Optional --reference may reference the R8 lossless sequence solely for regression QA, after generating new source frames. Otherwise fresh R8 frames are rendered for comparison. Protected-region checks on every frame, settled-frame and wipe comparisons, full decode and PSNR checks; visual QA pending. No previous exported media used as a render input.
+
+## Actual R9 render and QA
+
+Rendered from source commit a9494dd66f31202acae9646e5f0fa59c1bc9bff7; local R9 script Git blob f48431f663daf6410de429aebb91775262500f0a and all original renderer, story, brand and logo blobs checked against GitHub. Runtime Python 3.13.5, Pillow 12.3.0, CairoSVG 2.8.2, NumPy 2.3.5, fontTools 4.63.0 and FFmpeg 7.1.5; original font identity assertions passed on import. A runtime timeout interrupted the first source render; 610 valid new R9 lossless frames were retained and 290 missing/invalid frames regenerated from the same source, followed by checks of the complete 900-frame sequence and a single final encode. Prior R8 PNGs were used only after rendering for regression QA. Actual 30.0-frame entrance and 1.8-frame stagger, no other design or source timing changes. All 4,500 protected-region comparisons passed, all 24 wipe frames and seven selected settled frames matched exactly, and 322 frames differ in text regions. Full FFmpeg decode and ffprobe checks passed. All 900 source-to-encode PSNR comparisons passed, minimum 53.0 dB. Inspected 32 decoded scene/animation samples and three native source text crops; reveal progression and existing graphic treatment preserved in inspected samples. The video retains existing low lime-on-Ivory contrast; no full continuous human playback, exhaustive human frame-by-frame review, mobile or YouTube compression tests. No legacy repository-wide tests performed.
+
+Output: GlyphWire-Python-Technical-Demo-R9.mp4; SHA-256 35e0a00c00badb85b576ec27c7b93e151c8260aade29e24cc5ec283698542cae. 900 frames, native 1080×1920/60 fps, 15 seconds, silent, H.264 High CRF14, BT.709. R9 timing remains a review candidate; no global motion token changes, CI changes, merge, story release or production engine certification.

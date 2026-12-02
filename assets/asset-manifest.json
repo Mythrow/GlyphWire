@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "version": "2026-12-01-r1",
+  "sourceRepository": "Mythrow/GlyphWire",
+  "sourceCommit": "bccf961403569604ec3b29e3013c97b3bec20310",
+  "hashPolicy": "Verify size and Git blob SHA-1 for every asset; verify SHA-256 wherever recorded from prior byte-level QA. Archive manifest must match current authoritative manifest.",
+  "assets": [
+    {
+      "path": "assets/belgium/geography.json",
+      "bytes": 470927,
+      "gitBlob": "24c845ca485e7b9d48a07bf411384fd080f18ee1",
+      "group": "geography",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/assets/belgium/geography.json",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/assets/belgium/geography.json"
+      ]
+    },
+    {
+      "path": "assets/belgium/provenance.json",
+      "bytes": 2931,
+      "gitBlob": "6fcc5352a68d90a5cc735558656c72d60a4d3f49",
+      "group": "geography",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/assets/belgium/provenance.json",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/assets/belgium/provenance.json"
+      ]
+    },
+    {
+      "path": "brand/audio/news-bed-128bpm.mp3",
+      "bytes": 1328687,
+      "gitBlob": "c3d52b39a052c1ca56c00261e1f4cf9fc0968e22",
+      "sha256": "05c565218da099469b173b772a5f2823f39fafd2f3517faaa6b80284d06fe28c",
+      "group": "audio",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/audio/news-bed-128bpm.mp3"
+      ]
+    },
+    {
+      "path": "brand/flags/LICENSE.md",
+      "bytes": 1069,
+      "gitBlob": "a8592107c4c89b46356dfdc0e55aaa0f718d4622",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/LICENSE.md",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/LICENSE.md"
+      ]
+    },
+    {
+      "path": "brand/flags/README.md",
+      "bytes": 510,
+      "gitBlob": "0293a5b007bf749d09e070f1a06942633818351d",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/README.md",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/README.md"
+      ]
+    },
+    {
+      "path": "brand/flags/cn.svg",
+      "bytes": 716,
+      "gitBlob": "9f895a4429c645d973da6e1b805d2587897b3fba",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/cn.svg",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/cn.svg"
+      ]
+    },
+    {
+      "path": "brand/flags/eu.svg",
+      "bytes": 2192,
+      "gitBlob": "cffe084cb06a3efd0455384108573f274d7a63c6",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/eu.svg",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/eu.svg"
+      ]
+    },
+    {
+      "path": "brand/flags/jp.svg",
+      "bytes": 238,
+      "gitBlob": "f3e72c223a766eb2f8fb278afb6a104b18eca989",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/jp.svg",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/jp.svg"
+      ]
+    },
+    {
+      "path": "brand/flags/us.svg",
+      "bytes": 1487,
+      "gitBlob": "dc307842dc00767d8c6cae9594b20bd3a2940bba",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/us.svg",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/flags/us.svg"
+      ]
+    },
+    {
+      "path": "brand/fonts.json",
+      "bytes": 1781,
+      "gitBlob": "f0a3bd462e22b66f71e22c344013f8eff0ff974f",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/fonts.json",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/fonts.json"
+      ]
+    },
+    {
+      "path": "brand/logo/glyphwire-avatar.svg",
+      "bytes": 533,
+      "gitBlob": "f7f9bbf9b73266a61ea1ce9c8d48e6dc924ea93b",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/logo/glyphwire-avatar.svg",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/logo/glyphwire-avatar.svg"
+      ]
+    },
+    {
+      "path": "brand/logo/glyphwire-mark-transparent.svg",
+      "bytes": 486,
+      "gitBlob": "c14e8c210f832051a852ec24f565d67735c662b1",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/logo/glyphwire-mark-transparent.svg",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/logo/glyphwire-mark-transparent.svg"
+      ]
+    },
+    {
+      "path": "brand/logo/glyphwire-mark.svg",
+      "bytes": 541,
+      "gitBlob": "1d6808b027ce6d39c9d78ff9b364b0fb6ad66def",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/logo/glyphwire-mark.svg",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/logo/glyphwire-mark.svg"
+      ]
+    },
+    {
+      "path": "brand/tokens.json",
+      "bytes": 2525,
+      "gitBlob": "21b1d8f30cce2670f0e84fcd28ddeadcff96ade4",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/15637b93b0366c9d6b8f175c2ab51eda20f3d0ce/brand/tokens.json",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@15637b93b0366c9d6b8f175c2ab51eda20f3d0ce/brand/tokens.json"
+      ]
+    },
+    {
+      "path": "config/audio.json",
+      "bytes": 797,
+      "gitBlob": "a664481ffb1f308ee6aa8dca8bfca2cbe4e04423",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/config/audio.json",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/config/audio.json"
+      ]
+    },
+    {
+      "path": "config/motion-r11.json",
+      "bytes": 326,
+      "gitBlob": "3b202e97effad0189141b3d5985bc371bfb3aa66",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/config/motion-r11.json",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/config/motion-r11.json"
+      ]
+    },
+    {
+      "path": "public/fonts/Montserrat-Medium.ttf",
+      "bytes": 447320,
+      "gitBlob": "62ebd66a36cd3534bd67228cd82e6917e0b05533",
+      "sha256": "dae47428bb041f9716604e0e07b5b0c8585b3bdd8183362f75c69fe7bb3cfaf4",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Montserrat-Medium.ttf",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Montserrat-Medium.ttf",
+        "https://raw.githubusercontent.com/JulietaUla/Montserrat/555facfb2a18c72c3c0380f0d9c0f060453a9058/fonts/ttf/Montserrat-Medium.ttf",
+        "https://cdn.jsdelivr.net/gh/JulietaUla/Montserrat@555facfb2a18c72c3c0380f0d9c0f060453a9058/fonts/ttf/Montserrat-Medium.ttf"
+      ]
+    },
+    {
+      "path": "public/fonts/Montserrat-MediumItalic.ttf",
+      "bytes": 452480,
+      "gitBlob": "80762541e97618dc7d4c52edb63903f3f6e709d5",
+      "sha256": "b544641c1fde7c5228a26ddade08870a9c1dc7426446828fc8aa8acab2521a45",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Montserrat-MediumItalic.ttf",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Montserrat-MediumItalic.ttf",
+        "https://raw.githubusercontent.com/JulietaUla/Montserrat/555facfb2a18c72c3c0380f0d9c0f060453a9058/fonts/ttf/Montserrat-MediumItalic.ttf",
+        "https://cdn.jsdelivr.net/gh/JulietaUla/Montserrat@555facfb2a18c72c3c0380f0d9c0f060453a9058/fonts/ttf/Montserrat-MediumItalic.ttf"
+      ]
+    },
+    {
+      "path": "public/fonts/Montserrat-OFL.txt",
+      "bytes": 4400,
+      "gitBlob": "fe576a2ee1f96353b05d030c0b7620d525cc53a8",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Montserrat-OFL.txt",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Montserrat-OFL.txt"
+      ]
+    },
+    {
+      "path": "public/fonts/Oxanium-Medium.ttf",
+      "bytes": 28896,
+      "gitBlob": "5a0950b352910a1ea1a977d55a28e9c94a5b6508",
+      "sha256": "d0676de4894cd22591b4bb538dae5b8e06c44e0fb943300a7cff3945fe643689",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Oxanium-Medium.ttf",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Oxanium-Medium.ttf",
+        "https://raw.githubusercontent.com/sevmeyer/oxanium/a8f39e0c71186190027a093e9001459410192d1e/fonts/ttf/Oxanium-Medium.ttf",
+        "https://cdn.jsdelivr.net/gh/sevmeyer/oxanium@a8f39e0c71186190027a093e9001459410192d1e/fonts/ttf/Oxanium-Medium.ttf"
+      ]
+    },
+    {
+      "path": "public/fonts/Oxanium-OFL.txt",
+      "bytes": 4384,
+      "gitBlob": "38913c09407f12006ade3c8391bc3ad48fadc4ee",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Oxanium-OFL.txt",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Oxanium-OFL.txt"
+      ]
+    },
+    {
+      "path": "public/fonts/Oxanium-SemiBold.ttf",
+      "bytes": 28892,
+      "gitBlob": "8fcccb606a788ed6d33aab4ed452ef9ed86f5823",
+      "sha256": "e2d77ec4ee67b0152166adf5d6393360550a012c2066e0d4589053e14a733cdc",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Oxanium-SemiBold.ttf",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/Oxanium-SemiBold.ttf",
+        "https://raw.githubusercontent.com/sevmeyer/oxanium/a8f39e0c71186190027a093e9001459410192d1e/fonts/ttf/Oxanium-SemiBold.ttf",
+        "https://cdn.jsdelivr.net/gh/sevmeyer/oxanium@a8f39e0c71186190027a093e9001459410192d1e/fonts/ttf/Oxanium-SemiBold.ttf"
+      ]
+    },
+    {
+      "path": "public/fonts/SpaceGrotesk-OFL.txt",
+      "bytes": 4495,
+      "gitBlob": "cb512b9af44ff61e75e1aad387b7424cdfab36a3",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/SpaceGrotesk-OFL.txt",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/SpaceGrotesk-OFL.txt"
+      ]
+    },
+    {
+      "path": "public/fonts/SpaceGrotesk-SemiBold.ttf",
+      "bytes": 86572,
+      "gitBlob": "e05b9673a5d90170512a8f338ae33bf36e335082",
+      "sha256": "279a5d22b8ab377f41706af566610667db3941b069b50187b98af09ca3b08f91",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/SpaceGrotesk-SemiBold.ttf",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/public/fonts/SpaceGrotesk-SemiBold.ttf",
+        "https://raw.githubusercontent.com/expo/google-fonts/374f6e3a72754e9caa3cab1f3b401de8007d2e15/font-packages/space-grotesk/600SemiBold/SpaceGrotesk_600SemiBold.ttf",
+        "https://cdn.jsdelivr.net/gh/expo/google-fonts@374f6e3a72754e9caa3cab1f3b401de8007d2e15/font-packages/space-grotesk/600SemiBold/SpaceGrotesk_600SemiBold.ttf"
+      ]
+    },
+    {
+      "path": "requirements-python.txt",
+      "bytes": 428,
+      "gitBlob": "c6d9d3ada0889e7685b4b2874a348af84855f050",
+      "group": "core",
+      "urls": [
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/requirements-python.txt",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/requirements-python.txt"
+      ]
+    }
+  ]
+}

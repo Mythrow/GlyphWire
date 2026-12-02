@@ -1,0 +1,46 @@
+{
+  "story_key": "GW-Template-Tariffs",
+  "title": "How tariffs work",
+  "revision": "V1",
+  "classification": "private educational template narration candidate; not publication eligible",
+  "visual_revision": "R3",
+  "visual_source_commit": "0daa5bd1ea394027ab2111f2787be92543d3ab84",
+  "story_path": "stories/gw-template-tariffs.json",
+  "fps": 60,
+  "provisional_duration_frames": 1440,
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "beat": "Trade network",
+      "provisional_start_frame": 0,
+      "provisional_end_frame": 540,
+      "text": "Tariffs are duties charged on imported goods. They can change the cost of buying products from overseas markets."
+    },
+    {
+      "scene_id": "scene-02",
+      "beat": "Trade monitoring",
+      "provisional_start_frame": 540,
+      "provisional_end_frame": 810,
+      "text": "Governments monitor trade flows and may adjust their tariff policies."
+    },
+    {
+      "scene_id": "scene-03",
+      "beat": "Hypothetical rate",
+      "provisional_start_frame": 810,
+      "provisional_end_frame": 990,
+      "text": "At thirty-five percent, that's thirty-five dollars per hundred dollars of import value."
+    },
+    {
+      "scene_id": "scene-04",
+      "beat": "Trade relationships",
+      "provisional_start_frame": 990,
+      "provisional_end_frame": 1440,
+      "text": "Importers pay the duty, and higher costs can influence prices and trade relationships between markets."
+    }
+  ],
+  "pronunciation_risks": [
+    "Thirty-five percent: speak each word naturally and clearly.",
+    "Tariffs and duties: retain exact wording."
+  ],
+  "editorial_note": "The rate is an explicitly hypothetical arithmetic illustration, not an actual tariff announcement. Context: 35 percent ad valorem duty on the import value. The visual flags are neutral examples, not claims of a current tariff or conflict. R3 full visual approval remains pending."
+}

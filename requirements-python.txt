@@ -1,0 +1,14 @@
+# Observed successful Python dependency preflight, 2026-11-30.
+# CPython 3.13.5, Linux x86_64. Not a wheel-hash lock or certified renderer.
+# Native Cairo, Pillow FreeType and FFmpeg/ffprobe versions: docs/verification/2026-11-30-python-preflight.md
+Pillow==12.3.0
+CairoSVG==2.8.2
+numpy==2.3.5
+cairocffi==1.7.1
+cffi==2.0.0
+cssselect2==0.9.0
+tinycss2==1.5.1
+defusedxml==0.7.1
+pycparser==3.0
+webencodings==0.5.1
+fonttools==4.63.0

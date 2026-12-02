@@ -1,0 +1,37 @@
+{
+  "id": "GW-Template-Tariffs-thumbnail-review",
+  "category": "TRADE",
+  "headline": [
+    [
+      [
+        "How tariffs",
+        "normal"
+      ]
+    ],
+    [
+      [
+        "work",
+        "primary"
+      ]
+    ]
+  ],
+  "theme": "dark",
+  "background": "B",
+  "hero": {
+    "module": "partner-network",
+    "params": {
+      "center": "US",
+      "partners": [
+        "CN",
+        "EU",
+        "JP"
+      ]
+    }
+  },
+  "label": [
+    [
+      "INTERNATIONAL TRADE",
+      "normal"
+    ]
+  ]
+}

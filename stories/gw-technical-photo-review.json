@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "GW-Technical-Photo-Review",
+  "durationFrames": 360,
+  "category": "DESIGN",
+  "headline": [
+    [
+      [
+        "Archive photography",
+        "normal"
+      ]
+    ]
+  ],
+  "shrinkAt": 60,
+  "adaptiveText": true,
+  "beats": [
+    {
+      "start": 0,
+      "theme": "dark",
+      "background": "B",
+      "texts": []
+    },
+    {
+      "start": 180,
+      "theme": "dark",
+      "background": "B",
+      "texts": []
+    }
+  ],
+  "heroes": [
+    {
+      "id": "editorial-photo",
+      "module": "editorial-photo",
+      "start": 0,
+      "enterEnd": 42,
+      "exitStart": 162,
+      "end": 180,
+      "exitOffset": 0,
+      "anchor": [
+        96,
+        600
+      ],
+      "params": {
+        "mode": "editorial",
+        "asset": "assets/editorial/hubble-xdf-skimage-026.jpg",
+        "sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4",
+        "source": "https://science.nasa.gov/asset/hubble/hubble-extreme-deep-field-xdf/",
+        "rights": "Documented as public-domain NASA image by scikit-image. Preserve the full source attribution; apply ESA/Hubble CC BY 4.0 attribution conditions conservatively.",
+        "credit": "NASA / ESA / HUDF09",
+        "creditInFrame": true,
+        "subject": "Hubble eXtreme Deep Field",
+        "context": "ARCHIVE PHOTO",
+        "focus": [
+          "0.5",
+          "0.5"
+        ]
+      }
+    },
+    {
+      "id": "portrait-photo",
+      "module": "portrait-photo",
+      "start": 180,
+      "enterEnd": 222,
+      "exitStart": 342,
+      "end": 360,
+      "exitOffset": 1,
+      "anchor": [
+        96,
+        600
+      ],
+      "params": {
+        "mode": "editorial",
+        "asset": "assets/editorial/hubble-xdf-skimage-026.jpg",
+        "sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4",
+        "source": "https://science.nasa.gov/asset/hubble/hubble-extreme-deep-field-xdf/",
+        "rights": "Documented as public-domain NASA image by scikit-image. Preserve the full source attribution; apply ESA/Hubble CC BY 4.0 attribution conditions conservatively.",
+        "credit": "NASA / ESA / HUDF09",
+        "creditInFrame": true,
+        "subject": "Hubble eXtreme Deep Field",
+        "context": "ARCHIVE PHOTO",
+        "focus": [
+          "0.5",
+          "0.5"
+        ]
+      }
+    }
+  ],
+  "transitions": []
+}

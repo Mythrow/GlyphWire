@@ -1,0 +1,57 @@
+[
+  {
+    "file": "fonts/Oxanium-Medium.ttf",
+    "repo": "sevmeyer/oxanium",
+    "revision": "a8f39e0c71186190027a093e9001459410192d1e",
+    "path": "fonts/ttf/Oxanium-Medium.ttf",
+    "family": "Oxanium",
+    "weight": 500,
+    "style": "normal",
+    "gitBlob": "5a0950b352910a1ea1a977d55a28e9c94a5b6508",
+    "license": "OFL-1.1"
+  },
+  {
+    "file": "fonts/Oxanium-SemiBold.ttf",
+    "repo": "sevmeyer/oxanium",
+    "revision": "a8f39e0c71186190027a093e9001459410192d1e",
+    "path": "fonts/ttf/Oxanium-SemiBold.ttf",
+    "family": "Oxanium",
+    "weight": 600,
+    "style": "normal",
+    "gitBlob": "8fcccb606a788ed6d33aab4ed452ef9ed86f5823",
+    "license": "OFL-1.1"
+  },
+  {
+    "file": "fonts/SpaceGrotesk-SemiBold.ttf",
+    "repo": "expo/google-fonts",
+    "revision": "374f6e3a72754e9caa3cab1f3b401de8007d2e15",
+    "path": "font-packages/space-grotesk/600SemiBold/SpaceGrotesk_600SemiBold.ttf",
+    "family": "Space Grotesk",
+    "weight": 600,
+    "style": "normal",
+    "gitBlob": "e05b9673a5d90170512a8f338ae33bf36e335082",
+    "license": "OFL-1.1"
+  },
+  {
+    "file": "fonts/Montserrat-Medium.ttf",
+    "repo": "JulietaUla/Montserrat",
+    "revision": "555facfb2a18c72c3c0380f0d9c0f060453a9058",
+    "path": "fonts/ttf/Montserrat-Medium.ttf",
+    "family": "Montserrat",
+    "weight": 500,
+    "style": "normal",
+    "gitBlob": "62ebd66a36cd3534bd67228cd82e6917e0b05533",
+    "license": "OFL-1.1"
+  },
+  {
+    "file": "fonts/Montserrat-MediumItalic.ttf",
+    "repo": "JulietaUla/Montserrat",
+    "revision": "555facfb2a18c72c3c0380f0d9c0f060453a9058",
+    "path": "fonts/ttf/Montserrat-MediumItalic.ttf",
+    "family": "Montserrat",
+    "weight": 500,
+    "style": "italic",
+    "gitBlob": "80762541e97618dc7d4c52edb63903f3f6e709d5",
+    "license": "OFL-1.1"
+  }
+]

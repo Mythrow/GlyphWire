@@ -1,0 +1,64 @@
+{
+  "storyId": "gw-002-belgium-data-centre",
+  "status": "draft; visual cues provisional, narration not generated; not publication approved",
+  "eventDate": "2026-11-28",
+  "sources": [
+    {
+      "url": "https://www.afp.com/de/node/3855177",
+      "date": "2026-11-28",
+      "supports": [
+        "Google confirmed halt",
+        "near Charleroi",
+        "water-cooling permit dispute",
+        "verbatim quote excerpt"
+      ]
+    },
+    {
+      "url": "https://www.theguardian.com/world/2026/nov/27/belgian-authorities-order-google-to-halt-datacentre-construction-over-lack-of-permits",
+      "date": "2026-11-28",
+      "supports": [
+        "regional site",
+        "appeal and January legal milestone"
+      ]
+    },
+    {
+      "url": "https://www.letemps.ch/en/cyber/belgium-forces-google-to-halt-construction-of-a-data-centre",
+      "date": "2026-11-27",
+      "supports": [
+        "water-cooling amendment refused",
+        "hearing scheduled early January 2027"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "text": "Google halted construction near Charleroi",
+      "source": "https://www.afp.com/de/node/3855177"
+    },
+    {
+      "text": "Water cooling plan refused",
+      "source": "https://www.letemps.ch/en/cyber/belgium-forces-google-to-halt-construction-of-a-data-centre"
+    },
+    {
+      "text": "We have halted works",
+      "source": "https://www.afp.com/de/node/3855177",
+      "type": "exact short excerpt"
+    },
+    {
+      "text": "Court hearing in January 2027",
+      "source": "https://www.letemps.ch/en/cyber/belgium-forces-google-to-halt-construction-of-a-data-centre",
+      "note": "Guardian reports anticipated ruling on 7 January; preserve month-only hearing treatment; confirm procedural wording before final publication."
+    }
+  ],
+  "previewAudio": {
+    "kind": "music-only provisional review; no narration generated",
+    "source": "brand/audio/news-bed-128bpm.mp3",
+    "sourceGitBlob": "c3d52b39a052c1ca56c00261e1f4cf9fc0968e22",
+    "sourceSha256": "05c565218da099469b173b772a5f2823f39fafd2f3517faaa6b80284d06fe28c",
+    "sourceDurationSeconds": 33.044898,
+    "method": "First 25s, original bed at config music gain -11 dB, no loop needed. No prior export. Publication rights unresolved.",
+    "output": "private/gw-002-preview-bed.wav"
+  },
+  "reference": "Prior Belgium creative reviews (visual comparison only; never source assets).",
+  "revision": "native-source-r1"
+}
