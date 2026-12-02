@@ -103,25 +103,31 @@
         "timing": "provisional",
         "narration": "not_aligned",
         "publicationEligible": false,
-        "visualReview": "r3_motion_correction_pending_owner",
+        "visualReview": "r4_metadata_only_pending_owner",
         "nativeVideoQA": "full_codec_all_frame_regression_sampled_visual_passed",
         "sourceGeometryFrames": 1500,
         "motionExcerptFrames": 120,
         "fullLengthRendered": true,
         "fullLengthFrames": 1500,
         "fullLengthDurationSeconds": 25,
-        "sourceCommit": "d18c24e43c281c99c57b048384e82c972cb5e02c",
-        "videoSha256": "bc3901bfa0034294f94cc9300a65e5cc5300f2adc872e629ea62df488bea3ea6",
-        "minimumPSNRdB": 51.81,
+        "sourceCommit": "2b7bd6e509d1cd4b513dae6e7d1d37bd44877e61",
+        "videoSha256": "488b81a03bb9b31e0a83cd6389c28aff14b2f8c52dfbd2b9311a9f496b666e10",
+        "minimumPSNRdB": 51.94,
         "actualProgressPixelChecks": 1500,
-        "decodedVisualSamples": 30,
+        "decodedVisualSamples": 25,
         "audioQualified": false,
         "previousR2": {
           "sourceCommit": "0b22bd4f995b5d54c1cf83eb01cabe7243adae35",
           "videoSha256": "6d9840775634502b40469ce516e6b77e99f2dc8bcbcfb4e2c803521f2a4cbffd",
           "visualReview": "regression_reported"
         },
-        "protectedRegionFrameChecks": 1500
+        "protectedRegionFrameChecks": 1500,
+        "previousR3": {
+          "sourceCommit": "d18c24e43c281c99c57b048384e82c972cb5e02c",
+          "videoSha256": "bc3901bfa0034294f94cc9300a65e5cc5300f2adc872e629ea62df488bea3ea6",
+          "visualReview": "r3_motion_correction_pending_owner"
+        },
+        "viewerFacingTextReview": "belgium_r4_sampled_passed"
       }
     }
   ]
