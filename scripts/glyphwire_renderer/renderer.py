@@ -21,6 +21,7 @@ class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
             raise ValueError("choose one historical layout")
         historical = reference_r11_layout or reference_248_layout
         self.headline_y = R11_HEADLINE_TOP if reference_r11_layout else HEADLINE_TOP if historical else HEADLINE_ORIGIN
+        self.historical_header=historical
         self.ROOT=Path(root or Path(__file__).resolve().parents[2])
         tokens=json.loads((self.ROOT/'brand/tokens.json').read_text())
         self.C=tokens['palette']
@@ -60,7 +61,8 @@ class Renderer(Typography, SignalLogo, Backgrounds, Graphics):
         _,gs=self.layout('header',((self.S['category'],'normal'),))
         top=min(v[2] for v in gs)
         bottom=max(v[2]+v[3].height for v in gs)
-        self.text(im,'header',[(self.S['category'],'normal')],frame,0,156-(top+bottom)/2,theme,left=True)
+        accent='normal' if self.historical_header else self.R['header']['themeAccent'][theme]
+        self.text(im,'header',[(self.S['category'],accent)],frame,0,156-(top+bottom)/2,theme,left=True)
         lay=Image.new('RGBA',(self.W,260),(0,0,0,0))
         idx=0
         for li,line in enumerate(self.S['headline']):

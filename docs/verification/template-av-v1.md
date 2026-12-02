@@ -17,3 +17,7 @@ Private binaries remain outside Git. Exact output and evidence hashes, sample in
 ## Owner visual feedback and header check (2026-12-02 IST)
 
 Owner reported both AV-V1 videos look good and asked about header-category typography (2026-12-02 IST). Header QA: canonical header role Oxanium 500/32px normal; renderer uses header role with no size override, x96 and optical centre y156, normal theme ink and canonical glyph entrance. Current local tokens, font manifest, renderer, typography and Oxanium-Medium.ttf matched committed Git blobs; font OS/2 weight 500. Both exact AV-V1 MP4 SHA-256 hashes matched manifest; inspected decoded header crops at 3s (TRADE and TECHNOLOGY), consistent with approved style. Distinguish central topic role Oxanium 600/36px. No design correction required. Record positive visual review only; separate subjective mix approval and music rights not inferred.
+
+## Final design approval with header colour correction (2026-12-02 IST)
+
+Owner approved both template designs with Signal Lime dark-theme category and Ink light-theme category. AV-V1 files remain the original neutral-header review exports; canonical shared renderer now implements the approved correction. No new full video encode or audio-mix approval inferred. Publication rights remain unresolved.

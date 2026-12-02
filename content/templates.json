@@ -81,7 +81,11 @@
         "avVisualReview": "owner_positive_visual_review_header_typography_verified",
         "avReviewRecord": "production/template-av-v1.json",
         "avVisualReviewOn": "2026-12-02",
-        "headerTypographyQA": "approved_role_and_pinned_font_verified"
+        "headerTypographyQA": "approved_role_and_pinned_font_verified",
+        "templateDesignApproval": "owner_approved_with_lime_header",
+        "templateDesignApprovedOn": "2026-12-02",
+        "headerColour": "dark_primary_light_ink",
+        "headerColourRevisionQA": "pending"
       }
     },
     {
@@ -175,7 +179,11 @@
         "avVisualReview": "owner_positive_visual_review_header_typography_verified",
         "avReviewRecord": "production/template-av-v1.json",
         "avVisualReviewOn": "2026-12-02",
-        "headerTypographyQA": "approved_role_and_pinned_font_verified"
+        "headerTypographyQA": "approved_role_and_pinned_font_verified",
+        "templateDesignApproval": "owner_approved_with_lime_header",
+        "templateDesignApprovedOn": "2026-12-02",
+        "headerColour": "dark_primary_light_ink",
+        "headerColourRevisionQA": "pending"
       }
     }
   ]
