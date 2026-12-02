@@ -34,17 +34,25 @@
       "currentStoryPath": "stories/gw-template-tariffs.json",
       "currentThumbnailPath": "stories/gw-template-tariffs-thumbnail-review.json",
       "currentQualification": {
-        "stage": "source_preflight_passed",
+        "stage": "full_silent_visual_preview_rendered",
         "timing": "provisional",
         "narration": "not_aligned",
         "publicationEligible": false,
         "visualReview": "flag_glyph_r2_approved_full_video_pending",
-        "nativeVideoQA": "prior_r1_excerpt_passed_r2_not_encoded",
+        "nativeVideoQA": "full_codec_and_sampled_visual_passed",
         "sourceGeometryFrames": 1440,
         "motionExcerptFrames": 72,
-        "fullLengthRendered": false,
+        "fullLengthRendered": true,
         "flagGlyphSourceCommit": "dd557c1ea7f747aba1545b3fd568988e67b618d2",
-        "flagGlyphOwnerApproved": true
+        "flagGlyphOwnerApproved": true,
+        "fullLengthFrames": 1440,
+        "fullLengthDurationSeconds": 24,
+        "sourceCommit": "0b22bd4f995b5d54c1cf83eb01cabe7243adae35",
+        "videoSha256": "e8bc9daaf20f1967eca0b7606aff9d5f0a842b74b1be82b5e45b53b115f6eb06",
+        "minimumPSNRdB": 52.4,
+        "actualProgressPixelChecks": 1440,
+        "decodedVisualSamples": 28,
+        "audioQualified": false
       }
     },
     {
