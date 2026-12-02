@@ -38,12 +38,13 @@
         "timing": "provisional",
         "narration": "not_aligned",
         "publicationEligible": false,
-        "visualReview": "flag_glyph_r2_pending_owner",
+        "visualReview": "flag_glyph_r2_approved_full_video_pending",
         "nativeVideoQA": "prior_r1_excerpt_passed_r2_not_encoded",
         "sourceGeometryFrames": 1440,
         "motionExcerptFrames": 72,
         "fullLengthRendered": false,
-        "flagGlyphSourceCommit": "dd557c1ea7f747aba1545b3fd568988e67b618d2"
+        "flagGlyphSourceCommit": "dd557c1ea7f747aba1545b3fd568988e67b618d2",
+        "flagGlyphOwnerApproved": true
       }
     },
     {

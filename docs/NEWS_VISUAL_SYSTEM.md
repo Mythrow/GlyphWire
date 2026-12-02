@@ -43,7 +43,7 @@ Actual easing for eased entrances, exits, scaling and wipe: cubic Bézier (0.2, 
 
 ## Glyph-led visual identity
 
-Apply the owner-approved recurring glyph principle in DECISIONS.md. Use the existing palette and purposeful exterior signal arcs, circuit fragments and radial details as a consistent visual language, not only background ornament. Keep them outside protected imagery and secondary to editorial meaning. Circular photo R2 is the approved example; flag R2 uses adapted geometry around the original flag crops and relationship paths (see RENDERER.md). Other previously approved modules are unchanged; review any further visual revisions before use.
+Apply the owner-approved recurring glyph principle in DECISIONS.md. Use the existing palette and purposeful exterior signal arcs, circuit fragments and radial details as a consistent visual language, not only background ornament. Keep them outside protected imagery and secondary to editorial meaning. Circular photo R2 is the approved example; flag R2 uses owner-approved adapted geometry around the original flag crops and relationship paths (see RENDERER.md; approved 2026-12-02 IST). Other previously approved modules are unchanged; review any further visual revisions before use.
 
 ## Motion and module selection
 Construct, develop, sustain, deconstruct or transform. Keep shared objects as one instance across related beats; no duplicates or overlap. End settled. Avoid bounce/spin except semantically necessary radar; quiet dissolve when genuinely unrelated. Graphics must be substantial, complete, layered correctly and story-specific. Pipes/paths route behind or around equipment. Do not use decorative boxes, fake data, or misleading imagery.

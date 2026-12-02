@@ -12,3 +12,7 @@ Actual QA:
 - Inspected two settled frames, nine entrance/hold/exit samples and native tariff thumbnail. No obvious clipping or overlap. This is sampled visual QA, not full-length frame-by-frame rendering or playback QA. Light-theme visuals and other supported flag combinations not separately inspected. Prior R1 encoded excerpts do not qualify new R2 flag motion.
 
 Reproduce native frames: `PYTHONPATH=scripts python -m glyphwire_renderer.cli --story stories/gw-template-tariffs.json --source-commit dd557c1ea7f747aba1545b3fd568988e67b618d2 --frame 360 --out out/flag-network.png` (frame 1200 for connection). Thumbnail: `PYTHONPATH=scripts python -m glyphwire_renderer.thumbnail --config stories/gw-template-tariffs-thumbnail-review.json --out out/tariff-thumbnail.png`. No previous output used as rendering input. Exact visual review pending, no publication or merge.
+
+## Owner approval
+
+2026-12-02 IST: owner approved the reviewed R2 circular flag designs and authorized continuing to full template qualification. No source geometry change required. Approval does not establish complete video QA or publication eligibility.
