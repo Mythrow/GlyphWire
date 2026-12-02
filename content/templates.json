@@ -38,11 +38,12 @@
         "timing": "provisional",
         "narration": "not_aligned",
         "publicationEligible": false,
-        "visualReview": "sample_review_pending_owner",
-        "nativeVideoQA": "partial_motion_excerpt_passed",
+        "visualReview": "flag_glyph_r2_pending_owner",
+        "nativeVideoQA": "prior_r1_excerpt_passed_r2_not_encoded",
         "sourceGeometryFrames": 1440,
         "motionExcerptFrames": 72,
-        "fullLengthRendered": false
+        "fullLengthRendered": false,
+        "flagGlyphSourceCommit": "dd557c1ea7f747aba1545b3fd568988e67b618d2"
       }
     },
     {
