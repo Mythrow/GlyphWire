@@ -136,7 +136,7 @@ class FlagModules:
             layers.append(line(sx,sy,sx+(x-sx)*k,sy+(y-sy)*k,c['primary'],3,.75))
             if k>0:
                 if mode!='exit':
-                    pulse=(local*.009+i/n)%1
+                    pulse=(elapsed*.009+i/n)%1
                     layers.append(circle(sx+(x-sx)*pulse,sy+(y-sy)*pulse,3,c['secondary'],opacity=.65*k))
                 r=48*(.7+.3*k)
                 direction=math.degrees(angle)
@@ -160,11 +160,12 @@ class FlagModules:
                 line(sx,cy-18,sx+(ex-sx)*k,cy-18,c['border'],2,.75),
                 line(sx,cy+18,sx+(ex-sx)*k,cy+18,c['border'],2,.75)]
         if mode!='exit':
-            q=(local*.009)%1
+            q=(elapsed*.009)%1
             layers.append(circle(sx+(ex-sx)*q,cy,5,c['text'],opacity=.75*math.sin(math.pi*q)))
         for code,x in ((params['left'],131),(params['right'],689)):
-            layers.append(self.flag_glyphs(x,cy,123,(-90,90),elapsed,theme,gap=15))
-            layers.append(self.flag_svg(code,x,cy,123,1))
+            r=123*(.78+.22*k)
+            layers.append(self.flag_glyphs(x,cy,r,(-90,90),elapsed,theme,gap=15))
+            layers.append(self.flag_svg(code,x,cy,r,1))
         return self.svg_layer(size,layers,p,sample)
 
     def flag_registry(self):

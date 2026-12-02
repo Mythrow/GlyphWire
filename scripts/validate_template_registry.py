@@ -59,7 +59,9 @@ def validate(root=ROOT):
         assert regions['label'].top-regions['hero'].bottom>=CONTENT_GAP
         assert regions['hero'].left+regions['hero'].right==1080
         if item['id']=='GW-Template-Tariffs':
-            assert s['category']=='TECHNICAL · DEMO'
+            assert s['category']=='TRADE'
+            assert s['beats'][2]['texts'][0]['spans'][0][0]=='IF THE TARIFF IS 35%'
+            assert s['heroes'][2]['params']['scope']=='Hypothetical tariff'
             assert s['heroes'][2]['params']['mode']=='technical-example'
             assert s['heroes'][3]['params']['status']=='neutral'
         else:

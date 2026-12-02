@@ -104,8 +104,6 @@ class InstrumentModules:
             ('topicSubtext', p['value']+' '+p['unit'], (410,660), (70,620,750,705)),
             ('secondaryLabel', p['scope'], (410,733), (24,709,796,757)),
         ]
-        if p['mode']=='technical-example':
-            labels.append(('secondaryLabel','TECHNICAL EXAMPLE',(410,785),(24,761,796,811)))
         return labels
 
     def validate_dial(self, p):
@@ -135,7 +133,6 @@ class InstrumentModules:
         x,y=point(cx,cy,rr,sweep)
         layers.extend((line(cx,cy,x,y,c['primary'],4),circle(x,y,5,c['primary']),circle(cx,cy,10,c['primary'])))
         im=self.svg_layer(size,layers,p,sample)
-        self.instrument_label('secondaryLabel','ILLUSTRATIVE',(410,797),(24,778,796,818),layer=im,opacity=p,theme=theme)
         return im
 
     def hero_rate_dial(self, local, mode, *, sample, size, params, theme, elapsed):
@@ -160,7 +157,7 @@ class InstrumentModules:
                        circle(cx,cy,34+3*math.sin(elapsed/12),'none',c['secondary'],2,.25)))
         im=self.svg_layer(size,layers,p,sample)
         for role,text,center,limit in self.dial_labels(params):
-            self.instrument_label(role,text,center,limit,layer=im,opacity=p,theme=theme)
+            self.animated_local_label(role,text,center,(limit[0],limit[1],limit[2],limit[3]+14),layer=im,elapsed=elapsed,start=0,opacity=p,theme=theme)
         return im
 
     def instrument_registry(self):

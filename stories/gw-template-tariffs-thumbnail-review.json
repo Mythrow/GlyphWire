@@ -1,16 +1,16 @@
 {
   "id": "GW-Template-Tariffs-thumbnail-review",
-  "category": "TECHNICAL · DEMO",
+  "category": "TRADE",
   "headline": [
     [
       [
-        "Tariff graphics",
+        "How tariffs",
         "normal"
       ]
     ],
     [
       [
-        "Technical example",
+        "work",
         "primary"
       ]
     ]
@@ -30,7 +30,7 @@
   },
   "label": [
     [
-      "EXAMPLE FLAGS",
+      "INTERNATIONAL TRADE",
       "normal"
     ]
   ]

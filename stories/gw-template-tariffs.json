@@ -2,17 +2,17 @@
   "schemaVersion": 1,
   "id": "GW-Template-Tariffs",
   "durationFrames": 1440,
-  "category": "TECHNICAL · DEMO",
+  "category": "TRADE",
   "headline": [
     [
       [
-        "Tariff graphics",
+        "How tariffs",
         "normal"
       ]
     ],
     [
       [
-        "Technical example",
+        "work",
         "primary"
       ]
     ]
@@ -29,7 +29,7 @@
           "role": "bottomText",
           "spans": [
             [
-              "Example flag network",
+              "Trade between markets",
               "normal"
             ]
           ],
@@ -48,7 +48,7 @@
           "role": "topic",
           "spans": [
             [
-              "RADAR SCHEMATIC",
+              "TRADE MONITORING",
               "primary"
             ]
           ],
@@ -60,7 +60,7 @@
           "role": "bottomText",
           "spans": [
             [
-              "Illustrative scan only",
+              "Monitoring trade flows",
               "normal"
             ]
           ],
@@ -79,7 +79,7 @@
           "role": "topic",
           "spans": [
             [
-              "RATE DISPLAY",
+              "IF THE TARIFF IS 35%",
               "primary"
             ]
           ],
@@ -91,7 +91,7 @@
           "role": "bottomText",
           "spans": [
             [
-              "Synthetic value, not a tariff",
+              "A charge on import value",
               "normal"
             ]
           ],
@@ -110,7 +110,7 @@
           "role": "topic",
           "spans": [
             [
-              "FLAG CONNECTION",
+              "TRADE RELATIONSHIPS",
               "primary"
             ]
           ],
@@ -122,7 +122,7 @@
           "role": "bottomText",
           "spans": [
             [
-              "Neutral relationship example",
+              "Costs can affect trade",
               "normal"
             ]
           ],
@@ -188,7 +188,7 @@
         "maximum": "100",
         "value": "35",
         "unit": "%",
-        "scope": "Example rate",
+        "scope": "Hypothetical tariff",
         "source": "Synthetic technical fixture",
         "mode": "technical-example"
       }
