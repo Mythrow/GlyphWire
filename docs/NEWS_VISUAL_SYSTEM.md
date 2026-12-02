@@ -45,6 +45,10 @@ Actual easing for eased entrances, exits, scaling and wipe: cubic Bézier (0.2, 
 
 Apply the owner-approved recurring glyph principle in DECISIONS.md. Use the existing palette and purposeful exterior signal arcs, circuit fragments and radial details as a consistent visual language, not only background ornament. Keep them outside protected imagery and secondary to editorial meaning. Circular photo R2 is the approved example; flag R2 uses owner-approved adapted geometry around the original flag crops and relationship paths (see RENDERER.md; approved 2026-12-02 IST). Other previously approved modules are unchanged; review any further visual revisions before use.
 
+## Continuous foreground motion and internal text
+
+Follow the mandatory owner rule in DECISIONS.md and the QA gate in PRODUCTION.md. Every active foreground graphic retains restrained meaningful motion throughout its hold. Use staged assembly, progressive path drawing and structural entrances rather than an overall fade alone. Preserve factual values, dates, and protected imagery; when literal motion would imply false activity, use exterior decorative glyph motion instead. Internal labels use the canonical R11 character entrance and measured travel, including map labels. Static thumbnails are exempt. Do not silently change prior approved details during migration.
+
 ## Motion and module selection
 Construct, develop, sustain, deconstruct or transform. Keep shared objects as one instance across related beats; no duplicates or overlap. End settled. Avoid bounce/spin except semantically necessary radar; quiet dissolve when genuinely unrelated. Graphics must be substantial, complete, layered correctly and story-specific. Pipes/paths route behind or around equipment. Do not use decorative boxes, fake data, or misleading imagery.
 
