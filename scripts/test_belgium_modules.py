@@ -56,6 +56,9 @@ class BelgiumTests(unittest.TestCase):
             a=render_layer(h,m,0,'enter','dark');b=render_layer(h,m,90,'steady','dark');d=render_layer(h,m,18,'exit','dark')
             self.assertEqual(b.size,m.size);self.assertEqual(b.mode,'RGBA');self.assertIsNone(a.getbbox());self.assertIsNone(d.getbbox());self.assertIsNotNone(b.getbbox())
             self.assertEqual(b.tobytes(),render_layer(h,m,90,'steady','dark').tobytes())
+            # A deterministic frame is not a static hold: all three revised
+            # modules retain independent visible foreground motion.
+            self.assertNotEqual(b.tobytes(),render_layer(h,m,107,'steady','dark').tobytes())
 
     def test_full_composition(self):
         s=fixture();s['heroes']=[];control=Renderer(s)
@@ -66,9 +69,15 @@ class BelgiumTests(unittest.TestCase):
                 h=self.r.timeline.state(f).hero;x,y=h['anchor'];w,height=self.r.modules[h['module']].size
                 if f in (120,299,300,500):self.assertIsNotNone(box)
                 if box:self.assertTrue(x<=box[0]<box[2]<=x+w and y<=box[1]<box[3]<=y+height)
-        # Settled halted schematic must not restart or change at the beat boundary.
+        # The halted schematic must not restart at the beat boundary.
+        # Only the newly approved decorative exterior signal may move.
         h=self.r.timeline.state(299).hero;m=self.r.modules[h['module']]
-        self.assertEqual(render_layer(h,m,77,'steady','dark').tobytes(),render_layer(h,m,78,'steady','dark').tobytes())
+        a=render_layer(h,m,77,'steady','dark')
+        b=render_layer(h,m,78,'steady','dark')
+        self.assertNotEqual(a.tobytes(),b.tobytes())
+        # Stable interior rack/cooling equipment, away from the status
+        # arcs and platform fascia, must remain exactly unchanged.
+        self.assertEqual(a.crop((90,160,735,430)).tobytes(),b.crop((90,160,735,430)).tobytes())
 
 
 if __name__=='__main__':
