@@ -7,7 +7,7 @@
     {
       "id": "GW-Template-Tariffs",
       "title": "US readies tariffs on 14+ trading partners",
-      "status": "qualification_pending",
+      "status": "owner_approved_template",
       "legacyRecord": {
         "id": "GW-001",
         "eventKey": "tariff-partners-preview",
@@ -34,7 +34,7 @@
       "currentStoryPath": "stories/gw-template-tariffs.json",
       "currentThumbnailPath": "stories/gw-template-tariffs-thumbnail-review.json",
       "currentQualification": {
-        "stage": "full_silent_visual_preview_rendered",
+        "stage": "av_v2_owner_approved_template",
         "timing": "narration_led_rendered",
         "narration": "owner_approved_verified_handoff",
         "publicationEligible": false,
@@ -69,7 +69,7 @@
         "narrationWords": 55,
         "timedStoryPath": "stories/gw-template-tariffs-audio-v1.json",
         "audioIntegrationRecord": "production/template-audio-v1.json",
-        "mixStatus": "encoded_candidate_owner_listening_pending",
+        "mixStatus": "unchanged_verified_mix_in_owner_approved_template; separate listening and publication rights not certified",
         "avRevision": "AV-V2",
         "avSourceCommit": "029efc6b24485d9035044cbf4f5cb9d7499f20b8",
         "avStoryPath": "stories/gw-template-tariffs-audio-v1.json",
@@ -78,20 +78,22 @@
         "avDurationSeconds": 22.25,
         "avCodecQA": "full_decode_all_frame_psnr_passed",
         "avAudioQA": "encoded_audio_identity_and_sampled_lag_passed",
-        "avVisualReview": "av_v2_sampled_visual_passed_owner_av_review_pending",
+        "avVisualReview": "av_v2_owner_approved",
         "avReviewRecord": "production/template-av-v2.json",
         "avVisualReviewOn": "2026-12-02",
         "headerTypographyQA": "approved_role_and_pinned_font_verified",
-        "templateDesignApproval": "owner_approved_with_lime_header",
+        "templateDesignApproval": "owner_approved_av_v2",
         "templateDesignApprovedOn": "2026-12-02",
         "headerColour": "dark_primary_light_ink",
-        "headerColourRevisionQA": "all_1335_source_and_decoded_headers_verified_sampled_visual_passed"
+        "headerColourRevisionQA": "all_1335_source_and_decoded_headers_verified_sampled_visual_passed",
+        "approvedTemplateRevision": "AV-V2",
+        "templateApprovalScope": "owner approved both synchronized template previews; not a news release or separate music-rights clearance"
       }
     },
     {
       "id": "GW-Template-Belgium-Data-Centre",
       "title": "Google halts data centre construction in Belgium",
-      "status": "qualification_pending",
+      "status": "owner_approved_template",
       "legacyRecord": {
         "id": "GW-002",
         "eventKey": "google-belgium-data-centre-halt-2026-11-28",
@@ -126,7 +128,7 @@
       "currentStoryPath": "stories/gw-template-belgium-data-centre.json",
       "currentThumbnailPath": "stories/gw-template-belgium-thumbnail-review.json",
       "currentQualification": {
-        "stage": "owner_approved_silent_visual_preview",
+        "stage": "av_v2_owner_approved_template",
         "timing": "narration_led_rendered",
         "narration": "owner_approved_verified_handoff",
         "publicationEligible": false,
@@ -167,7 +169,7 @@
         "narrationWords": 52,
         "timedStoryPath": "stories/gw-template-belgium-data-centre-audio-v1.json",
         "audioIntegrationRecord": "production/template-audio-v1.json",
-        "mixStatus": "encoded_candidate_owner_listening_pending",
+        "mixStatus": "unchanged_verified_mix_in_owner_approved_template; separate listening and publication rights not certified",
         "avRevision": "AV-V2",
         "avSourceCommit": "029efc6b24485d9035044cbf4f5cb9d7499f20b8",
         "avStoryPath": "stories/gw-template-belgium-data-centre-audio-v1.json",
@@ -176,14 +178,16 @@
         "avDurationSeconds": 19.833333333333332,
         "avCodecQA": "full_decode_all_frame_psnr_passed",
         "avAudioQA": "encoded_audio_identity_and_sampled_lag_passed",
-        "avVisualReview": "av_v2_sampled_visual_passed_owner_av_review_pending",
+        "avVisualReview": "av_v2_owner_approved",
         "avReviewRecord": "production/template-av-v2.json",
         "avVisualReviewOn": "2026-12-02",
         "headerTypographyQA": "approved_role_and_pinned_font_verified",
-        "templateDesignApproval": "owner_approved_with_lime_header",
+        "templateDesignApproval": "owner_approved_av_v2",
         "templateDesignApprovedOn": "2026-12-02",
         "headerColour": "dark_primary_light_ink",
-        "headerColourRevisionQA": "all_1190_source_and_decoded_headers_verified_sampled_visual_passed"
+        "headerColourRevisionQA": "all_1190_source_and_decoded_headers_verified_sampled_visual_passed",
+        "approvedTemplateRevision": "AV-V2",
+        "templateApprovalScope": "owner approved both synchronized template previews; not a news release or separate music-rights clearance"
       }
     }
   ]

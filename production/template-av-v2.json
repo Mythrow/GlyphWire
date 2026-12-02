@@ -27,7 +27,7 @@
     "thumbnailSourceRegression": "only header colour changed",
     "regressionBasis": "Prior source-equivalent AV-V1 Ivory header on same current layout; prior MP4 retrieval unavailable in this session.",
     "exactV1StoryAndMixHashes": true,
-    "ownerAVApproval": false,
+    "ownerAVApproval": true,
     "independentContinuousListening": false,
     "musicRights": "redistribution_not_verified",
     "sourceFrames": 2525,
@@ -37,7 +37,9 @@
     "decodedHeaderFrames": 2525,
     "decodedVisualSamples": 59,
     "allFrameSourceToEncodePSNRPassed": true,
-    "fullAVDecodePassed": true
+    "fullAVDecodePassed": true,
+    "ownerAVApprovalOn": "2026-12-02",
+    "ownerApprovalScope": "Owner confirmed both AV-V2 previews look good and approved the templates. No independent continuous listening or separate music-rights approval inferred."
   },
   "records": [
     {
@@ -104,12 +106,13 @@
         1334
       ],
       "libraryFileId": "libfile_1493a75a33a8819198f955d546255b1e",
-      "status": "technical_qa_passed_owner_av_review_pending",
+      "status": "owner_approved_template",
       "decodedHeaderFrames": 1335,
       "minimumHeaderCropPSNRdB": 34.69055938720703,
       "worstHeaderFrame": 18,
       "settledHeaderFramesMeasured": 1295,
-      "maxMedianInkRGBChannelError": 6
+      "maxMedianInkRGBChannelError": 6,
+      "ownerApprovedOn": "2026-12-02"
     },
     {
       "id": "GW-Template-Belgium-Data-Centre",
@@ -117,7 +120,7 @@
       "story": "stories/gw-template-belgium-data-centre-audio-v1.json",
       "storySha256": "32018077de28511f1470fdb911885211dd9007fad5d111e63f4053267a1980bf",
       "audioSha256": "b677e6b4accee603fb30f8cddd5d4a12dce30191fea34a326cd48a15a0b9ee2c",
-      "status": "technical_qa_passed_owner_av_review_pending",
+      "status": "owner_approved_template",
       "videoSha256": "781e18512a00a318c426e9edc45cc3279beab05e61e5892ff24542dc79f6aab9",
       "videoBytes": 3535088,
       "frames": 1190,
@@ -181,7 +184,8 @@
       "worstHeaderFrame": 24,
       "settledHeaderFramesMeasured": 1150,
       "maxMedianInkRGBChannelError": 4,
-      "libraryFileId": "libfile_4e010e8a73948191ae3bb0ab309bf922"
+      "libraryFileId": "libfile_4e010e8a73948191ae3bb0ab309bf922",
+      "ownerApprovedOn": "2026-12-02"
     }
   ]
 }
