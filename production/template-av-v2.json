@@ -29,7 +29,15 @@
     "exactV1StoryAndMixHashes": true,
     "ownerAVApproval": false,
     "independentContinuousListening": false,
-    "musicRights": "redistribution_not_verified"
+    "musicRights": "redistribution_not_verified",
+    "sourceFrames": 2525,
+    "uniqueSourceFrameHashes": 2525,
+    "exactSourceHeaderChecks": 2525,
+    "exactProgressWidths": 2525,
+    "decodedHeaderFrames": 2525,
+    "decodedVisualSamples": 59,
+    "allFrameSourceToEncodePSNRPassed": true,
+    "fullAVDecodePassed": true
   },
   "records": [
     {
@@ -96,7 +104,12 @@
         1334
       ],
       "libraryFileId": "libfile_1493a75a33a8819198f955d546255b1e",
-      "status": "technical_qa_passed_owner_av_review_pending"
+      "status": "technical_qa_passed_owner_av_review_pending",
+      "decodedHeaderFrames": 1335,
+      "minimumHeaderCropPSNRdB": 34.69055938720703,
+      "worstHeaderFrame": 18,
+      "settledHeaderFramesMeasured": 1295,
+      "maxMedianInkRGBChannelError": 6
     },
     {
       "id": "GW-Template-Belgium-Data-Centre",
@@ -104,8 +117,71 @@
       "story": "stories/gw-template-belgium-data-centre-audio-v1.json",
       "storySha256": "32018077de28511f1470fdb911885211dd9007fad5d111e63f4053267a1980bf",
       "audioSha256": "b677e6b4accee603fb30f8cddd5d4a12dce30191fea34a326cd48a15a0b9ee2c",
-      "targetFrames": 1190,
-      "status": "source_header_regression_passed_full_render_pending"
+      "status": "technical_qa_passed_owner_av_review_pending",
+      "videoSha256": "781e18512a00a318c426e9edc45cc3279beab05e61e5892ff24542dc79f6aab9",
+      "videoBytes": 3535088,
+      "frames": 1190,
+      "durationSeconds": 19.833333333333332,
+      "minimumPSNRdB": 51.89,
+      "sourceFramesVerified": 1190,
+      "exactHeaderCropChecks": 1190,
+      "exactProgressWidths": 1190,
+      "uniquePngHashes": 1190,
+      "allFrameQAJsonSha256": "bfd2db0f8afbdcabca824df48c3459a74dba41b46eb5ca3f43e0799b155e759c",
+      "audioInputSamples": 952000,
+      "audioDecodedSamples": 952320,
+      "decodedPeakDbfs": -3.165902385042531,
+      "audioCorrelation": [
+        0.9999634484236444,
+        0.9999642445153756
+      ],
+      "audioSNRdB": 41.32781336115543,
+      "sampledAudioLagSamples": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "decodedVisualSamples": 30,
+      "reviewFrames": [
+        0,
+        21,
+        42,
+        90,
+        145,
+        156,
+        234,
+        290,
+        308,
+        309,
+        321,
+        333,
+        351,
+        480,
+        540,
+        640,
+        661,
+        662,
+        683,
+        704,
+        840,
+        880,
+        913,
+        914,
+        926,
+        938,
+        956,
+        1100,
+        1171,
+        1189
+      ],
+      "decodedHeaderFrames": 1190,
+      "minimumHeaderCropPSNRdB": 32.20973587036133,
+      "worstHeaderFrame": 24,
+      "settledHeaderFramesMeasured": 1150,
+      "maxMedianInkRGBChannelError": 4,
+      "libraryFileId": "libfile_4e010e8a73948191ae3bb0ab309bf922"
     }
   ]
 }

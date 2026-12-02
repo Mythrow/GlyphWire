@@ -85,7 +85,7 @@
         "templateDesignApproval": "owner_approved_with_lime_header",
         "templateDesignApprovedOn": "2026-12-02",
         "headerColour": "dark_primary_light_ink",
-        "headerColourRevisionQA": "all_1335_source_headers_verified_sampled_decoded_visual_passed"
+        "headerColourRevisionQA": "all_1335_source_and_decoded_headers_verified_sampled_visual_passed"
       }
     },
     {
@@ -168,22 +168,22 @@
         "timedStoryPath": "stories/gw-template-belgium-data-centre-audio-v1.json",
         "audioIntegrationRecord": "production/template-audio-v1.json",
         "mixStatus": "encoded_candidate_owner_listening_pending",
-        "avRevision": "AV-V1",
-        "avSourceCommit": "44b346deae2e86df6cfc74edbd496558f48cf87a",
+        "avRevision": "AV-V2",
+        "avSourceCommit": "029efc6b24485d9035044cbf4f5cb9d7499f20b8",
         "avStoryPath": "stories/gw-template-belgium-data-centre-audio-v1.json",
-        "avVideoSha256": "8a116cd0319b77e9931b2439ca591933948ec8ddce8849b8c207c6050f262c63",
+        "avVideoSha256": "781e18512a00a318c426e9edc45cc3279beab05e61e5892ff24542dc79f6aab9",
         "avFrames": 1190,
         "avDurationSeconds": 19.833333333333332,
         "avCodecQA": "full_decode_all_frame_psnr_passed",
         "avAudioQA": "encoded_audio_identity_and_sampled_lag_passed",
-        "avVisualReview": "owner_positive_visual_review_header_typography_verified",
-        "avReviewRecord": "production/template-av-v1.json",
+        "avVisualReview": "av_v2_sampled_visual_passed_owner_av_review_pending",
+        "avReviewRecord": "production/template-av-v2.json",
         "avVisualReviewOn": "2026-12-02",
         "headerTypographyQA": "approved_role_and_pinned_font_verified",
         "templateDesignApproval": "owner_approved_with_lime_header",
         "templateDesignApprovedOn": "2026-12-02",
         "headerColour": "dark_primary_light_ink",
-        "headerColourRevisionQA": "source_regression_passed_full_render_pending"
+        "headerColourRevisionQA": "all_1190_source_and_decoded_headers_verified_sampled_visual_passed"
       }
     }
   ]
