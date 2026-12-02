@@ -32,3 +32,12 @@ Reproduce (fresh output directory):
 ```sh
 PYTHONPATH=scripts python -m glyphwire_renderer.cli --story stories/gw-template-tariffs.json --source-commit 0b22bd4f995b5d54c1cf83eb01cabe7243adae35 --out out/tariffs/GW-Template-Tariffs-R2.mp4 --workers 4
 ```
+
+## Full Belgium R2 silent preview (2026-12-02 IST)
+
+Exact same approved source commit `0b22bd4f995b5d54c1cf83eb01cabe7243adae35`, unchanged Belgium design. All 1,500 lossless RGB frames rendered and one native H.264 High CRF14 BT.709 limited encode. Full FFmpeg decode, ffprobe 1080×1920 / 60/1 FPS / 25.000000 seconds / 1,500 read frames / silent video-only, and all-frame source-to-encode PSNR passed, minimum 51.93 dB. Video SHA-256 `6d9840775634502b40469ce516e6b77e99f2dc8bcbcfb4e2c803521f2a4cbffd`, 2,599,388 bytes. Story SHA-256 `c8ea8b51c7e42d8af9a99ed8d8cac9864e21ae7e72285e83ad1ef2028a4524f4`. Every lossless PNG audited for native RGB dimensions, unique PNG hash, exact Lime progress width at row 1819 = round(888*f/1499), monotonic 0–888 px. Prior reviewed source frames 90,360,660,1050,1380 pixel-identical. Visually inspected 28 decoded sampled frames (0,21,42,90,156,234,300,360,431,449,450,471,492,570,660,899,900,921,960,1050,1181,1199,1200,1221,1242,1380,1481,1499). No obvious new clipping or overlap in sampled frames. Facility continuity across dispute and response preserved; calendar month-only. This is sampled visual review, not complete subjective continuous playback review. No audio. Approximate observed filesystem wall times: 487.5 seconds source render, 515.0 seconds through codec QA JSON, four workers on current cloud CPU quota of four. Tariffs and Belgium full codec checks total 2,940 frames; 56 decoded sample inspections. Total measured rendering+codec check times approximate and exclude editorial, audio, owner review, setup, upload, and other manual QA. Map camera is the observed Belgium bottleneck. Both template previews await owner approval and genuine narration/acoustic alignment/audio QA; music rights unresolved. Neither is publication-eligible. No merge.
+
+Reproduce (fresh output directory):
+```sh
+PYTHONPATH=scripts python -m glyphwire_renderer.cli --story stories/gw-template-belgium-data-centre.json --source-commit 0b22bd4f995b5d54c1cf83eb01cabe7243adae35 --out out/belgium/GW-Template-Belgium-Data-Centre-R2.mp4 --workers 4
+```

@@ -93,15 +93,23 @@
       "currentStoryPath": "stories/gw-template-belgium-data-centre.json",
       "currentThumbnailPath": "stories/gw-template-belgium-thumbnail-review.json",
       "currentQualification": {
-        "stage": "source_preflight_passed",
+        "stage": "full_silent_visual_preview_rendered",
         "timing": "provisional",
         "narration": "not_aligned",
         "publicationEligible": false,
-        "visualReview": "sample_review_pending_owner",
-        "nativeVideoQA": "partial_motion_excerpt_passed",
+        "visualReview": "full_video_pending_owner",
+        "nativeVideoQA": "full_codec_and_sampled_visual_passed",
         "sourceGeometryFrames": 1500,
         "motionExcerptFrames": 120,
-        "fullLengthRendered": false
+        "fullLengthRendered": true,
+        "fullLengthFrames": 1500,
+        "fullLengthDurationSeconds": 25,
+        "sourceCommit": "0b22bd4f995b5d54c1cf83eb01cabe7243adae35",
+        "videoSha256": "6d9840775634502b40469ce516e6b77e99f2dc8bcbcfb4e2c803521f2a4cbffd",
+        "minimumPSNRdB": 51.93,
+        "actualProgressPixelChecks": 1500,
+        "decodedVisualSamples": 28,
+        "audioQualified": false
       }
     }
   ]
