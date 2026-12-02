@@ -96,7 +96,6 @@ class FacilityModules:
                    f'<path d="M836 702 A58 58 0 0 1 924 702 M924 778 A58 58 0 0 1 836 778" fill="none" stroke="{c["secondary"]}" stroke-width="3" opacity="{.38+.42*pulse}"/>'],a(29,13))
         scale=.95+.05*p
         im=self.svg_layer(size,[f'<g transform="translate(-96 -650) translate(540 995) scale({scale}) translate(-540 -995)">'+''.join(layers)+'</g>'],p,sample)
-        self.instrument_label('secondaryLabel','ILLUSTRATIVE FACILITY',(444,755),(16,730,872,780),layer=im,opacity=p,theme=theme)
         return im
 
     def facility_registry(self):

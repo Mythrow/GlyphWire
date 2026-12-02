@@ -64,8 +64,6 @@ class CalendarModules:
         im=self.svg_layer(size,layers,p,sample)
         for role,text,center,limit,begin,alpha in labels:
             self.animated_local_label(role,text,center,limit,layer=im,elapsed=elapsed,start=begin,opacity=p*alpha,theme='light')
-        caption='TECHNICAL EXAMPLE' if params['mode']=='technical-example' else 'MONTH ONLY' if highlight is None else 'REPORTED DATE'
-        self.animated_local_label('secondaryLabel',caption,(390,645),(20,622,760,678),layer=im,elapsed=elapsed,start=22,opacity=p,theme=theme)
         return im
 
     def calendar_registry(self):
