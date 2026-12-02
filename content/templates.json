@@ -35,7 +35,7 @@
       "currentThumbnailPath": "stories/gw-template-tariffs-thumbnail-review.json",
       "currentQualification": {
         "stage": "full_silent_visual_preview_rendered",
-        "timing": "narration_led_candidate_pending_render",
+        "timing": "narration_led_rendered",
         "narration": "owner_approved_verified_handoff",
         "publicationEligible": false,
         "visualReview": "r3_pending_owner",
@@ -69,7 +69,17 @@
         "narrationWords": 55,
         "timedStoryPath": "stories/gw-template-tariffs-audio-v1.json",
         "audioIntegrationRecord": "production/template-audio-v1.json",
-        "mixStatus": "private_candidate_decoded_listening_pending"
+        "mixStatus": "encoded_candidate_owner_listening_pending",
+        "avRevision": "AV-V1",
+        "avSourceCommit": "44b346deae2e86df6cfc74edbd496558f48cf87a",
+        "avStoryPath": "stories/gw-template-tariffs-audio-v1.json",
+        "avVideoSha256": "6f038f7c21e3d060e137c125a118d7b6dbe51a910115360168399ea04f58dc6e",
+        "avFrames": 1335,
+        "avDurationSeconds": 22.25,
+        "avCodecQA": "full_decode_all_frame_psnr_passed",
+        "avAudioQA": "encoded_audio_identity_and_sampled_lag_passed",
+        "avVisualReview": "sampled_visual_passed_owner_playback_pending",
+        "avReviewRecord": "production/template-av-v1.json"
       }
     },
     {
@@ -111,7 +121,7 @@
       "currentThumbnailPath": "stories/gw-template-belgium-thumbnail-review.json",
       "currentQualification": {
         "stage": "owner_approved_silent_visual_preview",
-        "timing": "narration_led_candidate_pending_render",
+        "timing": "narration_led_rendered",
         "narration": "owner_approved_verified_handoff",
         "publicationEligible": false,
         "visualReview": "r4_owner_approved",
@@ -151,7 +161,17 @@
         "narrationWords": 52,
         "timedStoryPath": "stories/gw-template-belgium-data-centre-audio-v1.json",
         "audioIntegrationRecord": "production/template-audio-v1.json",
-        "mixStatus": "private_candidate_decoded_listening_pending"
+        "mixStatus": "encoded_candidate_owner_listening_pending",
+        "avRevision": "AV-V1",
+        "avSourceCommit": "44b346deae2e86df6cfc74edbd496558f48cf87a",
+        "avStoryPath": "stories/gw-template-belgium-data-centre-audio-v1.json",
+        "avVideoSha256": "8a116cd0319b77e9931b2439ca591933948ec8ddce8849b8c207c6050f262c63",
+        "avFrames": 1190,
+        "avDurationSeconds": 19.833333333333332,
+        "avCodecQA": "full_decode_all_frame_psnr_passed",
+        "avAudioQA": "encoded_audio_identity_and_sampled_lag_passed",
+        "avVisualReview": "sampled_visual_passed_owner_playback_pending",
+        "avReviewRecord": "production/template-av-v1.json"
       }
     }
   ]
