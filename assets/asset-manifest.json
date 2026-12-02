@@ -137,12 +137,12 @@
     },
     {
       "path": "brand/tokens.json",
-      "bytes": 2432,
-      "gitBlob": "fbf37369839318eb955de03be7ff8b7f306af97d",
+      "bytes": 2525,
+      "gitBlob": "21b1d8f30cce2670f0e84fcd28ddeadcff96ade4",
       "group": "core",
       "urls": [
-        "https://raw.githubusercontent.com/Mythrow/GlyphWire/bccf961403569604ec3b29e3013c97b3bec20310/brand/tokens.json",
-        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@bccf961403569604ec3b29e3013c97b3bec20310/brand/tokens.json"
+        "https://raw.githubusercontent.com/Mythrow/GlyphWire/15637b93b0366c9d6b8f175c2ab51eda20f3d0ce/brand/tokens.json",
+        "https://cdn.jsdelivr.net/gh/Mythrow/GlyphWire@15637b93b0366c9d6b8f175c2ab51eda20f3d0ce/brand/tokens.json"
       ]
     },
     {
