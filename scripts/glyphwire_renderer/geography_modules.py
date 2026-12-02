@@ -35,6 +35,29 @@ class GeographyModules:
             raise ValueError('map cameraFrames must be at least the entry duration')
         self.belgium_paths()
 
+    def map_country_labels(self,z):
+        bx,by=project(4.3517,50.8503,z)
+        used=[(510,475,574,554),(550,525,984,663),(bx-94,by-54,bx+94,by+26)]
+        labels=[]
+        for name,lon,lat in [('FRANCE',2.8,49.47),('NETHERLANDS',5.25,51.62),('GERMANY',6.95,50.82),('UK',.1,51.65)]:
+            x,y=project(lon,lat,z)
+            w,_=self.layout('secondaryLabel',((name,'normal'),))
+            box=(x-w/2-8,y-24,x+w/2+8,y+38)
+            if box[0]<96 or box[2]>984 or box[1]<190 or box[3]>850 or any(max(box[0],b[0])<min(box[2],b[2]) and max(box[1],b[1])<min(box[3],b[3]) for b in used):
+                continue
+            labels.append((name,(x,y),box));used.append(box)
+        return labels
+
+    @lru_cache(maxsize=8)
+    def map_reveal_schedule(self,camera_frames):
+        """Restart the local reveal only when a label re-enters view."""
+        rows=[];previous={}
+        for f in range(camera_frames+1):
+            z=1+1.15*ease(f/camera_frames)
+            current={name:previous.get(name,max(36,f)) for name,_,_ in self.map_country_labels(z)}
+            rows.append(current);previous=current
+        return rows
+
     def hero_belgium_map(self,local,mode,*,sample,size,params,theme,elapsed):
         p=self.phase(local,mode); c=self.C; ink=self.ink(theme)
         z=1+1.15*ease(elapsed/params['cameraFrames'])
@@ -47,17 +70,21 @@ class GeographyModules:
         fade=Image.new('L',(1,size[1]))
         fade.putdata([round(255*min(1,y/182,(size[1]-1-y)/173)) for y in range(size[1])])
         im.putalpha(ImageChops.multiply(im.getchannel('A'),fade.resize(size)))
-        a=ease((elapsed-36)/45); bx,by=project(4.3517,50.8503,z)
-        marks=[circle(bx,by,5,c['background'],c['text'],1),circle(540,515,17+9*a,'none',c['alert'],3),circle(540,515,7,c['alert'],ink,1.5),f'<path d="M552 527 L630 610 H790" fill="none" stroke="{ink}" stroke-width="3"/>']
+        a=ease((elapsed-36)/32); bx,by=project(4.3517,50.8503,z)
+        pulse=.5+.5*math.sin(elapsed*math.tau/90)
+        points=[(552,527),(630,610),(790,610)]
+        length=sum(math.dist(x,y) for x,y in zip(points,points[1:]))
+        marks=[circle(bx,by,5,c['background'],c['text'],1),
+               circle(540,515,17+9*a,'none',c['alert'],3),
+               circle(540,515,33+8*pulse,'none',c['alert'],2,.35+.20*(1-pulse)),
+               circle(540,515,7,c['alert'],ink,1.5),
+               f'<path d="M552 527 L630 610 H790" fill="none" stroke="{ink}" stroke-width="3" stroke-dasharray="{length*a} {length+1}"/>']
         im.alpha_composite(self.svg_layer(size,marks,a*p,sample))
-        self.instrument_label('secondaryLabel','Charleroi',(884,625),(794,602,984,649),layer=im,opacity=a*p,theme=theme)
-        self.instrument_label('secondaryLabel','Brussels',(bx,by-28),(bx-90,by-50,bx+90,by-8),layer=im,opacity=a*p,theme='light')
-        used=[(510,475,574,554),(550,525,984,649),(bx-94,by-54,bx+94,by+12)]
-        for name,lon,lat in [('FRANCE',2.8,49.47),('NETHERLANDS',5.25,51.62),('GERMANY',6.95,50.82),('UK',.1,51.65)]:
-            x,y=project(lon,lat,z); w,_=self.layout('secondaryLabel',((name,'normal'),)); box=(x-w/2-8,y-24,x+w/2+8,y+24)
-            if box[0]<96 or box[2]>984 or box[1]<190 or box[3]>850 or any(max(box[0],b[0])<min(box[2],b[2]) and max(box[1],b[1])<min(box[3],b[3]) for b in used):
-                continue
-            self.instrument_label('secondaryLabel',name,(x,y),box,layer=im,opacity=.72*a*p,theme=theme);used.append(box)
+        self.animated_local_label('secondaryLabel','Charleroi',(884,625),(794,602,984,663),layer=im,elapsed=elapsed,start=44,opacity=p,theme=theme)
+        self.animated_local_label('secondaryLabel','Brussels',(bx,by-28),(bx-90,by-50,bx+90,by+6),layer=im,elapsed=elapsed,start=40,opacity=p,theme='light')
+        starts=self.map_reveal_schedule(params['cameraFrames'])[min(elapsed,params['cameraFrames'])]
+        for name,center,box in self.map_country_labels(z):
+            self.animated_local_label('secondaryLabel',name,center,box,layer=im,elapsed=elapsed,start=starts[name],opacity=.72*p,theme=theme)
         return im
 
     def geography_registry(self):

@@ -74,6 +74,29 @@ class InstrumentModules:
         if not boxes:
             raise ValueError('instrument label has no ink')
 
+    def animated_local_label(self,role,text,center,limit,*,layer,elapsed,start,opacity=1,theme='dark'):
+        """R11 character entrance for independent native-module labels.
+
+        Stable glyph origins and semantic colour; the caller reserves the
+        full 14px entrance travel in its collision/edge envelope.
+        """
+        from .primitives import ease
+        width, glyphs = self.layout(role, ((text,'normal'),))
+        top=min(g[2] for g in glyphs if g[3].getbbox())
+        bottom=max(g[2]+g[3].height for g in glyphs if g[3].getbbox())
+        origin=center[0]-width/2; base=center[1]-(top+bottom)/2
+        for i,(x,l,t,mask,_) in enumerate(glyphs):
+            if not mask.getbbox():
+                continue
+            a=ease((elapsed-start-i*self.M['glyphStagger'])/self.M['glyphInDuration'])
+            px=round(origin+x+l);py=round(base+t+14*(1-a))
+            if not (limit[0]<=px and px+mask.width<=limit[2] and limit[1]<=py and py+mask.height<=limit[3]):
+                raise ValueError(f'animated local label outside envelope: {text}')
+            if a*opacity>0:
+                g=Image.new('RGBA',mask.size,(*rgb(self.ink(theme)),255))
+                g.putalpha(mask.point(lambda q:round(q*a*opacity)))
+                layer.alpha_composite(g,(px,py))
+
     def dial_labels(self, p):
         labels = [
             ('secondaryLabel', p['minimum'], (116,600), (10,571,235,630)),
