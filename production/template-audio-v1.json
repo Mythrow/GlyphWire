@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "classification": "private template qualification, not release",
+  "narrationApprovedOn": "2026-12-02",
+  "narrationRevision": "V1",
+  "voice": {
+    "engine": "Kokoro-82M v1.0",
+    "voice": "af_jessica",
+    "language": "a",
+    "speed": 1,
+    "reportedModelRevision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+    "reportedWeightsSha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+    "reportedVoiceSha256": "cdfdccb8cc975aa34ee6b89642963b0064237675de0e41a30ae64cc958dd4e87",
+    "alignmentMethodReported": "WhisperX 3.4.4 English WAV2VEC2_ASR_BASE_960H CPU",
+    "note": "Package metadata and hash-bound alignment structure verified; no new model inference or independent listening in regular chat."
+  },
+  "music": {
+    "source": "brand/audio/news-bed-128bpm.mp3",
+    "sha256": "05c565218da099469b173b772a5f2823f39fafd2f3517faaa6b80284d06fe28c",
+    "sourceSeconds": 33.044898,
+    "bpm": 128,
+    "voiceGainDb": 3,
+    "musicGainDb": -11,
+    "duckedMusicGainDb": -14,
+    "attackSeconds": 0.08,
+    "releaseSeconds": 0.15,
+    "loopUsed": false,
+    "endFadeSeconds": 0.4,
+    "rightsStatus": "redistribution_not_verified"
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "ffmpeg": "7.1.5"
+  },
+  "intakeSourceCommit": "1720ba8486a79ab7d9c578148dd6cee5c235e9d9",
+  "timingSourceCommit": "dda3933626692b0c2909db98da901f3453ed15eb",
+  "records": [
+    {
+      "storyKey": "GW-Template-Belgium-Data-Centre",
+      "approvedVisualRevision": "R4",
+      "archive": "GW-Template-Belgium-Data-Centre-narration.zip",
+      "archiveSha256": "03844aaf9d6e998db30c5ee92726c003e086fce655c5f2d7781fbf3f881a5f4c",
+      "scriptPath": "production/GW-Template-Belgium-Data-Centre-narration-v1.json",
+      "scriptSha256": "97c99c9da4b48d237b8309bc0dc6c707974bd7a9377dfab0fe110e21d3459788",
+      "timedStoryPath": "stories/gw-template-belgium-data-centre-audio-v1.json",
+      "timedStoryBlob": "aa8e0e6348d6e0e286dec1a7aef47ddd4d94ebaf",
+      "sceneDurationsSeconds": [
+        5.15,
+        5.875,
+        4.2,
+        4.6
+      ],
+      "sceneStartFrames": [
+        0,
+        309,
+        662,
+        914
+      ],
+      "wordCount": 52,
+      "narrationSeconds": 19.825,
+      "frameCount": 1190,
+      "durationSeconds": 19.833333333333332,
+      "finalPaddingSamples24k": 200,
+      "voiceSha256": "4b43d4ce196027334a04162e3ae12ce48efdb6515ed2e29e5cd87ab982cf076a",
+      "speechSha256": "2f5f2e7f11ad1f9e459480697fcdfb8ebc8f5bb9aca6e4427f2ca82bb59ce2fc",
+      "timingSha256": "e05a61d6690731033344d394430d2e39188df46d11a2009a20e243ef88bbb213",
+      "mixSha256": "b677e6b4accee603fb30f8cddd5d4a12dce30191fea34a326cd48a15a0b9ee2c",
+      "mixSamplesPerChannel48k": 952000,
+      "peakDbfs": -2.993999097096587,
+      "measuredTruePeakDbfs": -3,
+      "integratedLufs": -21.6,
+      "asrStatus": "three pass; scene-01 review (Charleroi spelling), owner listening approved"
+    },
+    {
+      "storyKey": "GW-Template-Tariffs",
+      "reviewVisualRevision": "R3",
+      "archive": "GW-Template-Tariffs-narration.zip",
+      "archiveSha256": "a3f08ff427d2d214d597cee6b19d1e53ca664da739b07a64b53a9315249e2782",
+      "scriptPath": "production/GW-Template-Tariffs-narration-v1.json",
+      "scriptSha256": "b48ae650792b7fe00c6acd78a53e47c90f4a6b31ce47b32e791536e8585b0632",
+      "timedStoryPath": "stories/gw-template-tariffs-audio-v1.json",
+      "timedStoryBlob": "405134d478a9384201fa4b8540afeb342fe5ff9f",
+      "sceneDurationsSeconds": [
+        6.7,
+        4.275,
+        5.075,
+        6.2
+      ],
+      "sceneStartFrames": [
+        0,
+        402,
+        658,
+        963
+      ],
+      "wordCount": 55,
+      "narrationSeconds": 22.25,
+      "frameCount": 1335,
+      "durationSeconds": 22.25,
+      "finalPaddingSamples24k": 0,
+      "voiceSha256": "b12decb5098b60bfa9d85ab1b8e989f669e76d3da57e220ddd6711518e7c8b16",
+      "speechSha256": "23b19d78f1c7c8a3dc7302efc89814cdb5b219f4c562d3284a7cd191a3b6cd80",
+      "timingSha256": "125742be3879a196fa51d31c805c8ff18c976fa28328fa1073355871ad8a59e1",
+      "mixSha256": "30fa2d4cb6e9f401cdb26f69472eb4d69bf391be4411a0c13e4329cd54b3ab76",
+      "mixSamplesPerChannel48k": 1068000,
+      "peakDbfs": -1.4384194936931247,
+      "measuredTruePeakDbfs": -1.4,
+      "integratedLufs": -21.5,
+      "asrStatus": "four pass; owner listening approved"
+    }
+  ],
+  "qaStatus": "8 WAVs, exact canonical script bytes, 28 payload checksums, 107 exact hash-bound word intervals, sample format/peaks and mix decode verified; three mixer tests passed; owner mix listening and current renderer layout/native render/AV QA pending",
+  "publicationEligible": false
+}

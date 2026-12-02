@@ -20,3 +20,7 @@ After listening approval, return separate `GW-Template-Belgium-Data-Centre-narra
 ## Return to regular production chat
 
 Verify ZIP payload and hashes, exact wording, scene IDs, audio identity/format and measured alignments, then derive narration-led scene/cue offsets and explicit pauses. Preserve approved graphic and typography source; adjust only necessary timing in a new revision. Existing 24s/25s durations are provisional, not forced speech targets. Mix with authorized original 128 BPM bed per config/audio.json, subject to music rights and measured loop endpoint, with +3 dB voice / -11 dB bed / -14 dB under speech. No release until rights, facts and QA are resolved. New native full renders and owner audio/video review required. No scheduling or publication.
+
+## Received approved handoff (2026-12-02 IST)
+
+Both V1 narration recordings owner-approved and received. See [template-audio-v1.json](template-audio-v1.json) for exact ZIP, mix and timing hashes and [integration evidence](../docs/verification/template-audio-integration-v1.md) for scope. No new generation or alignment required for these exact WAV bytes. Private mix candidates and narration-led editable stories prepared; mix listening and native AV rendering/QA remain pending.

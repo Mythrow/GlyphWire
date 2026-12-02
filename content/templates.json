@@ -35,8 +35,8 @@
       "currentThumbnailPath": "stories/gw-template-tariffs-thumbnail-review.json",
       "currentQualification": {
         "stage": "full_silent_visual_preview_rendered",
-        "timing": "provisional",
-        "narration": "not_aligned",
+        "timing": "narration_led_candidate_pending_render",
+        "narration": "owner_approved_verified_handoff",
         "publicationEligible": false,
         "visualReview": "r3_pending_owner",
         "nativeVideoQA": "full_codec_and_sampled_foreground_visual_passed",
@@ -62,7 +62,14 @@
         "narrationCandidatePath": "production/GW-Template-Tariffs-narration-v1.json",
         "audioHandoffPath": "production/template-audio-handoff.md",
         "narrationCandidateRevision": "V1",
-        "narrationCandidateStatus": "prepared_for_work_listening_preview"
+        "narrationCandidateStatus": "owner_approved_v1",
+        "narrationApprovedOn": "2026-12-02",
+        "narrationArchiveSha256": "a3f08ff427d2d214d597cee6b19d1e53ca664da739b07a64b53a9315249e2782",
+        "narrationSeconds": 22.25,
+        "narrationWords": 55,
+        "timedStoryPath": "stories/gw-template-tariffs-audio-v1.json",
+        "audioIntegrationRecord": "production/template-audio-v1.json",
+        "mixStatus": "private_candidate_decoded_listening_pending"
       }
     },
     {
@@ -104,8 +111,8 @@
       "currentThumbnailPath": "stories/gw-template-belgium-thumbnail-review.json",
       "currentQualification": {
         "stage": "owner_approved_silent_visual_preview",
-        "timing": "provisional",
-        "narration": "not_aligned",
+        "timing": "narration_led_candidate_pending_render",
+        "narration": "owner_approved_verified_handoff",
         "publicationEligible": false,
         "visualReview": "r4_owner_approved",
         "nativeVideoQA": "full_codec_all_frame_regression_sampled_visual_passed",
@@ -137,7 +144,14 @@
         "narrationCandidatePath": "production/GW-Template-Belgium-Data-Centre-narration-v1.json",
         "audioHandoffPath": "production/template-audio-handoff.md",
         "narrationCandidateRevision": "V1",
-        "narrationCandidateStatus": "prepared_for_work_listening_preview"
+        "narrationCandidateStatus": "owner_approved_v1",
+        "narrationApprovedOn": "2026-12-02",
+        "narrationArchiveSha256": "03844aaf9d6e998db30c5ee92726c003e086fce655c5f2d7781fbf3f881a5f4c",
+        "narrationSeconds": 19.825,
+        "narrationWords": 52,
+        "timedStoryPath": "stories/gw-template-belgium-data-centre-audio-v1.json",
+        "audioIntegrationRecord": "production/template-audio-v1.json",
+        "mixStatus": "private_candidate_decoded_listening_pending"
       }
     }
   ]
