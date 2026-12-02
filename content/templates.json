@@ -38,8 +38,8 @@
         "timing": "provisional",
         "narration": "not_aligned",
         "publicationEligible": false,
-        "visualReview": "flag_glyph_r2_approved_full_video_pending",
-        "nativeVideoQA": "full_codec_and_sampled_visual_passed",
+        "visualReview": "r3_pending_owner",
+        "nativeVideoQA": "full_codec_and_sampled_foreground_visual_passed",
         "sourceGeometryFrames": 1440,
         "motionExcerptFrames": 72,
         "fullLengthRendered": true,
@@ -47,12 +47,18 @@
         "flagGlyphOwnerApproved": true,
         "fullLengthFrames": 1440,
         "fullLengthDurationSeconds": 24,
-        "sourceCommit": "0b22bd4f995b5d54c1cf83eb01cabe7243adae35",
-        "videoSha256": "e8bc9daaf20f1967eca0b7606aff9d5f0a842b74b1be82b5e45b53b115f6eb06",
-        "minimumPSNRdB": 52.4,
+        "sourceCommit": "0daa5bd1ea394027ab2111f2787be92543d3ab84",
+        "videoSha256": "a678110465c372f4fd09ef9f1718fd22c8178d34930eac47b037935fe3d95685",
+        "minimumPSNRdB": 54.98,
         "actualProgressPixelChecks": 1440,
-        "decodedVisualSamples": 28,
-        "audioQualified": false
+        "decodedVisualSamples": 29,
+        "audioQualified": false,
+        "previousR2": {
+          "sourceCommit": "0b22bd4f995b5d54c1cf83eb01cabe7243adae35",
+          "videoSha256": "e8bc9daaf20f1967eca0b7606aff9d5f0a842b74b1be82b5e45b53b115f6eb06"
+        },
+        "viewerFacingTextReview": "tariffs_r3_sampled_passed",
+        "foregroundMotionSamples": "4_modules_passed"
       }
     },
     {
