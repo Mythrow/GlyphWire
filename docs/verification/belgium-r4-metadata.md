@@ -14,3 +14,7 @@ PYTHONPATH=scripts python -m glyphwire_renderer.cli --story stories/gw-template-
 PYTHONPATH=scripts python scripts/audit_belgium_metadata_revision.py --current out/belgium-r4/lossless --reference path/to/R3/lossless --manifest path/to/R3/regression-all.json --out out/belgium-r4/regression-all.json
 ```
 No merge or publication.
+
+## Owner approval (2026-12-02 IST)
+
+Owner approved the delivered Belgium R4 silent visual video. Exact approved source and video hash are recorded above and in content/templates.json. Approval covers the reviewed visuals/motion, not narration, acoustic alignment, music rights, editorial re-verification, publication or other templates. The timed-out composition test remains unresolved. No rendering changes, merge or publication.

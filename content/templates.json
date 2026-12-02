@@ -99,11 +99,11 @@
       "currentStoryPath": "stories/gw-template-belgium-data-centre.json",
       "currentThumbnailPath": "stories/gw-template-belgium-thumbnail-review.json",
       "currentQualification": {
-        "stage": "full_silent_visual_preview_rendered",
+        "stage": "owner_approved_silent_visual_preview",
         "timing": "provisional",
         "narration": "not_aligned",
         "publicationEligible": false,
-        "visualReview": "r4_metadata_only_pending_owner",
+        "visualReview": "r4_owner_approved",
         "nativeVideoQA": "full_codec_all_frame_regression_sampled_visual_passed",
         "sourceGeometryFrames": 1500,
         "motionExcerptFrames": 120,
@@ -127,7 +127,9 @@
           "videoSha256": "bc3901bfa0034294f94cc9300a65e5cc5300f2adc872e629ea62df488bea3ea6",
           "visualReview": "r3_motion_correction_pending_owner"
         },
-        "viewerFacingTextReview": "belgium_r4_sampled_passed"
+        "viewerFacingTextReview": "belgium_r4_sampled_passed",
+        "visualApprovedOn": "2026-12-02",
+        "visualApprovedRevision": "R4"
       }
     }
   ]
