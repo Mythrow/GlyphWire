@@ -1,0 +1,48 @@
+{
+  "story_key": "GW-Template-Belgium-Data-Centre",
+  "title": "Google halts data centre construction in Belgium",
+  "revision": "V1",
+  "classification": "private template narration candidate; not publication eligible",
+  "visual_revision": "R4",
+  "visual_source_commit": "2b7bd6e509d1cd4b513dae6e7d1d37bd44877e61",
+  "story_path": "stories/gw-template-belgium-data-centre.json",
+  "source_record": "stories/gw-002-belgium-data-centre.sources.json",
+  "fps": 60,
+  "provisional_duration_frames": 1500,
+  "scenes": [
+    {
+      "scene_id": "scene-01",
+      "beat": "Location",
+      "provisional_start_frame": 0,
+      "provisional_end_frame": 450,
+      "text": "Google has halted construction of a data center near Charleroi, in southern Belgium."
+    },
+    {
+      "scene_id": "scene-02",
+      "beat": "Planning dispute",
+      "provisional_start_frame": 450,
+      "provisional_end_frame": 900,
+      "text": "The halt follows a planning dispute after a proposed change to the site's water cooling plan was refused."
+    },
+    {
+      "scene_id": "scene-03",
+      "beat": "Google's response",
+      "provisional_start_frame": 900,
+      "provisional_end_frame": 1200,
+      "text": "A Google spokesperson confirmed the pause, saying, “We have halted works.”"
+    },
+    {
+      "scene_id": "scene-04",
+      "beat": "Legal milestone",
+      "provisional_start_frame": 1200,
+      "provisional_end_frame": 1500,
+      "text": "The next legal milestone is expected in January twenty twenty-seven."
+    }
+  ],
+  "pronunciation_risks": [
+    "Charleroi: French place name; approximate shar-luh-RWAH, verify independently and listen. Preserve canonical spelling.",
+    "January twenty twenty-seven: pronounce full year naturally.",
+    "Google, Belgium and water cooling: clear natural delivery."
+  ],
+  "editorial_note": "Retained source-record claims only; not independently reverified. Hearing/ruling distinction unresolved, so use neutral legal milestone and month/year only. No new date, cost, capacity or permit claim. Preserve verbatim quoted words."
+}

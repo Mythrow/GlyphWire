@@ -58,7 +58,11 @@
           "videoSha256": "e8bc9daaf20f1967eca0b7606aff9d5f0a842b74b1be82b5e45b53b115f6eb06"
         },
         "viewerFacingTextReview": "tariffs_r3_sampled_passed",
-        "foregroundMotionSamples": "4_modules_passed"
+        "foregroundMotionSamples": "4_modules_passed",
+        "narrationCandidatePath": "production/GW-Template-Tariffs-narration-v1.json",
+        "audioHandoffPath": "production/template-audio-handoff.md",
+        "narrationCandidateRevision": "V1",
+        "narrationCandidateStatus": "prepared_for_work_listening_preview"
       }
     },
     {
@@ -129,7 +133,11 @@
         },
         "viewerFacingTextReview": "belgium_r4_sampled_passed",
         "visualApprovedOn": "2026-12-02",
-        "visualApprovedRevision": "R4"
+        "visualApprovedRevision": "R4",
+        "narrationCandidatePath": "production/GW-Template-Belgium-Data-Centre-narration-v1.json",
+        "audioHandoffPath": "production/template-audio-handoff.md",
+        "narrationCandidateRevision": "V1",
+        "narrationCandidateStatus": "prepared_for_work_listening_preview"
       }
     }
   ]
