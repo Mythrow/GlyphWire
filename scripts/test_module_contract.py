@@ -35,7 +35,8 @@ class ContractTests(unittest.TestCase):
                ('flag-connection',{'left':'US','right':'CN','status':'neutral'},[130,810])]
         for name,params,anchor in cases:
             m=engine.flag_registry()[name]
-            h={'anchor':anchor,'size':list(m.size),'params':params}
+            h={'anchor':anchor,'size':list(m.size),'params':params,
+               'start':0,'enterEnd':42,'exitStart':162,'end':180,'exitOffset':1}
             a=render_layer(h,m,0,'enter','dark')
             b=render_layer(h,m,60,'steady','dark')
             c=render_layer(h,m,75,'steady','dark')
