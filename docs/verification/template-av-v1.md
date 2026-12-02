@@ -13,3 +13,7 @@ PYTHONPATH=scripts python scripts/test_module_contract.py -v
 PYTHONPATH=scripts python scripts/test_belgium_modules.py -v
 ```
 Private binaries remain outside Git. Exact output and evidence hashes, sample indices and numerical results: production/template-av-v1.json.
+
+## Owner visual feedback and header check (2026-12-02 IST)
+
+Owner reported both AV-V1 videos look good and asked about header-category typography (2026-12-02 IST). Header QA: canonical header role Oxanium 500/32px normal; renderer uses header role with no size override, x96 and optical centre y156, normal theme ink and canonical glyph entrance. Current local tokens, font manifest, renderer, typography and Oxanium-Medium.ttf matched committed Git blobs; font OS/2 weight 500. Both exact AV-V1 MP4 SHA-256 hashes matched manifest; inspected decoded header crops at 3s (TRADE and TECHNOLOGY), consistent with approved style. Distinguish central topic role Oxanium 600/36px. No design correction required. Record positive visual review only; separate subjective mix approval and music rights not inferred.

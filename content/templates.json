@@ -78,8 +78,10 @@
         "avDurationSeconds": 22.25,
         "avCodecQA": "full_decode_all_frame_psnr_passed",
         "avAudioQA": "encoded_audio_identity_and_sampled_lag_passed",
-        "avVisualReview": "sampled_visual_passed_owner_playback_pending",
-        "avReviewRecord": "production/template-av-v1.json"
+        "avVisualReview": "owner_positive_visual_review_header_typography_verified",
+        "avReviewRecord": "production/template-av-v1.json",
+        "avVisualReviewOn": "2026-12-02",
+        "headerTypographyQA": "approved_role_and_pinned_font_verified"
       }
     },
     {
@@ -170,8 +172,10 @@
         "avDurationSeconds": 19.833333333333332,
         "avCodecQA": "full_decode_all_frame_psnr_passed",
         "avAudioQA": "encoded_audio_identity_and_sampled_lag_passed",
-        "avVisualReview": "sampled_visual_passed_owner_playback_pending",
-        "avReviewRecord": "production/template-av-v1.json"
+        "avVisualReview": "owner_positive_visual_review_header_typography_verified",
+        "avReviewRecord": "production/template-av-v1.json",
+        "avVisualReviewOn": "2026-12-02",
+        "headerTypographyQA": "approved_role_and_pinned_font_verified"
       }
     }
   ]
